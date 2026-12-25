@@ -1,0 +1,1713 @@
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Communications,2,14,28]; ]
+import Toybox.Communications;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [PersistedContent,4,14,30]; ]
+import Toybox.PersistedContent;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [System,5,14,20]; ]
+import Toybox.System;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [WatchUi,6,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 9; @position = 6; @symbol_constdef = [SQ_BACKUP_KEYS,9,6,20]; ]
+const SQ_BACKUP_KEYS;
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 16; @symbol_functiondef = [sqDeviceKey,16,9,20]; ]
+function sqDeviceKey() {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_16_23_22_0_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 17 4 ]
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_16_23_22_0_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_16_23_22_0_stop" ]
+    %s.1 = local;
+    symbol [ s %s.1 17 8 9 ];
+    symbol [ System %tmp.1 17 12 18 ];
+    %tmp.1 = getm $.Toybox.System;
+    symbol [ getDeviceSettings %tmp.2 17 19 36 ];
+    %tmp.2 = getv function %tmp.1 :getDeviceSettings;
+    %tmp.3 = invoke %tmp.1 %tmp.2();
+    lputv %s.1 %tmp.3;
+    symbol [ s %s.1 17 8 9 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 18 4 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_4_20_4_if_stmt:
+    %tmp.4 = lgetv %s.1;
+    symbol [ s %tmp.4 18 8 9 ];
+    %tmp.6 = const :uniqueIdentifier;
+    symbol [ uniqueIdentifier %tmp.6 18 15 31 const ];
+    %tmp.7 = canhazplz %tmp.4 %tmp.6;
+    bf %tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_4_20_4_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_4_20_4_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_33_20_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 19 8 ]
+    %tmp.8 = lgetv %s.1;
+    symbol [ s %tmp.8 19 15 16 ];
+    %tmp.9 = as %tmp.8 { (interface { var uniqueIdentifier; }) };
+    symbol [ uniqueIdentifier %tmp.10 19 17 33 ];
+    %tmp.10 = getv %tmp.9 :uniqueIdentifier;
+    ret %tmp.10;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_33_20_4_stop:
+    goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_4_20_4_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_18_4_20_4_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 21 4 ]
+    %tmp.11 = null;
+    ret %tmp.11;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_16_23_22_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 25; @symbol_functiondef = [sqBackupOn,25,9,19]; @symbol_return<0> = [Lang,25,25,29]; @symbol_return<1> = [Boolean,25,30,37]; ]
+function sqBackupOn() as Lang.Boolean {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_25_38_27_0_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 26 4 ]
+    %tmp.1 = self;
+    symbol [ sqGetInt %tmp.2 26 11 19 ];
+    %tmp.2 = getv function %tmp.1 :sqGetInt;
+    %tmp.3 = "backupOn";
+    %tmp.4 = 0;
+    %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4);
+    %tmp.6 = 1;
+    %tmp.7 = eq %tmp.5 %tmp.6;
+    ret %tmp.7;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_25_38_27_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 30; @symbol_functiondef = [sqBackupData,30,9,21]; @symbol_return<0> = [Lang,30,27,31]; @symbol_return<1> = [Dictionary,30,32,42]; ]
+function sqBackupData() as Lang.Dictionary {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_30_43_40_0_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 31 4 ]
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_30_43_40_0_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_30_43_40_0_stop" ]
+    %d.1 = local;
+    symbol [ d %d.1 31 8 9 ];
+    %tmp.1 = newd 0;
+    lputv %d.1 %tmp.1;
+    symbol [ d %d.1 31 8 9 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 32 4 ]
+    for @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_test @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_incr @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_init:
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_begin" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_end" ]
+    %i.2 = local;
+    symbol [ i %i.2 32 13 14 ];
+    %tmp.2 = 0;
+    lputv %i.2 %tmp.2;
+    symbol [ i %i.2 32 13 14 ];
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_test:
+    %tmp.3 = lgetv %i.2;
+    symbol [ i %tmp.3 32 20 21 ];
+    symbol [ SQ_BACKUP_KEYS %tmp.5 32 24 38 ];
+    %tmp.5 = getv ? :SQ_BACKUP_KEYS;
+    symbol [ size %tmp.6 32 39 43 ];
+    %tmp.6 = getv function %tmp.5 :size;
+    %tmp.7 = invoke %tmp.5 %tmp.6();
+    %tmp.8 = lt %tmp.3 %tmp.7;
+    bf %tmp.8 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_begin:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_52_38_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 33 8 ]
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_52_38_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_52_38_4_stop" ]
+    %k.3 = local;
+    symbol [ k %k.3 33 12 13 ];
+    symbol [ SQ_BACKUP_KEYS %tmp.10 33 16 30 ];
+    %tmp.10 = getv ? :SQ_BACKUP_KEYS;
+    %tmp.11 = lgetv %i.2;
+    symbol [ i %tmp.11 33 31 32 ];
+    %tmp.12 = agetv %tmp.10 %tmp.11;
+    lputv %k.3 %tmp.12;
+    symbol [ k %k.3 33 12 13 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 34 8 ]
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_52_38_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_52_38_4_stop" ]
+    %v.4 = local;
+    symbol [ v %v.4 34 12 13 ];
+    symbol [ Application %tmp.13 34 16 27 ];
+    %tmp.13 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.14 34 28 35 ];
+    %tmp.14 = getv %tmp.13 :Storage;
+    symbol [ getValue %tmp.15 34 36 44 ];
+    %tmp.15 = getv function %tmp.14 :getValue;
+    %tmp.16 = lgetv %k.3;
+    symbol [ k %tmp.16 34 45 46 ];
+    %tmp.17 = invoke %tmp.14 %tmp.15(%tmp.16);
+    lputv %v.4 %tmp.17;
+    symbol [ v %v.4 34 12 13 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 35 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_8_37_8_if_stmt:
+    %tmp.18 = lgetv %v.4;
+    symbol [ v %tmp.18 35 12 13 ];
+    %tmp.19 = null;
+    %tmp.20 = ne %tmp.18 %tmp.19;
+    bf %tmp.20 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_8_37_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_8_37_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_23_37_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 36 12 ]
+    %tmp.21 = lgetv %d.1;
+    symbol [ d %tmp.21 36 12 13 ];
+    %tmp.22 = lgetv %v.4;
+    symbol [ v %tmp.22 36 19 20 ];
+    %tmp.23 = as %tmp.22 { (!Null) };
+    %tmp.24 = lgetv %k.3;
+    symbol [ k %tmp.24 36 14 15 ];
+    aputv %tmp.21 %tmp.24 %tmp.23;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_23_37_8_stop:
+    goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_8_37_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_35_8_37_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_52_38_4_stop:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_incr:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 32 ]
+    %tmp.27 = lgetv %i.2;
+    symbol [ i %tmp.27 32 47 48 ];
+    %tmp.28 = add %tmp.27 1;
+    lputv %i.2 %tmp.28;
+    symbol [ i %i.2 32 47 48 ];
+    goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_test;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_32_4_38_4_for_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 39 4 ]
+    %tmp.29 = lgetv %d.1;
+    symbol [ d %tmp.29 39 11 12 ];
+    ret %tmp.29;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_30_43_40_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 43; @symbol_functiondef = [sqApplyBackup,43,9,22]; @symbol_param<0> = [data,43,23,27]; @symbol_param<0>_type<0> = [Lang,43,31,35]; @symbol_param<0>_type<1> = [Dictionary,43,36,46]; ]
+function sqApplyBackup(data as Lang.Dictionary) as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_43_56_51_0_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 44 4 ]
+    for @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_test @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_incr @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_init:
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_begin" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_end" ]
+    %i.1 = local;
+    symbol [ i %i.1 44 13 14 ];
+    %tmp.1 = 0;
+    lputv %i.1 %tmp.1;
+    symbol [ i %i.1 44 13 14 ];
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_test:
+    %tmp.2 = lgetv %i.1;
+    symbol [ i %tmp.2 44 20 21 ];
+    symbol [ SQ_BACKUP_KEYS %tmp.4 44 24 38 ];
+    %tmp.4 = getv ? :SQ_BACKUP_KEYS;
+    symbol [ size %tmp.5 44 39 43 ];
+    %tmp.5 = getv function %tmp.4 :size;
+    %tmp.6 = invoke %tmp.4 %tmp.5();
+    %tmp.7 = lt %tmp.2 %tmp.6;
+    bf %tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_begin:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_52_50_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 45 8 ]
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_52_50_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_52_50_4_stop" ]
+    %k.2 = local;
+    symbol [ k %k.2 45 12 13 ];
+    symbol [ SQ_BACKUP_KEYS %tmp.9 45 16 30 ];
+    %tmp.9 = getv ? :SQ_BACKUP_KEYS;
+    %tmp.10 = lgetv %i.1;
+    symbol [ i %tmp.10 45 31 32 ];
+    %tmp.11 = agetv %tmp.9 %tmp.10;
+    lputv %k.2 %tmp.11;
+    symbol [ k %k.2 45 12 13 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 46 8 ]
+    [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_52_50_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_52_50_4_stop" ]
+    %v.3 = local;
+    symbol [ v %v.3 46 12 13 ];
+    %tmp.12 = lgetv %data;
+    symbol [ data %tmp.12 46 16 20 ];
+    %tmp.13 = lgetv %k.2;
+    symbol [ k %tmp.13 46 21 22 ];
+    %tmp.14 = agetv %tmp.12 %tmp.13;
+    lputv %v.3 %tmp.14;
+    symbol [ v %v.3 46 12 13 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 47 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_8_49_8_if_stmt:
+    %tmp.15 = lgetv %v.3;
+    symbol [ v %tmp.15 47 12 13 ];
+    %tmp.16 = null;
+    %tmp.17 = ne %tmp.15 %tmp.16;
+    bf %tmp.17 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_8_49_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_8_49_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_23_49_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 48 12 ]
+    symbol [ Application %tmp.18 48 12 23 ];
+    %tmp.18 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.19 48 24 31 ];
+    %tmp.19 = getv %tmp.18 :Storage;
+    symbol [ setValue %tmp.20 48 32 40 ];
+    %tmp.20 = getv function %tmp.19 :setValue;
+    %tmp.21 = lgetv %k.2;
+    symbol [ k %tmp.21 48 41 42 ];
+    %tmp.22 = lgetv %v.3;
+    symbol [ v %tmp.22 48 44 45 ];
+    %tmp.23 = as %tmp.22 { (!Null) };
+    invoke %tmp.19 %tmp.20(%tmp.21, %tmp.23);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_23_49_8_stop:
+    goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_8_49_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_47_8_49_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_52_50_4_stop:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_incr:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 44 ]
+    %tmp.26 = lgetv %i.1;
+    symbol [ i %tmp.26 44 47 48 ];
+    %tmp.27 = add %tmp.26 1;
+    lputv %i.1 %tmp.27;
+    symbol [ i %i.1 44 47 48 ];
+    goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_test;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_44_4_50_4_for_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_43_56_51_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 54; @symbol_classdef = [SQBackupService,54,6,21]; ]
+class SQBackupService {
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 54; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 54; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 55; @position = 8; @symbol_vardef = [mKind,55,8,13]; ]
+    var mKind;
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 56; @position = 8; @symbol_vardef = [mShow,56,8,13]; ]
+    var mShow = false;
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 58; @symbol_functiondef = [initialize,58,13,23]; ]
+    function initialize() as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_58_26_60_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 59 8 ]
+        %tmp.2 = const :none;
+        symbol [ none %tmp.2 59 17 21 const ];
+        symbol [ mKind ? 59 8 13 ];
+        putv self :mKind %tmp.2;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_58_26_60_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 64; @symbol_functiondef = [doSave,64,13,19]; @symbol_param<0> = [show,64,20,24]; @symbol_param<0>_type<0> = [Lang,64,28,32]; @symbol_param<0>_type<1> = [Boolean,64,33,40]; ]
+    function doSave(show as Lang.Boolean) {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_64_42_83_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 65 8 ]
+        %tmp.1 = lgetv %show;
+        symbol [ show %tmp.1 65 16 20 ];
+        symbol [ mShow ? 65 8 13 ];
+        putv self :mShow %tmp.1;
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 66 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_8_68_8_if_stmt:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_12_66_33_begin:
+        %tmp.2 = lgetv %show;
+        symbol [ show %tmp.2 66 13 17 ];
+        %tmp.3 = not %tmp.2;
+        bf %tmp.3 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_8_68_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_21_66_33_true:
+        %tmp.4 = self;
+        symbol [ sqBackupOn %tmp.5 66 22 32 ];
+        %tmp.5 = getv function %tmp.4 :sqBackupOn;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        %tmp.7 = not %tmp.6;
+        push %tmp.7;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_21_66_33_end:
+        %tmp.8 = phi [%tmp.3 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_12_66_33_begin] [%tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_21_66_33_true] [%tmp.8 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_21_66_33_end];
+        bf %tmp.8 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_8_68_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_8_68_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_36_68_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 67 12 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_36_68_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_8_68_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_66_8_68_8_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 69 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_8_72_8_if_stmt:
+        %tmp.9 = self;
+        symbol [ sqDeviceKey %tmp.10 69 12 23 ];
+        %tmp.10 = getv function %tmp.9 :sqDeviceKey;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        %tmp.12 = null;
+        %tmp.13 = eq %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_8_72_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_8_72_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_35_72_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 70 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_12_70_79_if_stmt:
+        %tmp.14 = lgetv %show;
+        symbol [ show %tmp.14 70 16 20 ];
+        bf %tmp.14 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_12_70_79_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_12_70_79_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_22_70_79_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 70 24 ]
+        %tmp.15 = self;
+        symbol [ sqMessageView %tmp.16 70 24 37 ];
+        %tmp.16 = getv function %tmp.15 :sqMessageView;
+        %tmp.17 = "Backup isn't supported on this watch";
+        invoke %tmp.15 %tmp.16(%tmp.17);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_22_70_79_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_12_70_79_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_70_12_70_79_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 71 12 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_35_72_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_8_72_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_69_8_72_8_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 74 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_8_79_8_if_stmt:
+        %tmp.18 = self;
+        symbol [ sqFriendId %tmp.19 74 12 22 ];
+        %tmp.19 = getv function %tmp.18 :sqFriendId;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        %tmp.21 = null;
+        %tmp.22 = eq %tmp.20 %tmp.21;
+        bf %tmp.22 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_8_79_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_8_79_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_34_79_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 75 12 ]
+        %tmp.24 = const :joinforsave;
+        symbol [ joinforsave %tmp.24 75 21 32 const ];
+        symbol [ mKind ? 75 12 17 ];
+        putv self :mKind %tmp.24;
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 76 12 ]
+        symbol [ Communications %tmp.25 76 12 26 ];
+        %tmp.25 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.26 76 27 41 ];
+        %tmp.26 = getv function %tmp.25 :makeWebRequest;
+        symbol [ SQ_API_BASE %tmp.28 76 42 53 ];
+        %tmp.28 = getv ? :SQ_API_BASE;
+        %tmp.29 = "/join";
+        %tmp.30 = add %tmp.28 %tmp.29;
+        %tmp.31 = newd 1;
+        %tmp.32 = "name";
+        %tmp.33 = self;
+        symbol [ sqFriendName %tmp.34 76 77 89 ];
+        %tmp.34 = getv function %tmp.33 :sqFriendName;
+        %tmp.35 = invoke %tmp.33 %tmp.34();
+        %tmp.36 = dup %tmp.31;
+        %tmp.37 = aputv %tmp.36 %tmp.32 %tmp.35;
+        %tmp.38 = self;
+        symbol [ sqRequestOptions %tmp.39 77 16 32 ];
+        %tmp.39 = getv function %tmp.38 :sqRequestOptions;
+        %tmp.40 = true;
+        %tmp.41 = invoke %tmp.38 %tmp.39(%tmp.40);
+        %tmp.42 = self;
+        symbol [ method %tmp.43 77 40 46 ];
+        %tmp.43 = getv function %tmp.42 :method;
+        %tmp.45 = const :onResponse;
+        symbol [ onResponse %tmp.45 77 48 58 const ];
+        %tmp.46 = invoke %tmp.42 %tmp.43(%tmp.45);
+        invoke %tmp.25 %tmp.26(%tmp.30, %tmp.37, %tmp.41, %tmp.46);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 78 12 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_34_79_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_8_79_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_74_8_79_8_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 80 8 ]
+        %tmp.48 = const :save;
+        symbol [ save %tmp.48 80 17 21 const ];
+        symbol [ mKind ? 80 8 13 ];
+        putv self :mKind %tmp.48;
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 81 8 ]
+        symbol [ Application %tmp.49 81 8 19 ];
+        %tmp.49 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.50 81 20 27 ];
+        %tmp.50 = getv %tmp.49 :Storage;
+        symbol [ setValue %tmp.51 81 28 36 ];
+        %tmp.51 = getv function %tmp.50 :setValue;
+        %tmp.52 = "backupDay";
+        %tmp.53 = self;
+        symbol [ sqTodayNumber %tmp.54 81 50 63 ];
+        %tmp.54 = getv function %tmp.53 :sqTodayNumber;
+        %tmp.55 = invoke %tmp.53 %tmp.54();
+        invoke %tmp.50 %tmp.51(%tmp.52, %tmp.55);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 82 8 ]
+        %tmp.56 = self;
+        symbol [ send %tmp.57 82 8 12 ];
+        %tmp.57 = getv function %tmp.56 :send;
+        %tmp.58 = "/backup/save";
+        %tmp.59 = newd 3;
+        %tmp.60 = "device";
+        %tmp.61 = self;
+        symbol [ sqDeviceKey %tmp.62 82 43 54 ];
+        %tmp.62 = getv function %tmp.61 :sqDeviceKey;
+        %tmp.63 = invoke %tmp.61 %tmp.62();
+        %tmp.64 = dup %tmp.59;
+        %tmp.65 = aputv %tmp.64 %tmp.60 %tmp.63;
+        %tmp.66 = "id";
+        %tmp.67 = self;
+        symbol [ sqFriendId %tmp.68 82 66 76 ];
+        %tmp.68 = getv function %tmp.67 :sqFriendId;
+        %tmp.69 = invoke %tmp.67 %tmp.68();
+        %tmp.70 = dup %tmp.65;
+        %tmp.71 = aputv %tmp.70 %tmp.66 %tmp.69;
+        %tmp.72 = "data";
+        %tmp.73 = self;
+        symbol [ sqBackupData %tmp.74 82 90 102 ];
+        %tmp.74 = getv function %tmp.73 :sqBackupData;
+        %tmp.75 = invoke %tmp.73 %tmp.74();
+        %tmp.76 = dup %tmp.71;
+        %tmp.77 = aputv %tmp.76 %tmp.72 %tmp.75;
+        %tmp.78 = true;
+        invoke %tmp.56 %tmp.57(%tmp.58, %tmp.77, %tmp.78);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_64_42_83_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 86; @symbol_functiondef = [doRestore,86,13,22]; ]
+    function doRestore() {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_86_25_93_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 87 8 ]
+        %tmp.2 = const :restore;
+        symbol [ restore %tmp.2 87 17 24 const ];
+        symbol [ mKind ? 87 8 13 ];
+        putv self :mKind %tmp.2;
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 88 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_8_91_8_if_stmt:
+        %tmp.3 = self;
+        symbol [ sqDeviceKey %tmp.4 88 12 23 ];
+        %tmp.4 = getv function %tmp.3 :sqDeviceKey;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        %tmp.6 = null;
+        %tmp.7 = eq %tmp.5 %tmp.6;
+        bf %tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_8_91_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_8_91_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_35_91_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 89 12 ]
+        %tmp.8 = self;
+        symbol [ sqMessageView %tmp.9 89 12 25 ];
+        %tmp.9 = getv function %tmp.8 :sqMessageView;
+        %tmp.10 = "Backup isn't supported on this watch";
+        invoke %tmp.8 %tmp.9(%tmp.10);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 90 12 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_35_91_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_8_91_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_88_8_91_8_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 92 8 ]
+        %tmp.11 = self;
+        symbol [ send %tmp.12 92 8 12 ];
+        %tmp.12 = getv function %tmp.11 :send;
+        %tmp.13 = "/backup/restore";
+        %tmp.14 = newd 1;
+        %tmp.15 = "device";
+        %tmp.16 = self;
+        symbol [ sqDeviceKey %tmp.17 92 46 57 ];
+        %tmp.17 = getv function %tmp.16 :sqDeviceKey;
+        %tmp.18 = invoke %tmp.16 %tmp.17();
+        %tmp.19 = dup %tmp.14;
+        %tmp.20 = aputv %tmp.19 %tmp.15 %tmp.18;
+        %tmp.21 = true;
+        invoke %tmp.11 %tmp.12(%tmp.13, %tmp.20, %tmp.21);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_86_25_93_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 95; @symbol_functiondef = [send,95,13,17]; @symbol_param<0> = [path,95,18,22]; @symbol_param<0>_type<0> = [Lang,95,26,30]; @symbol_param<0>_type<1> = [String,95,31,37]; @symbol_param<1> = [body,95,39,43]; @symbol_param<2> = [isPost,95,45,51]; @symbol_param<2>_type<0> = [Lang,95,55,59]; @symbol_param<2>_type<1> = [Boolean,95,60,67]; ]
+    function send(path as Lang.String, body, isPost as Lang.Boolean) {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_95_69_97_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 96 8 ]
+        symbol [ Communications %tmp.1 96 8 22 ];
+        %tmp.1 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.2 96 23 37 ];
+        %tmp.2 = getv function %tmp.1 :makeWebRequest;
+        symbol [ SQ_API_BASE %tmp.4 96 38 49 ];
+        %tmp.4 = getv ? :SQ_API_BASE;
+        %tmp.5 = lgetv %path;
+        symbol [ path %tmp.5 96 52 56 ];
+        %tmp.6 = add %tmp.4 %tmp.5;
+        %tmp.7 = lgetv %body;
+        symbol [ body %tmp.7 96 58 62 ];
+        %tmp.8 = self;
+        symbol [ sqRequestOptions %tmp.9 96 64 80 ];
+        %tmp.9 = getv function %tmp.8 :sqRequestOptions;
+        %tmp.10 = lgetv %isPost;
+        symbol [ isPost %tmp.10 96 81 87 ];
+        %tmp.11 = invoke %tmp.8 %tmp.9(%tmp.10);
+        %tmp.12 = self;
+        symbol [ method %tmp.13 96 90 96 ];
+        %tmp.13 = getv function %tmp.12 :method;
+        %tmp.15 = const :onResponse;
+        symbol [ onResponse %tmp.15 96 98 108 const ];
+        %tmp.16 = invoke %tmp.12 %tmp.13(%tmp.15);
+        invoke %tmp.1 %tmp.2(%tmp.6, %tmp.7, %tmp.11, %tmp.16);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_95_69_97_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 99; @symbol_functiondef = [onResponse,99,13,23]; @symbol_param<0> = [code,99,24,28]; @symbol_param<0>_type<0> = [Lang,99,32,36]; @symbol_param<0>_type<1> = [Number,99,37,43]; @symbol_param<1> = [data,99,45,49]; @symbol_param<1>_type<0> = [Lang,99,61,65]; @symbol_param<1>_type<1> = [ByteArray,99,66,75]; @symbol_param<1>_type<2> = [Lang,99,79,83]; @symbol_param<1>_type<3> = [Dictionary,99,84,94]; @symbol_param<1>_type<4> = [Lang,99,98,102]; @symbol_param<1>_type<5> = [String,99,103,109]; @symbol_param<1>_type<6> = [PersistedContent,99,113,129]; @symbol_param<1>_type<7> = [Iterator,99,130,138]; ]
+    function onResponse(code as Lang.Number, data as Null or Lang.ByteArray or Lang.Dictionary or Lang.String or PersistedContent.Iterator) as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_99_148_154_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 100 8 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_99_148_154_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_99_148_154_4_stop" ]
+        %ok.1 = local;
+        symbol [ ok %ok.1 100 12 14 ];
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_17_100_66_begin:
+        %tmp.1 = lgetv %code;
+        symbol [ code %tmp.1 100 18 22 ];
+        %tmp.2 = 200;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        %tmp.4 = dup %tmp.3;
+        bf %tmp.4 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_34_100_66_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_34_100_66_true:
+        %tmp.5 = lgetv %data;
+        symbol [ data %tmp.5 100 35 39 ];
+        symbol [ Lang %tmp.6 100 51 55 ];
+        %tmp.6 = getm $.Toybox.Lang;
+        symbol [ Dictionary %tmp.7 100 56 66 ];
+        %tmp.7 = getv %tmp.6 :Dictionary;
+        %tmp.8 = isa %tmp.5 %tmp.7;
+        %tmp.9 = and %tmp.3 %tmp.8;
+        push %tmp.9;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_34_100_66_end:
+        %tmp.10 = phi [%tmp.4 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_17_100_66_begin] [%tmp.9 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_34_100_66_true] [%tmp.10 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_100_34_100_66_end];
+        lputv %ok.1 %tmp.10;
+        symbol [ ok %ok.1 100 12 14 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 102 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_8_153_8_if_stmt:
+        symbol [ mKind %tmp.12 102 12 17 ];
+        %tmp.12 = getv ? :mKind;
+        %tmp.14 = const :joinforsave;
+        symbol [ joinforsave %tmp.14 102 22 33 const ];
+        %tmp.15 = eq %tmp.12 %tmp.14;
+        bf %tmp.15 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_8_153_8_if_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_8_153_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 103 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_12_106_12_if_stmt:
+        %tmp.16 = lgetv %ok.1;
+        symbol [ ok %tmp.16 103 17 19 ];
+        %tmp.17 = not %tmp.16;
+        bf %tmp.17 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_12_106_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_12_106_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_21_106_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 104 16 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_16_104_89_if_stmt:
+        symbol [ mShow %tmp.19 104 20 25 ];
+        %tmp.19 = getv ? :mShow;
+        bf %tmp.19 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_16_104_89_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_16_104_89_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_27_104_89_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 104 29 ]
+        %tmp.20 = self;
+        symbol [ sqMessageView %tmp.21 104 29 42 ];
+        %tmp.21 = getv function %tmp.20 :sqMessageView;
+        %tmp.22 = "Backup failed: ";
+        %tmp.23 = self;
+        symbol [ sqErrorText %tmp.24 104 63 74 ];
+        %tmp.24 = getv function %tmp.23 :sqErrorText;
+        %tmp.25 = lgetv %code;
+        symbol [ code %tmp.25 104 75 79 ];
+        %tmp.26 = lgetv %data;
+        symbol [ data %tmp.26 104 81 85 ];
+        %tmp.27 = invoke %tmp.23 %tmp.24(%tmp.25, %tmp.26);
+        %tmp.28 = add %tmp.22 %tmp.27;
+        invoke %tmp.20 %tmp.21(%tmp.28);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_27_104_89_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_16_104_89_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_104_16_104_89_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 105 16 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_21_106_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_12_106_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_103_12_106_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 107 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_stop" ]
+        %j.2 = local;
+        symbol [ j %j.2 107 16 17 ];
+        %tmp.29 = lgetv %data;
+        symbol [ data %tmp.29 107 20 24 ];
+        %tmp.30 = as %tmp.29 Lang.Dictionary;
+        symbol [ Lang %tmp.30 107 28 32 ];
+        symbol [ Dictionary %tmp.30 107 33 43 ];
+        lputv %j.2 %tmp.30;
+        symbol [ j %j.2 107 16 17 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 108 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_stop" ]
+        %jid.3 = local;
+        symbol [ jid %jid.3 108 16 19 ];
+        %tmp.31 = lgetv %j.2;
+        symbol [ j %tmp.31 108 22 23 ];
+        %tmp.32 = "id";
+        %tmp.33 = agetv %tmp.31 %tmp.32;
+        lputv %jid.3 %tmp.33;
+        symbol [ jid %jid.3 108 16 19 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 109 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_stop" ]
+        %jcode.4 = local;
+        symbol [ jcode %jcode.4 109 16 21 ];
+        %tmp.34 = lgetv %j.2;
+        symbol [ j %tmp.34 109 24 25 ];
+        %tmp.35 = "code";
+        %tmp.36 = agetv %tmp.34 %tmp.35;
+        lputv %jcode.4 %tmp.36;
+        symbol [ jcode %jcode.4 109 16 21 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 110 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_12_113_12_if_stmt:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_16_110_68_begin:
+        %tmp.37 = lgetv %jid.3;
+        symbol [ jid %tmp.37 110 16 19 ];
+        symbol [ Lang %tmp.38 110 31 35 ];
+        %tmp.38 = getm $.Toybox.Lang;
+        symbol [ String %tmp.39 110 36 42 ];
+        %tmp.39 = getv %tmp.38 :String;
+        %tmp.40 = isa %tmp.37 %tmp.39;
+        bf %tmp.40 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_12_113_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_46_110_68_true:
+        %tmp.41 = lgetv %jcode.4;
+        symbol [ jcode %tmp.41 110 46 51 ];
+        symbol [ Lang %tmp.42 110 63 67 ];
+        %tmp.42 = getm $.Toybox.Lang;
+        symbol [ String %tmp.43 110 68 74 ];
+        %tmp.43 = getv %tmp.42 :String;
+        %tmp.44 = isa %tmp.41 %tmp.43;
+        push %tmp.44;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_46_110_68_end:
+        %tmp.45 = phi [%tmp.40 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_16_110_68_begin] [%tmp.44 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_46_110_68_true] [%tmp.45 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_46_110_68_end];
+        bf %tmp.45 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_12_113_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_12_113_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_76_113_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 111 16 ]
+        symbol [ Application %tmp.46 111 16 27 ];
+        %tmp.46 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.47 111 28 35 ];
+        %tmp.47 = getv %tmp.46 :Storage;
+        symbol [ setValue %tmp.48 111 36 44 ];
+        %tmp.48 = getv function %tmp.47 :setValue;
+        symbol [ SQ_KEY_FRIEND_ID %tmp.50 111 45 61 ];
+        %tmp.50 = getv ? :SQ_KEY_FRIEND_ID;
+        %tmp.51 = lgetv %jid.3;
+        symbol [ jid %tmp.51 111 63 66 ];
+        %tmp.52 = as %tmp.51 { (Lang.String) };
+        invoke %tmp.47 %tmp.48(%tmp.50, %tmp.52);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 112 16 ]
+        symbol [ Application %tmp.53 112 16 27 ];
+        %tmp.53 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.54 112 28 35 ];
+        %tmp.54 = getv %tmp.53 :Storage;
+        symbol [ setValue %tmp.55 112 36 44 ];
+        %tmp.55 = getv function %tmp.54 :setValue;
+        symbol [ SQ_KEY_FRIEND_CODE %tmp.57 112 45 63 ];
+        %tmp.57 = getv ? :SQ_KEY_FRIEND_CODE;
+        %tmp.58 = lgetv %jcode.4;
+        symbol [ jcode %tmp.58 112 65 70 ];
+        %tmp.59 = as %tmp.58 { (Lang.String) };
+        invoke %tmp.54 %tmp.55(%tmp.57, %tmp.59);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_76_113_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_12_113_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_110_12_113_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 114 12 ]
+        symbol [ SQBackupService %tmp.63 114 16 31 ];
+        %tmp.63 = getv ? :SQBackupService;
+        %tmp.60 = newc %tmp.63 ();
+        symbol [ doSave %tmp.64 114 34 40 ];
+        %tmp.64 = getv function %tmp.60 :doSave;
+        symbol [ mShow %tmp.66 114 41 46 ];
+        %tmp.66 = getv ? :mShow;
+        invoke %tmp.60 %tmp.64(%tmp.66);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_35_115_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_8_153_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_8_153_8_if_false:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 115 15 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_15_153_8_if_stmt:
+        symbol [ mKind %tmp.68 115 19 24 ];
+        %tmp.68 = getv ? :mKind;
+        %tmp.70 = const :save;
+        symbol [ save %tmp.70 115 29 33 const ];
+        %tmp.71 = eq %tmp.68 %tmp.70;
+        bf %tmp.71 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_15_153_8_if_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_15_153_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_35_124_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 116 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_12_122_12_if_stmt:
+        symbol [ mShow %tmp.73 116 16 21 ];
+        %tmp.73 = getv ? :mShow;
+        bf %tmp.73 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_12_122_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_12_122_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_23_122_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 117 16 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_16_121_16_if_stmt:
+        %tmp.74 = lgetv %ok.1;
+        symbol [ ok %tmp.74 117 20 22 ];
+        bf %tmp.74 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_16_121_16_if_else_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_16_121_16_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_24_119_16_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 118 20 ]
+        %tmp.75 = self;
+        symbol [ sqMessageView %tmp.76 118 20 33 ];
+        %tmp.76 = getv function %tmp.75 :sqMessageView;
+        %tmp.77 = "Backed up";
+        invoke %tmp.75 %tmp.76(%tmp.77);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_24_119_16_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_16_121_16_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_16_121_16_if_else_false:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_119_23_121_16_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 120 20 ]
+        %tmp.78 = self;
+        symbol [ sqMessageView %tmp.79 120 20 33 ];
+        %tmp.79 = getv function %tmp.78 :sqMessageView;
+        %tmp.80 = "Backup failed: ";
+        %tmp.81 = self;
+        symbol [ sqErrorText %tmp.82 120 54 65 ];
+        %tmp.82 = getv function %tmp.81 :sqErrorText;
+        %tmp.83 = lgetv %code;
+        symbol [ code %tmp.83 120 66 70 ];
+        %tmp.84 = lgetv %data;
+        symbol [ data %tmp.84 120 72 76 ];
+        %tmp.85 = invoke %tmp.81 %tmp.82(%tmp.83, %tmp.84);
+        %tmp.86 = add %tmp.80 %tmp.85;
+        invoke %tmp.78 %tmp.79(%tmp.86);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_119_23_121_16_stop:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_117_16_121_16_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_23_122_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_12_122_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_116_12_122_12_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_35_124_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_15_153_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_15_153_8_if_false:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 124 15 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_15_153_8_if_stmt:
+        symbol [ mKind %tmp.88 124 19 24 ];
+        %tmp.88 = getv ? :mKind;
+        %tmp.90 = const :restore;
+        symbol [ restore %tmp.90 124 29 36 const ];
+        %tmp.91 = eq %tmp.88 %tmp.90;
+        bf %tmp.91 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_15_153_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_15_153_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 125 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_12_132_12_if_stmt:
+        %tmp.92 = lgetv %ok.1;
+        symbol [ ok %tmp.92 125 17 19 ];
+        %tmp.93 = not %tmp.92;
+        bf %tmp.93 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_12_132_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_12_132_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_21_132_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 126 16 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_16_130_16_if_stmt:
+        %tmp.94 = lgetv %code;
+        symbol [ code %tmp.94 126 20 24 ];
+        %tmp.95 = 404;
+        %tmp.96 = eq %tmp.94 %tmp.95;
+        bf %tmp.96 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_16_130_16_if_else_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_16_130_16_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_33_128_16_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 127 20 ]
+        %tmp.97 = self;
+        symbol [ sqMessageView %tmp.98 127 20 33 ];
+        %tmp.98 = getv function %tmp.97 :sqMessageView;
+        %tmp.99 = "No backup found for this watch";
+        invoke %tmp.97 %tmp.98(%tmp.99);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_33_128_16_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_16_130_16_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_16_130_16_if_else_false:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_128_23_130_16_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 129 20 ]
+        %tmp.100 = self;
+        symbol [ sqMessageView %tmp.101 129 20 33 ];
+        %tmp.101 = getv function %tmp.100 :sqMessageView;
+        %tmp.102 = "Restore failed: ";
+        %tmp.103 = self;
+        symbol [ sqErrorText %tmp.104 129 55 66 ];
+        %tmp.104 = getv function %tmp.103 :sqErrorText;
+        %tmp.105 = lgetv %code;
+        symbol [ code %tmp.105 129 67 71 ];
+        %tmp.106 = lgetv %data;
+        symbol [ data %tmp.106 129 73 77 ];
+        %tmp.107 = invoke %tmp.103 %tmp.104(%tmp.105, %tmp.106);
+        %tmp.108 = add %tmp.102 %tmp.107;
+        invoke %tmp.100 %tmp.101(%tmp.108);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_128_23_130_16_stop:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_126_16_130_16_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 131 16 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_21_132_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_12_132_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_125_12_132_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 133 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_stop" ]
+        %r.5 = local;
+        symbol [ r %r.5 133 16 17 ];
+        %tmp.109 = lgetv %data;
+        symbol [ data %tmp.109 133 20 24 ];
+        %tmp.110 = as %tmp.109 Lang.Dictionary;
+        symbol [ Lang %tmp.110 133 28 32 ];
+        symbol [ Dictionary %tmp.110 133 33 43 ];
+        lputv %r.5 %tmp.110;
+        symbol [ r %r.5 133 16 17 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 134 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_stop" ]
+        %rid.6 = local;
+        symbol [ rid %rid.6 134 16 19 ];
+        %tmp.111 = lgetv %r.5;
+        symbol [ r %tmp.111 134 22 23 ];
+        %tmp.112 = "id";
+        %tmp.113 = agetv %tmp.111 %tmp.112;
+        lputv %rid.6 %tmp.113;
+        symbol [ rid %rid.6 134 16 19 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 135 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_stop" ]
+        %rcode.7 = local;
+        symbol [ rcode %rcode.7 135 16 21 ];
+        %tmp.114 = lgetv %r.5;
+        symbol [ r %tmp.114 135 24 25 ];
+        %tmp.115 = "friendCode";
+        %tmp.116 = agetv %tmp.114 %tmp.115;
+        lputv %rcode.7 %tmp.116;
+        symbol [ rcode %rcode.7 135 16 21 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 136 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_12_138_12_if_stmt:
+        %tmp.117 = lgetv %rid.6;
+        symbol [ rid %tmp.117 136 16 19 ];
+        symbol [ Lang %tmp.118 136 31 35 ];
+        %tmp.118 = getm $.Toybox.Lang;
+        symbol [ String %tmp.119 136 36 42 ];
+        %tmp.119 = getv %tmp.118 :String;
+        %tmp.120 = isa %tmp.117 %tmp.119;
+        bf %tmp.120 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_12_138_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_12_138_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_44_138_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 137 16 ]
+        symbol [ Application %tmp.121 137 16 27 ];
+        %tmp.121 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.122 137 28 35 ];
+        %tmp.122 = getv %tmp.121 :Storage;
+        symbol [ setValue %tmp.123 137 36 44 ];
+        %tmp.123 = getv function %tmp.122 :setValue;
+        symbol [ SQ_KEY_FRIEND_ID %tmp.125 137 45 61 ];
+        %tmp.125 = getv ? :SQ_KEY_FRIEND_ID;
+        %tmp.126 = lgetv %rid.6;
+        symbol [ rid %tmp.126 137 63 66 ];
+        %tmp.127 = as %tmp.126 { (Lang.String) };
+        invoke %tmp.122 %tmp.123(%tmp.125, %tmp.127);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_44_138_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_12_138_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_136_12_138_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 139 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_12_141_12_if_stmt:
+        %tmp.128 = lgetv %rcode.7;
+        symbol [ rcode %tmp.128 139 16 21 ];
+        symbol [ Lang %tmp.129 139 33 37 ];
+        %tmp.129 = getm $.Toybox.Lang;
+        symbol [ String %tmp.130 139 38 44 ];
+        %tmp.130 = getv %tmp.129 :String;
+        %tmp.131 = isa %tmp.128 %tmp.130;
+        bf %tmp.131 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_12_141_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_12_141_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_46_141_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 140 16 ]
+        symbol [ Application %tmp.132 140 16 27 ];
+        %tmp.132 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.133 140 28 35 ];
+        %tmp.133 = getv %tmp.132 :Storage;
+        symbol [ setValue %tmp.134 140 36 44 ];
+        %tmp.134 = getv function %tmp.133 :setValue;
+        symbol [ SQ_KEY_FRIEND_CODE %tmp.136 140 45 63 ];
+        %tmp.136 = getv ? :SQ_KEY_FRIEND_CODE;
+        %tmp.137 = lgetv %rcode.7;
+        symbol [ rcode %tmp.137 140 65 70 ];
+        %tmp.138 = as %tmp.137 { (Lang.String) };
+        invoke %tmp.133 %tmp.134(%tmp.136, %tmp.138);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_46_141_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_12_141_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_139_12_141_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 142 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_stop" ]
+        %bd.8 = local;
+        symbol [ bd %bd.8 142 16 18 ];
+        %tmp.139 = lgetv %r.5;
+        symbol [ r %tmp.139 142 21 22 ];
+        %tmp.140 = "data";
+        %tmp.141 = agetv %tmp.139 %tmp.140;
+        lputv %bd.8 %tmp.141;
+        symbol [ bd %bd.8 142 16 18 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 143 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_12_145_12_if_stmt:
+        %tmp.142 = lgetv %bd.8;
+        symbol [ bd %tmp.142 143 16 18 ];
+        symbol [ Lang %tmp.143 143 30 34 ];
+        %tmp.143 = getm $.Toybox.Lang;
+        symbol [ Dictionary %tmp.144 143 35 45 ];
+        %tmp.144 = getv %tmp.143 :Dictionary;
+        %tmp.145 = isa %tmp.142 %tmp.144;
+        bf %tmp.145 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_12_145_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_12_145_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_47_145_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 144 16 ]
+        %tmp.146 = self;
+        symbol [ sqApplyBackup %tmp.147 144 16 29 ];
+        %tmp.147 = getv function %tmp.146 :sqApplyBackup;
+        %tmp.148 = lgetv %bd.8;
+        symbol [ bd %tmp.148 144 30 32 ];
+        %tmp.149 = as %tmp.148 { (Lang.Dictionary) };
+        invoke %tmp.146 %tmp.147(%tmp.149);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_47_145_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_12_145_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_143_12_145_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 147 12 ]
+        symbol [ Application %tmp.150 147 12 23 ];
+        %tmp.150 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.151 147 24 31 ];
+        %tmp.151 = getv %tmp.150 :Storage;
+        symbol [ setValue %tmp.152 147 32 40 ];
+        %tmp.152 = getv function %tmp.151 :setValue;
+        %tmp.153 = "setupDone";
+        %tmp.154 = 1;
+        invoke %tmp.151 %tmp.152(%tmp.153, %tmp.154);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 148 12 ]
+        symbol [ Application %tmp.155 148 12 23 ];
+        %tmp.155 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.156 148 24 31 ];
+        %tmp.156 = getv %tmp.155 :Storage;
+        symbol [ setValue %tmp.157 148 32 40 ];
+        %tmp.157 = getv function %tmp.156 :setValue;
+        %tmp.158 = "backupOn";
+        %tmp.159 = 1;
+        invoke %tmp.156 %tmp.157(%tmp.158, %tmp.159);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 150 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_stop" ]
+        %q.9 = local;
+        symbol [ q %q.9 150 16 17 ];
+        symbol [ StepQuestView %tmp.163 150 24 37 ];
+        %tmp.163 = getv ? :StepQuestView;
+        %tmp.160 = newc %tmp.163 ();
+        lputv %q.9 %tmp.160;
+        symbol [ q %q.9 150 16 17 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 151 12 ]
+        symbol [ WatchUi %tmp.164 151 12 19 ];
+        %tmp.164 = getm $.Toybox.WatchUi;
+        symbol [ switchToView %tmp.165 151 20 32 ];
+        %tmp.165 = getv function %tmp.164 :switchToView;
+        %tmp.166 = lgetv %q.9;
+        symbol [ q %tmp.166 151 33 34 ];
+        symbol [ StepQuestDelegate %tmp.170 151 40 57 ];
+        %tmp.170 = getv ? :StepQuestDelegate;
+        %tmp.171 = lgetv %q.9;
+        symbol [ q %tmp.171 151 58 59 ];
+        %tmp.167 = newc %tmp.170 (%tmp.171);
+        symbol [ WatchUi %tmp.172 151 62 69 ];
+        %tmp.172 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_IMMEDIATE %tmp.173 151 70 85 ];
+        %tmp.173 = getv %tmp.172 :SLIDE_IMMEDIATE;
+        invoke %tmp.164 %tmp.165(%tmp.166, %tmp.167, %tmp.173);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 152 12 ]
+        %tmp.174 = self;
+        symbol [ sqMessageView %tmp.175 152 12 25 ];
+        %tmp.175 = getv function %tmp.174 :sqMessageView;
+        %tmp.176 = "Progress restored";
+        invoke %tmp.174 %tmp.175(%tmp.176);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_38_153_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_15_153_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_124_15_153_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_115_15_153_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_102_8_153_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_99_148_154_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 159; @position = 6; @symbol_constdef = [SQ_SUPPORT_EMAIL,159,6,22]; ]
+const SQ_SUPPORT_EMAIL = "daniel.kriegel@icloud.com";
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 163; @symbol_classdef = [SQDeleteService,163,6,21]; ]
+class SQDeleteService {
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 163; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 163; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 164; @symbol_functiondef = [doDelete,164,13,21]; ]
+    function doDelete() {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_164_24_173_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 165 8 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_164_24_173_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_164_24_173_4_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 165 12 14 ];
+        %tmp.1 = self;
+        symbol [ sqFriendId %tmp.2 165 17 27 ];
+        %tmp.2 = getv function %tmp.1 :sqFriendId;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %id.1 %tmp.3;
+        symbol [ id %id.1 165 12 14 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 166 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_8_170_8_if_stmt:
+        %tmp.4 = lgetv %id.1;
+        symbol [ id %tmp.4 166 12 14 ];
+        %tmp.5 = null;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_8_170_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_8_170_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_24_170_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 167 12 ]
+        %tmp.7 = self;
+        symbol [ sqClearCloudState %tmp.8 167 12 29 ];
+        %tmp.8 = getv function %tmp.7 :sqClearCloudState;
+        invoke %tmp.7 %tmp.8();
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 168 12 ]
+        %tmp.9 = self;
+        symbol [ sqMessageView %tmp.10 168 12 25 ];
+        %tmp.10 = getv function %tmp.9 :sqMessageView;
+        %tmp.11 = "Cloud data deleted";
+        invoke %tmp.9 %tmp.10(%tmp.11);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 169 12 ]
+        ret ?;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_24_170_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_8_170_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_166_8_170_8_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 171 8 ]
+        symbol [ Communications %tmp.12 171 8 22 ];
+        %tmp.12 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.13 171 23 37 ];
+        %tmp.13 = getv function %tmp.12 :makeWebRequest;
+        symbol [ SQ_API_BASE %tmp.15 171 38 49 ];
+        %tmp.15 = getv ? :SQ_API_BASE;
+        %tmp.16 = "/delete";
+        %tmp.17 = add %tmp.15 %tmp.16;
+        %tmp.18 = newd 1;
+        %tmp.19 = "id";
+        %tmp.20 = lgetv %id.1;
+        symbol [ id %tmp.20 171 73 75 ];
+        %tmp.21 = dup %tmp.18;
+        %tmp.22 = aputv %tmp.21 %tmp.19 %tmp.20;
+        %tmp.23 = self;
+        symbol [ sqRequestOptions %tmp.24 172 12 28 ];
+        %tmp.24 = getv function %tmp.23 :sqRequestOptions;
+        %tmp.25 = true;
+        %tmp.26 = invoke %tmp.23 %tmp.24(%tmp.25);
+        %tmp.27 = self;
+        symbol [ method %tmp.28 172 36 42 ];
+        %tmp.28 = getv function %tmp.27 :method;
+        %tmp.30 = const :onResponse;
+        symbol [ onResponse %tmp.30 172 44 54 const ];
+        %tmp.31 = invoke %tmp.27 %tmp.28(%tmp.30);
+        invoke %tmp.12 %tmp.13(%tmp.17, %tmp.22, %tmp.26, %tmp.31);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_164_24_173_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 175; @symbol_functiondef = [onResponse,175,13,23]; @symbol_param<0> = [code,175,24,28]; @symbol_param<0>_type<0> = [Lang,175,32,36]; @symbol_param<0>_type<1> = [Number,175,37,43]; @symbol_param<1> = [data,175,45,49]; @symbol_param<1>_type<0> = [Lang,175,61,65]; @symbol_param<1>_type<1> = [ByteArray,175,66,75]; @symbol_param<1>_type<2> = [Lang,175,79,83]; @symbol_param<1>_type<3> = [Dictionary,175,84,94]; @symbol_param<1>_type<4> = [Lang,175,98,102]; @symbol_param<1>_type<5> = [String,175,103,109]; @symbol_param<1>_type<6> = [PersistedContent,175,113,129]; @symbol_param<1>_type<7> = [Iterator,175,130,138]; ]
+    function onResponse(code as Lang.Number, data as Null or Lang.ByteArray or Lang.Dictionary or Lang.String or PersistedContent.Iterator) as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_175_148_183_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 177 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_stmt:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_12_177_35_begin:
+        %tmp.1 = lgetv %code;
+        symbol [ code %tmp.1 177 12 16 ];
+        %tmp.2 = 200;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_true;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_27_177_35_false:
+        %tmp.4 = lgetv %code;
+        symbol [ code %tmp.4 177 27 31 ];
+        %tmp.5 = 404;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        push %tmp.6;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_27_177_35_end:
+        %tmp.7 = phi [%tmp.3 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_12_177_35_begin] [%tmp.6 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_27_177_35_false] [%tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_27_177_35_end];
+        bf %tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_else_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_40_180_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 178 12 ]
+        %tmp.8 = self;
+        symbol [ sqClearCloudState %tmp.9 178 12 29 ];
+        %tmp.9 = getv function %tmp.8 :sqClearCloudState;
+        invoke %tmp.8 %tmp.9();
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 179 12 ]
+        %tmp.10 = self;
+        symbol [ sqMessageView %tmp.11 179 12 25 ];
+        %tmp.11 = getv function %tmp.10 :sqMessageView;
+        %tmp.12 = "Cloud data deleted";
+        invoke %tmp.10 %tmp.11(%tmp.12);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_40_180_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_else_false:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_180_15_182_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 181 12 ]
+        %tmp.13 = self;
+        symbol [ sqMessageView %tmp.14 181 12 25 ];
+        %tmp.14 = getv function %tmp.13 :sqMessageView;
+        %tmp.15 = "Delete failed: ";
+        %tmp.16 = self;
+        symbol [ sqErrorText %tmp.17 181 46 57 ];
+        %tmp.17 = getv function %tmp.16 :sqErrorText;
+        %tmp.18 = lgetv %code;
+        symbol [ code %tmp.18 181 58 62 ];
+        %tmp.19 = lgetv %data;
+        symbol [ data %tmp.19 181 64 68 ];
+        %tmp.20 = invoke %tmp.16 %tmp.17(%tmp.18, %tmp.19);
+        %tmp.21 = add %tmp.15 %tmp.20;
+        invoke %tmp.13 %tmp.14(%tmp.21);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_180_15_182_8_stop:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_177_8_182_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_175_148_183_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 188; @symbol_functiondef = [sqClearCloudState,188,9,26]; ]
+function sqClearCloudState() {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_188_29_198_0_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 189 4 ]
+    symbol [ Application %tmp.1 189 4 15 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 189 16 23 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ deleteValue %tmp.3 189 24 35 ];
+    %tmp.3 = getv function %tmp.2 :deleteValue;
+    symbol [ SQ_KEY_FRIEND_ID %tmp.5 189 36 52 ];
+    %tmp.5 = getv ? :SQ_KEY_FRIEND_ID;
+    invoke %tmp.2 %tmp.3(%tmp.5);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 190 4 ]
+    symbol [ Application %tmp.6 190 4 15 ];
+    %tmp.6 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.7 190 16 23 ];
+    %tmp.7 = getv %tmp.6 :Storage;
+    symbol [ deleteValue %tmp.8 190 24 35 ];
+    %tmp.8 = getv function %tmp.7 :deleteValue;
+    symbol [ SQ_KEY_FRIEND_CODE %tmp.10 190 36 54 ];
+    %tmp.10 = getv ? :SQ_KEY_FRIEND_CODE;
+    invoke %tmp.7 %tmp.8(%tmp.10);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 191 4 ]
+    symbol [ Application %tmp.11 191 4 15 ];
+    %tmp.11 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.12 191 16 23 ];
+    %tmp.12 = getv %tmp.11 :Storage;
+    symbol [ deleteValue %tmp.13 191 24 35 ];
+    %tmp.13 = getv function %tmp.12 :deleteValue;
+    symbol [ SQ_KEY_FRIEND_CACHE %tmp.15 191 36 55 ];
+    %tmp.15 = getv ? :SQ_KEY_FRIEND_CACHE;
+    invoke %tmp.12 %tmp.13(%tmp.15);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 192 4 ]
+    symbol [ Application %tmp.16 192 4 15 ];
+    %tmp.16 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.17 192 16 23 ];
+    %tmp.17 = getv %tmp.16 :Storage;
+    symbol [ deleteValue %tmp.18 192 24 35 ];
+    %tmp.18 = getv function %tmp.17 :deleteValue;
+    symbol [ SQ_KEY_FRIEND_CACHE_AT %tmp.20 192 36 58 ];
+    %tmp.20 = getv ? :SQ_KEY_FRIEND_CACHE_AT;
+    invoke %tmp.17 %tmp.18(%tmp.20);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 193 4 ]
+    symbol [ Application %tmp.21 193 4 15 ];
+    %tmp.21 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.22 193 16 23 ];
+    %tmp.22 = getv %tmp.21 :Storage;
+    symbol [ deleteValue %tmp.23 193 24 35 ];
+    %tmp.23 = getv function %tmp.22 :deleteValue;
+    symbol [ SQ_KEY_FRIEND_REQUESTS %tmp.25 193 36 58 ];
+    %tmp.25 = getv ? :SQ_KEY_FRIEND_REQUESTS;
+    invoke %tmp.22 %tmp.23(%tmp.25);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 194 4 ]
+    symbol [ Application %tmp.26 194 4 15 ];
+    %tmp.26 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.27 194 16 23 ];
+    %tmp.27 = getv %tmp.26 :Storage;
+    symbol [ deleteValue %tmp.28 194 24 35 ];
+    %tmp.28 = getv function %tmp.27 :deleteValue;
+    symbol [ SQ_KEY_FRIEND_SENT %tmp.30 194 36 54 ];
+    %tmp.30 = getv ? :SQ_KEY_FRIEND_SENT;
+    invoke %tmp.27 %tmp.28(%tmp.30);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 195 4 ]
+    symbol [ Application %tmp.31 195 4 15 ];
+    %tmp.31 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.32 195 16 23 ];
+    %tmp.32 = getv %tmp.31 :Storage;
+    symbol [ deleteValue %tmp.33 195 24 35 ];
+    %tmp.33 = getv function %tmp.32 :deleteValue;
+    symbol [ SQ_KEY_NUDGE %tmp.35 195 36 48 ];
+    %tmp.35 = getv ? :SQ_KEY_NUDGE;
+    invoke %tmp.32 %tmp.33(%tmp.35);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 196 4 ]
+    symbol [ Application %tmp.36 196 4 15 ];
+    %tmp.36 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.37 196 16 23 ];
+    %tmp.37 = getv %tmp.36 :Storage;
+    symbol [ deleteValue %tmp.38 196 24 35 ];
+    %tmp.38 = getv function %tmp.37 :deleteValue;
+    %tmp.39 = "backupDay";
+    invoke %tmp.37 %tmp.38(%tmp.39);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 197 4 ]
+    symbol [ Application %tmp.40 197 4 15 ];
+    %tmp.40 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.41 197 16 23 ];
+    %tmp.41 = getv %tmp.40 :Storage;
+    symbol [ setValue %tmp.42 197 24 32 ];
+    %tmp.42 = getv function %tmp.41 :setValue;
+    %tmp.43 = "backupOn";
+    %tmp.44 = 0;
+    invoke %tmp.41 %tmp.42(%tmp.43, %tmp.44);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_188_29_198_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 201; @symbol_classdef = [SQDeleteMenu,201,6,18]; @symbol_extends<0> = [WatchUi,201,27,34]; @symbol_extends<1> = [Menu2,201,35,40]; ]
+class SQDeleteMenu extends WatchUi.Menu2 {
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 201; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 201; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 202; @symbol_functiondef = [initialize,202,13,23]; ]
+    function initialize() as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_202_26_206_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 203 8 ]
+        symbol [ Menu2 %tmp.2 203 8 13 ];
+        %tmp.2 = getv ? :Menu2;
+        symbol [ initialize %tmp.3 203 14 24 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        %tmp.4 = newd 1;
+        %tmp.6 = const :title;
+        symbol [ title %tmp.6 203 27 32 const ];
+        %tmp.7 = "Delete cloud?";
+        %tmp.8 = dup %tmp.4;
+        %tmp.9 = aputv %tmp.8 %tmp.6 %tmp.7;
+        invoke %tmp.2 %tmp.3(%tmp.9);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 204 8 ]
+        %tmp.10 = self;
+        symbol [ addItem %tmp.11 204 8 15 ];
+        %tmp.11 = getv function %tmp.10 :addItem;
+        symbol [ WatchUi %tmp.14 204 20 27 ];
+        %tmp.14 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.15 204 28 36 ];
+        %tmp.15 = getv function ? %tmp.14 :MenuItem;
+        %tmp.16 = "Yes, delete";
+        %tmp.17 = "Friends and backup";
+        %tmp.19 = const :yes;
+        symbol [ yes %tmp.19 204 75 78 const ];
+        %tmp.20 = newd 0;
+        %tmp.12 = newc %tmp.15 (%tmp.16, %tmp.17, %tmp.19, %tmp.20);
+        invoke %tmp.10 %tmp.11(%tmp.12);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 205 8 ]
+        %tmp.21 = self;
+        symbol [ addItem %tmp.22 205 8 15 ];
+        %tmp.22 = getv function %tmp.21 :addItem;
+        symbol [ WatchUi %tmp.25 205 20 27 ];
+        %tmp.25 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.26 205 28 36 ];
+        %tmp.26 = getv function ? %tmp.25 :MenuItem;
+        %tmp.27 = "No, keep it";
+        %tmp.28 = null;
+        %tmp.30 = const :no;
+        symbol [ no %tmp.30 205 59 61 const ];
+        %tmp.31 = newd 0;
+        %tmp.23 = newc %tmp.26 (%tmp.27, %tmp.28, %tmp.30, %tmp.31);
+        invoke %tmp.21 %tmp.22(%tmp.23);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_202_26_206_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 209; @symbol_classdef = [SQDeleteMenuDelegate,209,6,26]; @symbol_extends<0> = [WatchUi,209,35,42]; @symbol_extends<1> = [Menu2InputDelegate,209,43,61]; ]
+class SQDeleteMenuDelegate extends WatchUi.Menu2InputDelegate {
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 209; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 209; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 210; @symbol_functiondef = [initialize,210,13,23]; ]
+    function initialize() as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_210_26_212_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 211 8 ]
+        symbol [ Menu2InputDelegate %tmp.2 211 8 26 ];
+        %tmp.2 = getv ? :Menu2InputDelegate;
+        symbol [ initialize %tmp.3 211 27 37 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_210_26_212_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 214; @symbol_functiondef = [onSelect,214,13,21]; @symbol_param<0> = [item,214,22,26]; ]
+    function onSelect(item) {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_214_28_219_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 215 8 ]
+        symbol [ WatchUi %tmp.1 215 8 15 ];
+        %tmp.1 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.2 215 16 23 ];
+        %tmp.2 = getv function %tmp.1 :popView;
+        symbol [ WatchUi %tmp.3 215 24 31 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_DOWN %tmp.4 215 32 42 ];
+        %tmp.4 = getv %tmp.3 :SLIDE_DOWN;
+        invoke %tmp.1 %tmp.2(%tmp.4);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 216 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_8_218_8_if_stmt:
+        %tmp.5 = lgetv %item;
+        symbol [ item %tmp.5 216 12 16 ];
+        symbol [ getId %tmp.6 216 17 22 ];
+        %tmp.6 = getv function %tmp.5 :getId;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        %tmp.9 = const :yes;
+        symbol [ yes %tmp.9 216 29 32 const ];
+        %tmp.10 = eq %tmp.7 %tmp.9;
+        bf %tmp.10 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_8_218_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_8_218_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_34_218_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 217 12 ]
+        symbol [ SQDeleteService %tmp.14 217 16 31 ];
+        %tmp.14 = getv ? :SQDeleteService;
+        %tmp.11 = newc %tmp.14 ();
+        symbol [ doDelete %tmp.15 217 34 42 ];
+        %tmp.15 = getv function %tmp.11 :doDelete;
+        invoke %tmp.11 %tmp.15();
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_34_218_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_8_218_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_216_8_218_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_214_28_219_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 223; @symbol_classdef = [BackupMenu,223,6,16]; @symbol_extends<0> = [WatchUi,223,25,32]; @symbol_extends<1> = [Menu2,223,33,38]; ]
+class BackupMenu extends WatchUi.Menu2 {
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 223; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 223; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 224; @symbol_functiondef = [initialize,224,13,23]; ]
+    function initialize() as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_224_26_234_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 225 8 ]
+        symbol [ Menu2 %tmp.2 225 8 13 ];
+        %tmp.2 = getv ? :Menu2;
+        symbol [ initialize %tmp.3 225 14 24 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        %tmp.4 = newd 1;
+        %tmp.6 = const :title;
+        symbol [ title %tmp.6 225 27 32 const ];
+        %tmp.7 = "Backup";
+        %tmp.8 = dup %tmp.4;
+        %tmp.9 = aputv %tmp.8 %tmp.6 %tmp.7;
+        invoke %tmp.2 %tmp.3(%tmp.9);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 226 8 ]
+        %tmp.10 = self;
+        symbol [ addItem %tmp.11 226 8 15 ];
+        %tmp.11 = getv function %tmp.10 :addItem;
+        symbol [ WatchUi %tmp.14 226 20 27 ];
+        %tmp.14 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.15 226 28 36 ];
+        %tmp.15 = getv function ? %tmp.14 :MenuItem;
+        %tmp.16 = "Back up now";
+        %tmp.17 = "Save progress to the cloud";
+        %tmp.19 = const :now;
+        symbol [ now %tmp.19 226 83 86 const ];
+        %tmp.20 = newd 0;
+        %tmp.12 = newc %tmp.15 (%tmp.16, %tmp.17, %tmp.19, %tmp.20);
+        invoke %tmp.10 %tmp.11(%tmp.12);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 227 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_8_231_8_if_stmt:
+        %tmp.21 = self;
+        symbol [ sqBackupOn %tmp.22 227 12 22 ];
+        %tmp.22 = getv function %tmp.21 :sqBackupOn;
+        %tmp.23 = invoke %tmp.21 %tmp.22();
+        bf %tmp.23 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_8_231_8_if_else_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_8_231_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_26_229_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 228 12 ]
+        %tmp.24 = self;
+        symbol [ addItem %tmp.25 228 12 19 ];
+        %tmp.25 = getv function %tmp.24 :addItem;
+        symbol [ WatchUi %tmp.28 228 24 31 ];
+        %tmp.28 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.29 228 32 40 ];
+        %tmp.29 = getv function ? %tmp.28 :MenuItem;
+        %tmp.30 = "Auto backup: on";
+        %tmp.31 = "Saved once a day";
+        %tmp.33 = const :toggle;
+        symbol [ toggle %tmp.33 228 81 87 const ];
+        %tmp.34 = newd 0;
+        %tmp.26 = newc %tmp.29 (%tmp.30, %tmp.31, %tmp.33, %tmp.34);
+        invoke %tmp.24 %tmp.25(%tmp.26);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_26_229_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_8_231_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_8_231_8_if_else_false:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_229_15_231_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 230 12 ]
+        %tmp.35 = self;
+        symbol [ addItem %tmp.36 230 12 19 ];
+        %tmp.36 = getv function %tmp.35 :addItem;
+        symbol [ WatchUi %tmp.39 230 24 31 ];
+        %tmp.39 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.40 230 32 40 ];
+        %tmp.40 = getv function ? %tmp.39 :MenuItem;
+        %tmp.41 = "Auto backup: off";
+        %tmp.42 = "Turn on to save daily";
+        %tmp.44 = const :toggle;
+        symbol [ toggle %tmp.44 230 87 93 const ];
+        %tmp.45 = newd 0;
+        %tmp.37 = newc %tmp.40 (%tmp.41, %tmp.42, %tmp.44, %tmp.45);
+        invoke %tmp.35 %tmp.36(%tmp.37);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_229_15_231_8_stop:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_227_8_231_8_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 232 8 ]
+        %tmp.46 = self;
+        symbol [ addItem %tmp.47 232 8 15 ];
+        %tmp.47 = getv function %tmp.46 :addItem;
+        symbol [ WatchUi %tmp.50 232 20 27 ];
+        %tmp.50 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.51 232 28 36 ];
+        %tmp.51 = getv function ? %tmp.50 :MenuItem;
+        %tmp.52 = "Delete cloud data";
+        %tmp.53 = "Friends and backup";
+        %tmp.55 = const :delete;
+        symbol [ delete %tmp.55 232 81 87 const ];
+        %tmp.56 = newd 0;
+        %tmp.48 = newc %tmp.51 (%tmp.52, %tmp.53, %tmp.55, %tmp.56);
+        invoke %tmp.46 %tmp.47(%tmp.48);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 233 8 ]
+        %tmp.57 = self;
+        symbol [ addItem %tmp.58 233 8 15 ];
+        %tmp.58 = getv function %tmp.57 :addItem;
+        symbol [ WatchUi %tmp.61 233 20 27 ];
+        %tmp.61 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.62 233 28 36 ];
+        %tmp.62 = getv function ? %tmp.61 :MenuItem;
+        %tmp.63 = "Contact support";
+        symbol [ SQ_SUPPORT_EMAIL %tmp.65 233 56 72 ];
+        %tmp.65 = getv ? :SQ_SUPPORT_EMAIL;
+        %tmp.67 = const :contact;
+        symbol [ contact %tmp.67 233 75 82 const ];
+        %tmp.68 = newd 0;
+        %tmp.59 = newc %tmp.62 (%tmp.63, %tmp.65, %tmp.67, %tmp.68);
+        invoke %tmp.57 %tmp.58(%tmp.59);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_224_26_234_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 237; @symbol_classdef = [BackupMenuDelegate,237,6,24]; @symbol_extends<0> = [WatchUi,237,33,40]; @symbol_extends<1> = [Menu2InputDelegate,237,41,59]; ]
+class BackupMenuDelegate extends WatchUi.Menu2InputDelegate {
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 237; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 237; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 238; @symbol_functiondef = [initialize,238,13,23]; ]
+    function initialize() as Void {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_238_26_240_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 239 8 ]
+        symbol [ Menu2InputDelegate %tmp.2 239 8 26 ];
+        %tmp.2 = getv ? :Menu2InputDelegate;
+        symbol [ initialize %tmp.3 239 27 37 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_238_26_240_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 242; @symbol_functiondef = [onSelect,242,13,21]; @symbol_param<0> = [item,242,22,26]; ]
+    function onSelect(item) {
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_242_28_258_4_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 243 8 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_242_28_258_4_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_242_28_258_4_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 243 12 14 ];
+        %tmp.1 = lgetv %item;
+        symbol [ item %tmp.1 243 17 21 ];
+        symbol [ getId %tmp.2 243 22 27 ];
+        %tmp.2 = getv function %tmp.1 :getId;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %id.1 %tmp.3;
+        symbol [ id %id.1 243 12 14 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 244 8 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_8_257_8_if_stmt:
+        %tmp.4 = lgetv %id.1;
+        symbol [ id %tmp.4 244 12 14 ];
+        %tmp.6 = const :now;
+        symbol [ now %tmp.6 244 19 22 const ];
+        %tmp.7 = eq %tmp.4 %tmp.6;
+        bf %tmp.7 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_8_257_8_if_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_8_257_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_24_246_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 245 12 ]
+        symbol [ SQBackupService %tmp.11 245 16 31 ];
+        %tmp.11 = getv ? :SQBackupService;
+        %tmp.8 = newc %tmp.11 ();
+        symbol [ doSave %tmp.12 245 34 40 ];
+        %tmp.12 = getv function %tmp.8 :doSave;
+        %tmp.13 = true;
+        invoke %tmp.8 %tmp.12(%tmp.13);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_24_246_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_8_257_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_8_257_8_if_false:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 246 15 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_15_257_8_if_stmt:
+        %tmp.14 = lgetv %id.1;
+        symbol [ id %tmp.14 246 19 21 ];
+        %tmp.16 = const :toggle;
+        symbol [ toggle %tmp.16 246 26 32 const ];
+        %tmp.17 = eq %tmp.14 %tmp.16;
+        bf %tmp.17 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_15_257_8_if_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_15_257_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_34_253_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 247 12 ]
+        [ "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_34_253_8_start" "_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_34_253_8_stop" ]
+        %on.2 = local;
+        symbol [ on %on.2 247 16 18 ];
+        %tmp.18 = self;
+        symbol [ sqBackupOn %tmp.19 247 22 32 ];
+        %tmp.19 = getv function %tmp.18 :sqBackupOn;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        %tmp.21 = not %tmp.20;
+        lputv %on.2 %tmp.21;
+        symbol [ on %on.2 247 16 18 ];
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 248 12 ]
+        symbol [ Application %tmp.22 248 12 23 ];
+        %tmp.22 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.23 248 24 31 ];
+        %tmp.23 = getv %tmp.22 :Storage;
+        symbol [ setValue %tmp.24 248 32 40 ];
+        %tmp.24 = getv function %tmp.23 :setValue;
+        %tmp.25 = "backupOn";
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_begin:
+        %tmp.26 = lgetv %on.2;
+        symbol [ on %tmp.26 248 53 55 ];
+        bf %tmp.26 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_else_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_true:
+        %tmp.27 = 1;
+        push %tmp.27;
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_else_false:
+        %tmp.28 = 0;
+        push %tmp.28;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_end:
+        %tmp.29 = phi [%tmp.26 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_begin] [%tmp.27 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_true] [%tmp.28 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_else_false] [%tmp.29 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_248_53_248_62_end];
+        invoke %tmp.23 %tmp.24(%tmp.25, %tmp.29);
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 249 12 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_12_251_12_if_stmt:
+        %tmp.30 = lgetv %on.2;
+        symbol [ on %tmp.30 249 16 18 ];
+        bf %tmp.30 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_12_251_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_12_251_12_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_20_251_12_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 250 16 ]
+        symbol [ SQBackupService %tmp.34 250 20 35 ];
+        %tmp.34 = getv ? :SQBackupService;
+        %tmp.31 = newc %tmp.34 ();
+        symbol [ doSave %tmp.35 250 38 44 ];
+        %tmp.35 = getv function %tmp.31 :doSave;
+        %tmp.36 = true;
+        invoke %tmp.31 %tmp.35(%tmp.36);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_20_251_12_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_12_251_12_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_249_12_251_12_if_end:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 252 12 ]
+        symbol [ WatchUi %tmp.37 252 12 19 ];
+        %tmp.37 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.38 252 20 27 ];
+        %tmp.38 = getv function %tmp.37 :popView;
+        symbol [ WatchUi %tmp.39 252 28 35 ];
+        %tmp.39 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_DOWN %tmp.40 252 36 46 ];
+        %tmp.40 = getv %tmp.39 :SLIDE_DOWN;
+        invoke %tmp.37 %tmp.38(%tmp.40);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_34_253_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_15_257_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_15_257_8_if_false:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 253 15 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_15_257_8_if_stmt:
+        %tmp.41 = lgetv %id.1;
+        symbol [ id %tmp.41 253 19 21 ];
+        %tmp.43 = const :delete;
+        symbol [ delete %tmp.43 253 26 32 const ];
+        %tmp.44 = eq %tmp.41 %tmp.43;
+        bf %tmp.44 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_15_257_8_if_false;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_15_257_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_34_255_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 254 12 ]
+        symbol [ WatchUi %tmp.45 254 12 19 ];
+        %tmp.45 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.46 254 20 28 ];
+        %tmp.46 = getv function %tmp.45 :pushView;
+        symbol [ SQDeleteMenu %tmp.50 254 33 45 ];
+        %tmp.50 = getv ? :SQDeleteMenu;
+        %tmp.47 = newc %tmp.50 ();
+        symbol [ SQDeleteMenuDelegate %tmp.54 254 53 73 ];
+        %tmp.54 = getv ? :SQDeleteMenuDelegate;
+        %tmp.51 = newc %tmp.54 ();
+        symbol [ WatchUi %tmp.55 254 77 84 ];
+        %tmp.55 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.56 254 85 93 ];
+        %tmp.56 = getv %tmp.55 :SLIDE_UP;
+        invoke %tmp.45 %tmp.46(%tmp.47, %tmp.51, %tmp.56);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_34_255_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_15_257_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_15_257_8_if_false:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 255 15 ]
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_15_257_8_if_stmt:
+        %tmp.57 = lgetv %id.1;
+        symbol [ id %tmp.57 255 19 21 ];
+        %tmp.59 = const :contact;
+        symbol [ contact %tmp.59 255 26 33 const ];
+        %tmp.60 = eq %tmp.57 %tmp.59;
+        bf %tmp.60 @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_15_257_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_15_257_8_if_true:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_35_257_8_start:
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 256 12 ]
+        %tmp.61 = self;
+        symbol [ sqMessageView %tmp.62 256 12 25 ];
+        %tmp.62 = getv function %tmp.61 :sqMessageView;
+        %tmp.63 = "Email: ";
+        symbol [ SQ_SUPPORT_EMAIL %tmp.65 256 38 54 ];
+        %tmp.65 = getv ? :SQ_SUPPORT_EMAIL;
+        %tmp.66 = add %tmp.63 %tmp.65;
+        invoke %tmp.61 %tmp.62(%tmp.66);
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_35_257_8_stop:
+        goto @_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_15_257_8_if_end;
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_255_15_257_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_253_15_257_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_246_15_257_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_244_8_257_8_if_end:
+_Users_daniel_Downloads_ascend_source_StepQuestBackup_mc_242_28_258_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc"; @line = 1; ]
+<init> {
+[ "/Users/daniel/Downloads/ascend/source/StepQuestBackup.mc" 9 6 ]
+    %tmp.67 = newa 27;
+    %tmp.68 = "setupDone";
+    %tmp.69 = dup %tmp.67;
+    %tmp.70 = aputv %tmp.69 0 %tmp.68;
+    %tmp.71 = "startDay";
+    %tmp.72 = dup %tmp.70;
+    %tmp.73 = aputv %tmp.72 1 %tmp.71;
+    %tmp.74 = "durationIndex";
+    %tmp.75 = dup %tmp.73;
+    %tmp.76 = aputv %tmp.75 2 %tmp.74;
+    %tmp.77 = "xp";
+    %tmp.78 = dup %tmp.76;
+    %tmp.79 = aputv %tmp.78 3 %tmp.77;
+    %tmp.80 = "streak";
+    %tmp.81 = dup %tmp.79;
+    %tmp.82 = aputv %tmp.81 4 %tmp.80;
+    %tmp.83 = "bestStreak";
+    %tmp.84 = dup %tmp.82;
+    %tmp.85 = aputv %tmp.84 5 %tmp.83;
+    %tmp.86 = "lastComplete";
+    %tmp.87 = dup %tmp.85;
+    %tmp.88 = aputv %tmp.87 6 %tmp.86;
+    %tmp.89 = "coins";
+    %tmp.90 = dup %tmp.88;
+    %tmp.91 = aputv %tmp.90 7 %tmp.89;
+    %tmp.92 = "look";
+    %tmp.93 = dup %tmp.91;
+    %tmp.94 = aputv %tmp.93 8 %tmp.92;
+    %tmp.95 = "ownedLooks";
+    %tmp.96 = dup %tmp.94;
+    %tmp.97 = aputv %tmp.96 9 %tmp.95;
+    %tmp.98 = "shields";
+    %tmp.99 = dup %tmp.97;
+    %tmp.100 = aputv %tmp.99 10 %tmp.98;
+    %tmp.101 = "shieldWeek";
+    %tmp.102 = dup %tmp.100;
+    %tmp.103 = aputv %tmp.102 11 %tmp.101;
+    %tmp.104 = "theme";
+    %tmp.105 = dup %tmp.103;
+    %tmp.106 = aputv %tmp.105 12 %tmp.104;
+    %tmp.107 = "targets";
+    %tmp.108 = dup %tmp.106;
+    %tmp.109 = aputv %tmp.108 13 %tmp.107;
+    %tmp.110 = "checks";
+    %tmp.111 = dup %tmp.109;
+    %tmp.112 = aputv %tmp.111 14 %tmp.110;
+    %tmp.113 = "checksDay";
+    %tmp.114 = dup %tmp.112;
+    %tmp.115 = aputv %tmp.114 15 %tmp.113;
+    %tmp.116 = "metBits";
+    %tmp.117 = dup %tmp.115;
+    %tmp.118 = aputv %tmp.117 16 %tmp.116;
+    %tmp.119 = "locked";
+    %tmp.120 = dup %tmp.118;
+    %tmp.121 = aputv %tmp.120 17 %tmp.119;
+    %tmp.122 = "weekKey";
+    %tmp.123 = dup %tmp.121;
+    %tmp.124 = aputv %tmp.123 18 %tmp.122;
+    %tmp.125 = "weekBits";
+    %tmp.126 = dup %tmp.124;
+    %tmp.127 = aputv %tmp.126 19 %tmp.125;
+    %tmp.128 = "questDays";
+    %tmp.129 = dup %tmp.127;
+    %tmp.130 = aputv %tmp.129 20 %tmp.128;
+    %tmp.131 = "questBest";
+    %tmp.132 = dup %tmp.130;
+    %tmp.133 = aputv %tmp.132 21 %tmp.131;
+    %tmp.134 = "questsDone";
+    %tmp.135 = dup %tmp.133;
+    %tmp.136 = aputv %tmp.135 22 %tmp.134;
+    %tmp.137 = "stepDay";
+    %tmp.138 = dup %tmp.136;
+    %tmp.139 = aputv %tmp.138 23 %tmp.137;
+    %tmp.140 = "stepLast";
+    %tmp.141 = dup %tmp.139;
+    %tmp.142 = aputv %tmp.141 24 %tmp.140;
+    %tmp.143 = "stepBank";
+    %tmp.144 = dup %tmp.142;
+    %tmp.145 = aputv %tmp.144 25 %tmp.143;
+    %tmp.146 = "friendName";
+    %tmp.147 = dup %tmp.145;
+    %tmp.148 = aputv %tmp.147 26 %tmp.146;
+    putv self :SQ_BACKUP_KEYS %tmp.148;
+}

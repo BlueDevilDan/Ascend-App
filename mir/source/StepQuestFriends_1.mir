@@ -1,0 +1,931 @@
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Communications,2,14,28]; ]
+import Toybox.Communications;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [PersistedContent,4,14,30]; ]
+import Toybox.PersistedContent;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Time,5,14,18]; ]
+import Toybox.Time;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [WatchUi,6,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 10; @position = 6; @symbol_constdef = [SQ_API_BASE,10,6,17]; ]
+const SQ_API_BASE = "https://step-quest-api.dannykriegel.workers.dev";
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 13; @position = 6; @symbol_constdef = [SQ_KEY_FRIEND_ID,13,6,22]; ]
+const SQ_KEY_FRIEND_ID = "friendId";
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 14; @position = 6; @symbol_constdef = [SQ_KEY_FRIEND_CODE,14,6,24]; ]
+const SQ_KEY_FRIEND_CODE = "friendCode";
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 15; @position = 6; @symbol_constdef = [SQ_KEY_FRIEND_NAME,15,6,24]; ]
+const SQ_KEY_FRIEND_NAME = "friendName";
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 16; @position = 6; @symbol_constdef = [SQ_KEY_FRIEND_CACHE,16,6,25]; ]
+const SQ_KEY_FRIEND_CACHE = "friendCache";
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 17; @position = 6; @symbol_constdef = [SQ_KEY_FRIEND_CACHE_AT,17,6,28]; ]
+const SQ_KEY_FRIEND_CACHE_AT = "friendCacheAt";
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 20; @symbol_functiondef = [sqFriendId,20,9,19]; ]
+function sqFriendId() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_20_22_26_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 21 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_20_22_26_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_20_22_26_0_stop" ]
+    %v.1 = local;
+    symbol [ v %v.1 21 8 9 ];
+    symbol [ Application %tmp.1 21 12 23 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 21 24 31 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ getValue %tmp.3 21 32 40 ];
+    %tmp.3 = getv function %tmp.2 :getValue;
+    symbol [ SQ_KEY_FRIEND_ID %tmp.5 21 41 57 ];
+    %tmp.5 = getv ? :SQ_KEY_FRIEND_ID;
+    %tmp.6 = invoke %tmp.2 %tmp.3(%tmp.5);
+    lputv %v.1 %tmp.6;
+    symbol [ v %v.1 21 8 9 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 22 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_4_24_4_if_stmt:
+    %tmp.7 = lgetv %v.1;
+    symbol [ v %tmp.7 22 8 9 ];
+    symbol [ Lang %tmp.8 22 21 25 ];
+    %tmp.8 = getm $.Toybox.Lang;
+    symbol [ String %tmp.9 22 26 32 ];
+    %tmp.9 = getv %tmp.8 :String;
+    %tmp.10 = isa %tmp.7 %tmp.9;
+    bf %tmp.10 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_4_24_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_4_24_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_34_24_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 23 8 ]
+    %tmp.11 = lgetv %v.1;
+    symbol [ v %tmp.11 23 15 16 ];
+    %tmp.12 = as %tmp.11 { (Lang.String) };
+    ret %tmp.12;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_34_24_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_4_24_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_22_4_24_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 25 4 ]
+    %tmp.13 = null;
+    ret %tmp.13;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_20_22_26_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 28; @symbol_functiondef = [sqFriendCode,28,9,21]; ]
+function sqFriendCode() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_28_24_34_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 29 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_28_24_34_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_28_24_34_0_stop" ]
+    %v.1 = local;
+    symbol [ v %v.1 29 8 9 ];
+    symbol [ Application %tmp.1 29 12 23 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 29 24 31 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ getValue %tmp.3 29 32 40 ];
+    %tmp.3 = getv function %tmp.2 :getValue;
+    symbol [ SQ_KEY_FRIEND_CODE %tmp.5 29 41 59 ];
+    %tmp.5 = getv ? :SQ_KEY_FRIEND_CODE;
+    %tmp.6 = invoke %tmp.2 %tmp.3(%tmp.5);
+    lputv %v.1 %tmp.6;
+    symbol [ v %v.1 29 8 9 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 30 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_4_32_4_if_stmt:
+    %tmp.7 = lgetv %v.1;
+    symbol [ v %tmp.7 30 8 9 ];
+    symbol [ Lang %tmp.8 30 21 25 ];
+    %tmp.8 = getm $.Toybox.Lang;
+    symbol [ String %tmp.9 30 26 32 ];
+    %tmp.9 = getv %tmp.8 :String;
+    %tmp.10 = isa %tmp.7 %tmp.9;
+    bf %tmp.10 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_4_32_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_4_32_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_34_32_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 31 8 ]
+    %tmp.11 = lgetv %v.1;
+    symbol [ v %tmp.11 31 15 16 ];
+    %tmp.12 = as %tmp.11 { (Lang.String) };
+    ret %tmp.12;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_34_32_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_4_32_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_30_4_32_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 33 4 ]
+    %tmp.13 = "------";
+    ret %tmp.13;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_28_24_34_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 36; @symbol_functiondef = [sqFriendName,36,9,21]; ]
+function sqFriendName() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_36_24_42_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 37 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_36_24_42_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_36_24_42_0_stop" ]
+    %v.1 = local;
+    symbol [ v %v.1 37 8 9 ];
+    symbol [ Application %tmp.1 37 12 23 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 37 24 31 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ getValue %tmp.3 37 32 40 ];
+    %tmp.3 = getv function %tmp.2 :getValue;
+    symbol [ SQ_KEY_FRIEND_NAME %tmp.5 37 41 59 ];
+    %tmp.5 = getv ? :SQ_KEY_FRIEND_NAME;
+    %tmp.6 = invoke %tmp.2 %tmp.3(%tmp.5);
+    lputv %v.1 %tmp.6;
+    symbol [ v %v.1 37 8 9 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 38 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_4_40_4_if_stmt:
+    %tmp.7 = lgetv %v.1;
+    symbol [ v %tmp.7 38 8 9 ];
+    symbol [ Lang %tmp.8 38 21 25 ];
+    %tmp.8 = getm $.Toybox.Lang;
+    symbol [ String %tmp.9 38 26 32 ];
+    %tmp.9 = getv %tmp.8 :String;
+    %tmp.10 = isa %tmp.7 %tmp.9;
+    bf %tmp.10 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_4_40_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_4_40_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_34_40_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 39 8 ]
+    %tmp.11 = lgetv %v.1;
+    symbol [ v %tmp.11 39 15 16 ];
+    %tmp.12 = as %tmp.11 { (Lang.String) };
+    ret %tmp.12;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_34_40_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_4_40_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_38_4_40_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 41 4 ]
+    %tmp.13 = "Runner";
+    ret %tmp.13;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_36_24_42_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 45; @symbol_functiondef = [sqCachedFriends,45,9,24]; ]
+function sqCachedFriends() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_45_27_51_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 46 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_45_27_51_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_45_27_51_0_stop" ]
+    %v.1 = local;
+    symbol [ v %v.1 46 8 9 ];
+    symbol [ Application %tmp.1 46 12 23 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 46 24 31 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ getValue %tmp.3 46 32 40 ];
+    %tmp.3 = getv function %tmp.2 :getValue;
+    symbol [ SQ_KEY_FRIEND_CACHE %tmp.5 46 41 60 ];
+    %tmp.5 = getv ? :SQ_KEY_FRIEND_CACHE;
+    %tmp.6 = invoke %tmp.2 %tmp.3(%tmp.5);
+    lputv %v.1 %tmp.6;
+    symbol [ v %v.1 46 8 9 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 47 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_4_49_4_if_stmt:
+    %tmp.7 = lgetv %v.1;
+    symbol [ v %tmp.7 47 8 9 ];
+    symbol [ Lang %tmp.8 47 21 25 ];
+    %tmp.8 = getm $.Toybox.Lang;
+    symbol [ Array %tmp.9 47 26 31 ];
+    %tmp.9 = getv %tmp.8 :Array;
+    %tmp.10 = isa %tmp.7 %tmp.9;
+    bf %tmp.10 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_4_49_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_4_49_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_33_49_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 48 8 ]
+    %tmp.11 = lgetv %v.1;
+    symbol [ v %tmp.11 48 15 16 ];
+    %tmp.12 = as %tmp.11 { (Lang.Array) };
+    ret %tmp.12;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_33_49_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_4_49_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_47_4_49_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 50 4 ]
+    %tmp.13 = newa 0;
+    ret %tmp.13;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_45_27_51_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 55; @symbol_functiondef = [sqRequestOptions,55,9,25]; @symbol_param<0> = [isPost,55,26,32]; @symbol_param<0>_type<0> = [Lang,55,36,40]; @symbol_param<0>_type<1> = [Boolean,55,41,48]; ]
+function sqRequestOptions(isPost as Lang.Boolean) {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_55_50_65_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 56 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_4_61_4_if_stmt:
+    %tmp.1 = lgetv %isPost;
+    symbol [ isPost %tmp.1 56 8 14 ];
+    bf %tmp.1 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_4_61_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_4_61_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_16_61_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 57 8 ]
+    %tmp.2 = newd 2;
+    %tmp.4 = const :method;
+    symbol [ method %tmp.4 58 13 19 const ];
+    symbol [ Communications %tmp.5 58 23 37 ];
+    %tmp.5 = getm $.Toybox.Communications;
+    symbol [ HTTP_REQUEST_METHOD_POST %tmp.6 58 38 62 ];
+    %tmp.6 = getv %tmp.5 :HTTP_REQUEST_METHOD_POST;
+    %tmp.7 = dup %tmp.2;
+    %tmp.8 = aputv %tmp.7 %tmp.4 %tmp.6;
+    %tmp.10 = const :headers;
+    symbol [ headers %tmp.10 59 13 20 const ];
+    %tmp.11 = newd 1;
+    %tmp.12 = "Content-Type";
+    symbol [ Communications %tmp.13 59 44 58 ];
+    %tmp.13 = getm $.Toybox.Communications;
+    symbol [ REQUEST_CONTENT_TYPE_JSON %tmp.14 59 59 84 ];
+    %tmp.14 = getv %tmp.13 :REQUEST_CONTENT_TYPE_JSON;
+    %tmp.15 = dup %tmp.11;
+    %tmp.16 = aputv %tmp.15 %tmp.12 %tmp.14;
+    %tmp.17 = dup %tmp.8;
+    %tmp.18 = aputv %tmp.17 %tmp.10 %tmp.16;
+    ret %tmp.18;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_16_61_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_4_61_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_56_4_61_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 62 4 ]
+    %tmp.19 = newd 1;
+    %tmp.21 = const :method;
+    symbol [ method %tmp.21 63 9 15 const ];
+    symbol [ Communications %tmp.22 63 19 33 ];
+    %tmp.22 = getm $.Toybox.Communications;
+    symbol [ HTTP_REQUEST_METHOD_GET %tmp.23 63 34 57 ];
+    %tmp.23 = getv %tmp.22 :HTTP_REQUEST_METHOD_GET;
+    %tmp.24 = dup %tmp.19;
+    %tmp.25 = aputv %tmp.24 %tmp.21 %tmp.23;
+    ret %tmp.25;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_55_50_65_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 68; @symbol_functiondef = [sqShowFriends,68,9,22]; ]
+function sqShowFriends() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_68_25_70_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 69 4 ]
+    symbol [ WatchUi %tmp.1 69 4 11 ];
+    %tmp.1 = getm $.Toybox.WatchUi;
+    symbol [ switchToView %tmp.2 69 12 24 ];
+    %tmp.2 = getv function %tmp.1 :switchToView;
+    symbol [ FriendsMenu %tmp.6 69 29 40 ];
+    %tmp.6 = getv ? :FriendsMenu;
+    %tmp.3 = newc %tmp.6 ();
+    symbol [ FriendsMenuDelegate %tmp.10 69 48 67 ];
+    %tmp.10 = getv ? :FriendsMenuDelegate;
+    %tmp.7 = newc %tmp.10 ();
+    symbol [ WatchUi %tmp.11 69 71 78 ];
+    %tmp.11 = getm $.Toybox.WatchUi;
+    symbol [ SLIDE_IMMEDIATE %tmp.12 69 79 94 ];
+    %tmp.12 = getv %tmp.11 :SLIDE_IMMEDIATE;
+    invoke %tmp.1 %tmp.2(%tmp.3, %tmp.7, %tmp.12);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_68_25_70_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 74; @symbol_classdef = [SQFriendsService,74,6,22]; ]
+class SQFriendsService {
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 74; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 74; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 75; @position = 8; @symbol_vardef = [mKind,75,8,13]; ]
+    var mKind;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 77; @symbol_functiondef = [initialize,77,13,23]; @symbol_param<0> = [kind,77,24,28]; ]
+    function initialize(kind) as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_77_30_79_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 78 8 ]
+        %tmp.1 = lgetv %kind;
+        symbol [ kind %tmp.1 78 16 20 ];
+        symbol [ mKind ? 78 8 13 ];
+        putv self :mKind %tmp.1;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_77_30_79_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 81; @symbol_functiondef = [doJoin,81,13,19]; ]
+    function doJoin() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_81_22_83_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 82 8 ]
+        %tmp.1 = self;
+        symbol [ send %tmp.2 82 8 12 ];
+        %tmp.2 = getv function %tmp.1 :send;
+        %tmp.3 = "/join";
+        %tmp.4 = newd 1;
+        %tmp.5 = "name";
+        %tmp.6 = self;
+        symbol [ sqFriendName %tmp.7 82 34 46 ];
+        %tmp.7 = getv function %tmp.6 :sqFriendName;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = dup %tmp.4;
+        %tmp.10 = aputv %tmp.9 %tmp.5 %tmp.8;
+        %tmp.11 = true;
+        invoke %tmp.1 %tmp.2(%tmp.3, %tmp.10, %tmp.11);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_81_22_83_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 85; @symbol_functiondef = [doAdd,85,13,18]; @symbol_param<0> = [code,85,19,23]; ]
+    function doAdd(code) {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_85_25_92_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 86 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_85_25_92_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_85_25_92_4_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 86 12 14 ];
+        %tmp.1 = self;
+        symbol [ sqFriendId %tmp.2 86 17 27 ];
+        %tmp.2 = getv function %tmp.1 :sqFriendId;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %id.1 %tmp.3;
+        symbol [ id %id.1 86 12 14 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 87 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_8_90_8_if_stmt:
+        %tmp.4 = lgetv %id.1;
+        symbol [ id %tmp.4 87 12 14 ];
+        %tmp.5 = null;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_8_90_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_8_90_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_24_90_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 88 12 ]
+        %tmp.7 = self;
+        symbol [ sqMessageView %tmp.8 88 12 25 ];
+        %tmp.8 = getv function %tmp.7 :sqMessageView;
+        %tmp.9 = "Join friends first";
+        invoke %tmp.7 %tmp.8(%tmp.9);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 89 12 ]
+        ret ?;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_24_90_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_8_90_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_87_8_90_8_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 91 8 ]
+        %tmp.10 = self;
+        symbol [ send %tmp.11 91 8 12 ];
+        %tmp.11 = getv function %tmp.10 :send;
+        %tmp.12 = "/friend";
+        %tmp.13 = newd 2;
+        %tmp.14 = "id";
+        %tmp.15 = lgetv %id.1;
+        symbol [ id %tmp.15 91 34 36 ];
+        %tmp.16 = dup %tmp.13;
+        %tmp.17 = aputv %tmp.16 %tmp.14 %tmp.15;
+        %tmp.18 = "code";
+        %tmp.19 = lgetv %code;
+        symbol [ code %tmp.19 91 48 52 ];
+        %tmp.20 = dup %tmp.17;
+        %tmp.21 = aputv %tmp.20 %tmp.18 %tmp.19;
+        %tmp.22 = true;
+        invoke %tmp.10 %tmp.11(%tmp.12, %tmp.21, %tmp.22);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_85_25_92_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 94; @symbol_functiondef = [doFetch,94,13,20]; ]
+    function doFetch() {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_94_23_101_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 95 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_94_23_101_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_94_23_101_4_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 95 12 14 ];
+        %tmp.1 = self;
+        symbol [ sqFriendId %tmp.2 95 17 27 ];
+        %tmp.2 = getv function %tmp.1 :sqFriendId;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %id.1 %tmp.3;
+        symbol [ id %id.1 95 12 14 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 96 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_8_99_8_if_stmt:
+        %tmp.4 = lgetv %id.1;
+        symbol [ id %tmp.4 96 12 14 ];
+        %tmp.5 = null;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_8_99_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_8_99_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_24_99_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 97 12 ]
+        %tmp.7 = self;
+        symbol [ sqMessageView %tmp.8 97 12 25 ];
+        %tmp.8 = getv function %tmp.7 :sqMessageView;
+        %tmp.9 = "Join friends first";
+        invoke %tmp.7 %tmp.8(%tmp.9);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 98 12 ]
+        ret ?;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_24_99_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_8_99_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_96_8_99_8_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 100 8 ]
+        %tmp.10 = self;
+        symbol [ send %tmp.11 100 8 12 ];
+        %tmp.11 = getv function %tmp.10 :send;
+        %tmp.12 = "/friends?id=";
+        %tmp.13 = lgetv %id.1;
+        symbol [ id %tmp.13 100 30 32 ];
+        %tmp.14 = add %tmp.12 %tmp.13;
+        %tmp.15 = null;
+        %tmp.16 = false;
+        invoke %tmp.10 %tmp.11(%tmp.14, %tmp.15, %tmp.16);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_94_23_101_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 103; @symbol_functiondef = [doSync,103,13,19]; @symbol_param<0> = [streak,103,20,26]; @symbol_param<1> = [best,103,28,32]; @symbol_param<2> = [day,103,34,37]; ]
+    function doSync(streak, best, day) {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_103_39_115_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 104 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_103_39_115_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_103_39_115_4_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 104 12 14 ];
+        %tmp.1 = self;
+        symbol [ sqFriendId %tmp.2 104 17 27 ];
+        %tmp.2 = getv function %tmp.1 :sqFriendId;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %id.1 %tmp.3;
+        symbol [ id %id.1 104 12 14 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 105 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_8_107_8_if_stmt:
+        %tmp.4 = lgetv %id.1;
+        symbol [ id %tmp.4 105 12 14 ];
+        %tmp.5 = null;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_8_107_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_8_107_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_24_107_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 106 12 ]
+        ret ?;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_24_107_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_8_107_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_105_8_107_8_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 108 8 ]
+        %tmp.7 = self;
+        symbol [ send %tmp.8 108 8 12 ];
+        %tmp.8 = getv function %tmp.7 :send;
+        %tmp.9 = "/sync";
+        %tmp.10 = newd 5;
+        %tmp.11 = "id";
+        %tmp.12 = lgetv %id.1;
+        symbol [ id %tmp.12 109 20 22 ];
+        %tmp.13 = dup %tmp.10;
+        %tmp.14 = aputv %tmp.13 %tmp.11 %tmp.12;
+        %tmp.15 = "name";
+        %tmp.16 = self;
+        symbol [ sqFriendName %tmp.17 110 22 34 ];
+        %tmp.17 = getv function %tmp.16 :sqFriendName;
+        %tmp.18 = invoke %tmp.16 %tmp.17();
+        %tmp.19 = dup %tmp.14;
+        %tmp.20 = aputv %tmp.19 %tmp.15 %tmp.18;
+        %tmp.21 = "streak";
+        %tmp.22 = lgetv %streak;
+        symbol [ streak %tmp.22 111 24 30 ];
+        %tmp.23 = dup %tmp.20;
+        %tmp.24 = aputv %tmp.23 %tmp.21 %tmp.22;
+        %tmp.25 = "best";
+        %tmp.26 = lgetv %best;
+        symbol [ best %tmp.26 112 22 26 ];
+        %tmp.27 = dup %tmp.24;
+        %tmp.28 = aputv %tmp.27 %tmp.25 %tmp.26;
+        %tmp.29 = "day";
+        %tmp.30 = lgetv %day;
+        symbol [ day %tmp.30 113 21 24 ];
+        %tmp.31 = dup %tmp.28;
+        %tmp.32 = aputv %tmp.31 %tmp.29 %tmp.30;
+        %tmp.33 = true;
+        invoke %tmp.7 %tmp.8(%tmp.9, %tmp.32, %tmp.33);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_103_39_115_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 117; @symbol_functiondef = [send,117,13,17]; @symbol_param<0> = [path,117,18,22]; @symbol_param<0>_type<0> = [Lang,117,26,30]; @symbol_param<0>_type<1> = [String,117,31,37]; @symbol_param<1> = [body,117,39,43]; @symbol_param<2> = [isPost,117,45,51]; @symbol_param<2>_type<0> = [Lang,117,55,59]; @symbol_param<2>_type<1> = [Boolean,117,60,67]; ]
+    function send(path as Lang.String, body, isPost as Lang.Boolean) {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_117_69_119_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 118 8 ]
+        symbol [ Communications %tmp.1 118 8 22 ];
+        %tmp.1 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.2 118 23 37 ];
+        %tmp.2 = getv function %tmp.1 :makeWebRequest;
+        symbol [ SQ_API_BASE %tmp.4 118 38 49 ];
+        %tmp.4 = getv ? :SQ_API_BASE;
+        %tmp.5 = lgetv %path;
+        symbol [ path %tmp.5 118 52 56 ];
+        %tmp.6 = add %tmp.4 %tmp.5;
+        %tmp.7 = lgetv %body;
+        symbol [ body %tmp.7 118 58 62 ];
+        %tmp.8 = self;
+        symbol [ sqRequestOptions %tmp.9 118 64 80 ];
+        %tmp.9 = getv function %tmp.8 :sqRequestOptions;
+        %tmp.10 = lgetv %isPost;
+        symbol [ isPost %tmp.10 118 81 87 ];
+        %tmp.11 = invoke %tmp.8 %tmp.9(%tmp.10);
+        %tmp.12 = self;
+        symbol [ method %tmp.13 118 90 96 ];
+        %tmp.13 = getv function %tmp.12 :method;
+        %tmp.15 = const :onResponse;
+        symbol [ onResponse %tmp.15 118 98 108 const ];
+        %tmp.16 = invoke %tmp.12 %tmp.13(%tmp.15);
+        invoke %tmp.1 %tmp.2(%tmp.6, %tmp.7, %tmp.11, %tmp.16);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_117_69_119_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 121; @symbol_functiondef = [onResponse,121,13,23]; @symbol_param<0> = [code,121,24,28]; @symbol_param<0>_type<0> = [Lang,121,32,36]; @symbol_param<0>_type<1> = [Number,121,37,43]; @symbol_param<1> = [data,121,45,49]; @symbol_param<1>_type<0> = [Lang,121,61,65]; @symbol_param<1>_type<1> = [ByteArray,121,66,75]; @symbol_param<1>_type<2> = [Lang,121,79,83]; @symbol_param<1>_type<3> = [Dictionary,121,84,94]; @symbol_param<1>_type<4> = [Lang,121,98,102]; @symbol_param<1>_type<5> = [String,121,103,109]; @symbol_param<1>_type<6> = [PersistedContent,121,113,129]; @symbol_param<1>_type<7> = [Iterator,121,130,138]; ]
+    function onResponse(code as Lang.Number, data as Null or Lang.ByteArray or Lang.Dictionary or Lang.String or PersistedContent.Iterator) as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_121_148_165_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 122 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_121_148_165_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_121_148_165_4_stop" ]
+        %ok.1 = local;
+        symbol [ ok %ok.1 122 12 14 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_17_122_66_begin:
+        %tmp.1 = lgetv %code;
+        symbol [ code %tmp.1 122 18 22 ];
+        %tmp.2 = 200;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        %tmp.4 = dup %tmp.3;
+        bf %tmp.4 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_34_122_66_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_34_122_66_true:
+        %tmp.5 = lgetv %data;
+        symbol [ data %tmp.5 122 35 39 ];
+        symbol [ Lang %tmp.6 122 51 55 ];
+        %tmp.6 = getm $.Toybox.Lang;
+        symbol [ Dictionary %tmp.7 122 56 66 ];
+        %tmp.7 = getv %tmp.6 :Dictionary;
+        %tmp.8 = isa %tmp.5 %tmp.7;
+        %tmp.9 = and %tmp.3 %tmp.8;
+        push %tmp.9;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_34_122_66_end:
+        %tmp.10 = phi [%tmp.4 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_17_122_66_begin] [%tmp.9 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_34_122_66_true] [%tmp.10 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_122_34_122_66_end];
+        lputv %ok.1 %tmp.10;
+        symbol [ ok %ok.1 122 12 14 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 124 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_8_163_8_if_stmt:
+        symbol [ mKind %tmp.12 124 12 17 ];
+        %tmp.12 = getv ? :mKind;
+        %tmp.14 = const :join;
+        symbol [ join %tmp.14 124 22 26 const ];
+        %tmp.15 = eq %tmp.12 %tmp.14;
+        bf %tmp.15 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_8_163_8_if_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_8_163_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_28_137_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 125 12 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_12_136_12_if_stmt:
+        %tmp.16 = lgetv %ok.1;
+        symbol [ ok %tmp.16 125 16 18 ];
+        bf %tmp.16 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_12_136_12_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_12_136_12_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 126 16 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_stop" ]
+        %d.2 = local;
+        symbol [ d %d.2 126 20 21 ];
+        %tmp.17 = lgetv %data;
+        symbol [ data %tmp.17 126 24 28 ];
+        %tmp.18 = as %tmp.17 Lang.Dictionary;
+        symbol [ Lang %tmp.18 126 32 36 ];
+        symbol [ Dictionary %tmp.18 126 37 47 ];
+        lputv %d.2 %tmp.18;
+        symbol [ d %d.2 126 20 21 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 127 16 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_stop" ]
+        %id.3 = local;
+        symbol [ id %id.3 127 20 22 ];
+        %tmp.19 = lgetv %d.2;
+        symbol [ d %tmp.19 127 25 26 ];
+        %tmp.20 = "id";
+        %tmp.21 = agetv %tmp.19 %tmp.20;
+        lputv %id.3 %tmp.21;
+        symbol [ id %id.3 127 20 22 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 128 16 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_stop" ]
+        %c.4 = local;
+        symbol [ c %c.4 128 20 21 ];
+        %tmp.22 = lgetv %d.2;
+        symbol [ d %tmp.22 128 24 25 ];
+        %tmp.23 = "code";
+        %tmp.24 = agetv %tmp.22 %tmp.23;
+        lputv %c.4 %tmp.24;
+        symbol [ c %c.4 128 20 21 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 129 16 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_16_132_16_if_stmt:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_20_129_67_begin:
+        %tmp.25 = lgetv %id.3;
+        symbol [ id %tmp.25 129 20 22 ];
+        symbol [ Lang %tmp.26 129 34 38 ];
+        %tmp.26 = getm $.Toybox.Lang;
+        symbol [ String %tmp.27 129 39 45 ];
+        %tmp.27 = getv %tmp.26 :String;
+        %tmp.28 = isa %tmp.25 %tmp.27;
+        bf %tmp.28 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_16_132_16_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_49_129_67_true:
+        %tmp.29 = lgetv %c.4;
+        symbol [ c %tmp.29 129 49 50 ];
+        symbol [ Lang %tmp.30 129 62 66 ];
+        %tmp.30 = getm $.Toybox.Lang;
+        symbol [ String %tmp.31 129 67 73 ];
+        %tmp.31 = getv %tmp.30 :String;
+        %tmp.32 = isa %tmp.29 %tmp.31;
+        push %tmp.32;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_49_129_67_end:
+        %tmp.33 = phi [%tmp.28 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_20_129_67_begin] [%tmp.32 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_49_129_67_true] [%tmp.33 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_49_129_67_end];
+        bf %tmp.33 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_16_132_16_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_16_132_16_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_75_132_16_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 130 20 ]
+        symbol [ Application %tmp.34 130 20 31 ];
+        %tmp.34 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.35 130 32 39 ];
+        %tmp.35 = getv %tmp.34 :Storage;
+        symbol [ setValue %tmp.36 130 40 48 ];
+        %tmp.36 = getv function %tmp.35 :setValue;
+        symbol [ SQ_KEY_FRIEND_ID %tmp.38 130 49 65 ];
+        %tmp.38 = getv ? :SQ_KEY_FRIEND_ID;
+        %tmp.39 = lgetv %id.3;
+        symbol [ id %tmp.39 130 67 69 ];
+        %tmp.40 = as %tmp.39 { (Lang.String) };
+        invoke %tmp.35 %tmp.36(%tmp.38, %tmp.40);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 131 20 ]
+        symbol [ Application %tmp.41 131 20 31 ];
+        %tmp.41 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.42 131 32 39 ];
+        %tmp.42 = getv %tmp.41 :Storage;
+        symbol [ setValue %tmp.43 131 40 48 ];
+        %tmp.43 = getv function %tmp.42 :setValue;
+        symbol [ SQ_KEY_FRIEND_CODE %tmp.45 131 49 67 ];
+        %tmp.45 = getv ? :SQ_KEY_FRIEND_CODE;
+        %tmp.46 = lgetv %c.4;
+        symbol [ c %tmp.46 131 69 70 ];
+        %tmp.47 = as %tmp.46 { (Lang.String) };
+        invoke %tmp.42 %tmp.43(%tmp.45, %tmp.47);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_75_132_16_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_16_132_16_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_129_16_132_16_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 133 16 ]
+        %tmp.48 = self;
+        symbol [ sqShowFriends %tmp.49 133 16 29 ];
+        %tmp.49 = getv function %tmp.48 :sqShowFriends;
+        invoke %tmp.48 %tmp.49();
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_20_134_12_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_12_136_12_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_12_136_12_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_134_19_136_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 135 16 ]
+        %tmp.50 = self;
+        symbol [ sqMessageView %tmp.51 135 16 29 ];
+        %tmp.51 = getv function %tmp.50 :sqMessageView;
+        %tmp.52 = "Join failed: code ";
+        %tmp.53 = lgetv %code;
+        symbol [ code %tmp.53 135 53 57 ];
+        symbol [ toString %tmp.54 135 58 66 ];
+        %tmp.54 = getv function %tmp.53 :toString;
+        %tmp.55 = invoke %tmp.53 %tmp.54();
+        %tmp.56 = add %tmp.52 %tmp.55;
+        invoke %tmp.50 %tmp.51(%tmp.56);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_134_19_136_12_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_125_12_136_12_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_28_137_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_8_163_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_8_163_8_if_false:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 137 15 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_15_163_8_if_stmt:
+        symbol [ mKind %tmp.58 137 19 24 ];
+        %tmp.58 = getv ? :mKind;
+        %tmp.60 = const :fetch;
+        symbol [ fetch %tmp.60 137 29 34 const ];
+        %tmp.61 = eq %tmp.58 %tmp.60;
+        bf %tmp.61 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_15_163_8_if_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_15_163_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_36_155_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 138 12 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_12_154_12_if_stmt:
+        %tmp.62 = lgetv %ok.1;
+        symbol [ ok %tmp.62 138 16 18 ];
+        bf %tmp.62 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_12_154_12_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_12_154_12_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_20_152_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 139 16 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_20_152_12_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_20_152_12_stop" ]
+        %list.5 = local;
+        symbol [ list %list.5 139 20 24 ];
+        %tmp.63 = lgetv %data;
+        symbol [ data %tmp.63 139 28 32 ];
+        %tmp.64 = as %tmp.63 Lang.Dictionary;
+        symbol [ Lang %tmp.64 139 36 40 ];
+        symbol [ Dictionary %tmp.64 139 41 51 ];
+        %tmp.65 = "friends";
+        %tmp.66 = agetv %tmp.64 %tmp.65;
+        lputv %list.5 %tmp.66;
+        symbol [ list %list.5 139 20 24 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 140 16 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_16_150_16_if_stmt:
+        %tmp.67 = lgetv %list.5;
+        symbol [ list %tmp.67 140 20 24 ];
+        symbol [ Lang %tmp.68 140 36 40 ];
+        %tmp.68 = getm $.Toybox.Lang;
+        symbol [ Array %tmp.69 140 41 46 ];
+        %tmp.69 = getv %tmp.68 :Array;
+        %tmp.70 = isa %tmp.67 %tmp.69;
+        bf %tmp.70 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_16_150_16_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_16_150_16_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_48_150_16_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 141 20 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_48_150_16_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_48_150_16_stop" ]
+        %cache.6 = local;
+        symbol [ cache %cache.6 141 24 29 ];
+        %tmp.71 = newa 0;
+        lputv %cache.6 %tmp.71;
+        symbol [ cache %cache.6 141 24 29 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 142 20 ]
+        for @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_test @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_incr @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_init:
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_begin" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_end" ]
+        %i.7 = local;
+        symbol [ i %i.7 142 29 30 ];
+        %tmp.72 = 0;
+        lputv %i.7 %tmp.72;
+        symbol [ i %i.7 142 29 30 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_test:
+        %tmp.73 = lgetv %i.7;
+        symbol [ i %tmp.73 142 36 37 ];
+        %tmp.74 = lgetv %list.5;
+        symbol [ list %tmp.74 142 40 44 ];
+        %tmp.75 = as %tmp.74 { (Lang.Array) };
+        symbol [ size %tmp.76 142 45 49 ];
+        %tmp.76 = getv function %tmp.75 :size;
+        %tmp.77 = invoke %tmp.75 %tmp.76();
+        %tmp.78 = lt %tmp.73 %tmp.77;
+        bf %tmp.78 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_begin:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_58_147_20_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 143 24 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_58_147_20_start" "_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_58_147_20_stop" ]
+        %f.8 = local;
+        symbol [ f %f.8 143 28 29 ];
+        %tmp.79 = lgetv %list.5;
+        symbol [ list %tmp.79 143 32 36 ];
+        %tmp.80 = as %tmp.79 { (Lang.Array) };
+        %tmp.81 = lgetv %i.7;
+        symbol [ i %tmp.81 143 37 38 ];
+        %tmp.82 = agetv %tmp.80 %tmp.81;
+        lputv %f.8 %tmp.82;
+        symbol [ f %f.8 143 28 29 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 144 24 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_24_146_24_if_stmt:
+        %tmp.83 = lgetv %f.8;
+        symbol [ f %tmp.83 144 28 29 ];
+        symbol [ Lang %tmp.84 144 41 45 ];
+        %tmp.84 = getm $.Toybox.Lang;
+        symbol [ Dictionary %tmp.85 144 46 56 ];
+        %tmp.85 = getv %tmp.84 :Dictionary;
+        %tmp.86 = isa %tmp.83 %tmp.85;
+        bf %tmp.86 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_24_146_24_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_24_146_24_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_58_146_24_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 145 28 ]
+        %tmp.87 = lgetv %cache.6;
+        symbol [ cache %tmp.87 145 28 33 ];
+        symbol [ add %tmp.88 145 34 37 ];
+        %tmp.88 = getv function %tmp.87 :add;
+        %tmp.89 = newa 4;
+        %tmp.90 = lgetv %f.8;
+        symbol [ f %tmp.90 145 39 40 ];
+        %tmp.91 = as %tmp.90 { (Lang.Dictionary) };
+        %tmp.92 = "name";
+        %tmp.93 = agetv %tmp.91 %tmp.92;
+        %tmp.94 = dup %tmp.89;
+        %tmp.95 = aputv %tmp.94 0 %tmp.93;
+        %tmp.96 = lgetv %f.8;
+        symbol [ f %tmp.96 145 50 51 ];
+        %tmp.97 = as %tmp.96 { (Lang.Dictionary) };
+        %tmp.98 = "streak";
+        %tmp.99 = agetv %tmp.97 %tmp.98;
+        %tmp.100 = dup %tmp.95;
+        %tmp.101 = aputv %tmp.100 1 %tmp.99;
+        %tmp.102 = lgetv %f.8;
+        symbol [ f %tmp.102 145 63 64 ];
+        %tmp.103 = as %tmp.102 { (Lang.Dictionary) };
+        %tmp.104 = "best";
+        %tmp.105 = agetv %tmp.103 %tmp.104;
+        %tmp.106 = dup %tmp.101;
+        %tmp.107 = aputv %tmp.106 2 %tmp.105;
+        %tmp.108 = lgetv %f.8;
+        symbol [ f %tmp.108 145 74 75 ];
+        %tmp.109 = as %tmp.108 { (Lang.Dictionary) };
+        %tmp.110 = "day";
+        %tmp.111 = agetv %tmp.109 %tmp.110;
+        %tmp.112 = dup %tmp.107;
+        %tmp.113 = aputv %tmp.112 3 %tmp.111;
+        invoke %tmp.87 %tmp.88(%tmp.113);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_58_146_24_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_24_146_24_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_144_24_146_24_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_58_147_20_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_incr:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 142 ]
+        %tmp.116 = lgetv %i.7;
+        symbol [ i %tmp.116 142 53 54 ];
+        %tmp.117 = add %tmp.116 1;
+        lputv %i.7 %tmp.117;
+        symbol [ i %i.7 142 53 54 ];
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_test;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_142_20_147_20_for_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 148 20 ]
+        symbol [ Application %tmp.118 148 20 31 ];
+        %tmp.118 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.119 148 32 39 ];
+        %tmp.119 = getv %tmp.118 :Storage;
+        symbol [ setValue %tmp.120 148 40 48 ];
+        %tmp.120 = getv function %tmp.119 :setValue;
+        symbol [ SQ_KEY_FRIEND_CACHE %tmp.122 148 49 68 ];
+        %tmp.122 = getv ? :SQ_KEY_FRIEND_CACHE;
+        %tmp.123 = lgetv %cache.6;
+        symbol [ cache %tmp.123 148 70 75 ];
+        invoke %tmp.119 %tmp.120(%tmp.122, %tmp.123);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 149 20 ]
+        symbol [ Application %tmp.124 149 20 31 ];
+        %tmp.124 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.125 149 32 39 ];
+        %tmp.125 = getv %tmp.124 :Storage;
+        symbol [ setValue %tmp.126 149 40 48 ];
+        %tmp.126 = getv function %tmp.125 :setValue;
+        symbol [ SQ_KEY_FRIEND_CACHE_AT %tmp.128 149 49 71 ];
+        %tmp.128 = getv ? :SQ_KEY_FRIEND_CACHE_AT;
+        symbol [ Time %tmp.129 149 73 77 ];
+        %tmp.129 = getm $.Toybox.Time;
+        symbol [ now %tmp.130 149 78 81 ];
+        %tmp.130 = getv function %tmp.129 :now;
+        %tmp.131 = invoke %tmp.129 %tmp.130();
+        symbol [ value %tmp.132 149 84 89 ];
+        %tmp.132 = getv function %tmp.131 :value;
+        %tmp.133 = invoke %tmp.131 %tmp.132();
+        invoke %tmp.125 %tmp.126(%tmp.128, %tmp.133);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_48_150_16_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_16_150_16_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_140_16_150_16_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 151 16 ]
+        %tmp.134 = self;
+        symbol [ sqShowFriends %tmp.135 151 16 29 ];
+        %tmp.135 = getv function %tmp.134 :sqShowFriends;
+        invoke %tmp.134 %tmp.135();
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_20_152_12_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_12_154_12_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_12_154_12_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_152_19_154_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 153 16 ]
+        %tmp.136 = self;
+        symbol [ sqMessageView %tmp.137 153 16 29 ];
+        %tmp.137 = getv function %tmp.136 :sqMessageView;
+        %tmp.138 = "Could not update friends";
+        invoke %tmp.136 %tmp.137(%tmp.138);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_152_19_154_12_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_138_12_154_12_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_36_155_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_15_163_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_15_163_8_if_false:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 155 15 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_15_163_8_if_stmt:
+        symbol [ mKind %tmp.140 155 19 24 ];
+        %tmp.140 = getv ? :mKind;
+        %tmp.142 = const :add;
+        symbol [ add %tmp.142 155 29 32 const ];
+        %tmp.143 = eq %tmp.140 %tmp.142;
+        bf %tmp.143 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_15_163_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_15_163_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_34_163_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 156 12 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_12_162_12_if_stmt:
+        %tmp.144 = lgetv %ok.1;
+        symbol [ ok %tmp.144 156 16 18 ];
+        bf %tmp.144 @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_12_162_12_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_12_162_12_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_20_160_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 158 16 ]
+        symbol [ WatchUi %tmp.145 158 16 23 ];
+        %tmp.145 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.146 158 24 31 ];
+        %tmp.146 = getv function %tmp.145 :popView;
+        symbol [ WatchUi %tmp.147 158 32 39 ];
+        %tmp.147 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_IMMEDIATE %tmp.148 158 40 55 ];
+        %tmp.148 = getv %tmp.147 :SLIDE_IMMEDIATE;
+        invoke %tmp.145 %tmp.146(%tmp.148);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 159 16 ]
+        symbol [ SQFriendsService %tmp.152 159 20 36 ];
+        %tmp.152 = getv ? :SQFriendsService;
+        %tmp.154 = const :fetch;
+        symbol [ fetch %tmp.154 159 38 43 const ];
+        %tmp.149 = newc %tmp.152 (%tmp.154);
+        symbol [ doFetch %tmp.155 159 45 52 ];
+        %tmp.155 = getv function %tmp.149 :doFetch;
+        invoke %tmp.149 %tmp.155();
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_20_160_12_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_12_162_12_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_12_162_12_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_160_19_162_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 161 16 ]
+        %tmp.156 = self;
+        symbol [ sqMessageView %tmp.157 161 16 29 ];
+        %tmp.157 = getv function %tmp.156 :sqMessageView;
+        %tmp.158 = "Could not add friend. Check the code.";
+        invoke %tmp.156 %tmp.157(%tmp.158);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_160_19_162_12_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_156_12_162_12_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_34_163_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_15_163_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_155_15_163_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_137_15_163_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_124_8_163_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_121_148_165_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 169; @symbol_functiondef = [sqSyncFriends,169,9,22]; @symbol_param<0> = [streak,169,23,29]; @symbol_param<1> = [best,169,31,35]; @symbol_param<2> = [day,169,37,40]; ]
+function sqSyncFriends(streak, best, day) {
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_169_42_171_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc" 170 4 ]
+    symbol [ SQFriendsService %tmp.4 170 8 24 ];
+    %tmp.4 = getv ? :SQFriendsService;
+    %tmp.6 = const :sync;
+    symbol [ sync %tmp.6 170 26 30 const ];
+    %tmp.1 = newc %tmp.4 (%tmp.6);
+    symbol [ doSync %tmp.7 170 32 38 ];
+    %tmp.7 = getv function %tmp.1 :doSync;
+    %tmp.8 = lgetv %streak;
+    symbol [ streak %tmp.8 170 39 45 ];
+    %tmp.9 = lgetv %best;
+    symbol [ best %tmp.9 170 47 51 ];
+    %tmp.10 = lgetv %day;
+    symbol [ day %tmp.10 170 53 56 ];
+    invoke %tmp.1 %tmp.7(%tmp.8, %tmp.9, %tmp.10);
+_Users_daniel_Downloads_step_quest_source_StepQuestFriends_1_mc_169_42_171_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestFriends_1.mc"; @line = 1; ]
+<init> {
+}

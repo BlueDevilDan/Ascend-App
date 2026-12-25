@@ -1,0 +1,937 @@
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Attention,2,14,23]; ]
+import Toybox.Attention;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Time,4,14,18]; ]
+import Toybox.Time;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 6; @position = 6; @symbol_constdef = [SQ_XP_PER_GOAL,6,6,20]; ]
+const SQ_XP_PER_GOAL = 100;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 7; @position = 6; @symbol_constdef = [SQ_XP_STRETCH_BONUS,7,6,25]; ]
+const SQ_XP_STRETCH_BONUS = 50;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 8; @position = 6; @symbol_constdef = [SQ_STRETCH_STEPS,8,6,22]; ]
+const SQ_STRETCH_STEPS = 15000;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 9; @position = 6; @symbol_constdef = [SQ_XP_PER_LEVEL,9,6,21]; ]
+const SQ_XP_PER_LEVEL = 200;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 10; @position = 6; @symbol_constdef = [SQ_DEFAULT_GOAL,10,6,21]; ]
+const SQ_DEFAULT_GOAL = 10000;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 11; @position = 6; @symbol_constdef = [SQ_GOAL_OPTIONS,11,6,21]; ]
+const SQ_GOAL_OPTIONS;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 13; @position = 6; @symbol_constdef = [SQ_STAGE_LEVELS,13,6,21]; ]
+const SQ_STAGE_LEVELS;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 14; @position = 6; @symbol_constdef = [SQ_STAGE_NAMES,14,6,20]; ]
+const SQ_STAGE_NAMES;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 16; @position = 6; @symbol_constdef = [SQ_QUOTES,16,6,15]; ]
+const SQ_QUOTES;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 28; @symbol_functiondef = [sqGetInt,28,9,17]; @symbol_param<0> = [key,28,18,21]; @symbol_param<0>_type<0> = [Lang,28,25,29]; @symbol_param<0>_type<1> = [String,28,30,36]; @symbol_param<1> = [def,28,38,41]; @symbol_param<1>_type<0> = [Lang,28,45,49]; @symbol_param<1>_type<1> = [Number,28,50,56]; @symbol_return<0> = [Lang,28,61,65]; @symbol_return<1> = [Number,28,66,72]; ]
+function sqGetInt(key as Lang.String, def as Lang.Number) as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_28_73_31_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 29 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_28_73_31_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_28_73_31_0_stop" ]
+    %v.1 = local;
+    symbol [ v %v.1 29 8 9 ];
+    symbol [ Application %tmp.1 29 12 23 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 29 24 31 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ getValue %tmp.3 29 32 40 ];
+    %tmp.3 = getv function %tmp.2 :getValue;
+    %tmp.4 = lgetv %key;
+    symbol [ key %tmp.4 29 41 44 ];
+    %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+    lputv %v.1 %tmp.5;
+    symbol [ v %v.1 29 8 9 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 30 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_begin:
+    %tmp.6 = lgetv %v.1;
+    symbol [ v %tmp.6 30 12 13 ];
+    %tmp.7 = null;
+    %tmp.8 = ne %tmp.6 %tmp.7;
+    bf %tmp.8 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_true:
+    %tmp.9 = lgetv %v.1;
+    symbol [ v %tmp.9 30 26 27 ];
+    %tmp.10 = as %tmp.9 { (!Null) };
+    %tmp.11 = as %tmp.10 Lang.Number;
+    symbol [ Lang %tmp.11 30 31 35 ];
+    symbol [ Number %tmp.11 30 36 42 ];
+    push %tmp.11;
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_else_false:
+    %tmp.12 = lgetv %def;
+    symbol [ def %tmp.12 30 46 49 ];
+    push %tmp.12;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_end:
+    %tmp.13 = phi [%tmp.8 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_begin] [%tmp.11 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_true] [%tmp.12 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_else_false] [%tmp.13 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_30_11_30_46_end];
+    ret %tmp.13;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_28_73_31_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 34; @symbol_functiondef = [sqGoal,34,9,15]; @symbol_return<0> = [Lang,34,21,25]; @symbol_return<1> = [Number,34,26,32]; ]
+function sqGoal() as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_34_33_36_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 35 4 ]
+    %tmp.1 = self;
+    symbol [ sqGetInt %tmp.2 35 11 19 ];
+    %tmp.2 = getv function %tmp.1 :sqGetInt;
+    %tmp.3 = "goal";
+    symbol [ SQ_DEFAULT_GOAL %tmp.5 35 28 43 ];
+    %tmp.5 = getv ? :SQ_DEFAULT_GOAL;
+    %tmp.6 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.5);
+    ret %tmp.6;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_34_33_36_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 39; @symbol_functiondef = [sqTodayNumber,39,9,22]; @symbol_return<0> = [Lang,39,28,32]; @symbol_return<1> = [Number,39,33,39]; ]
+function sqTodayNumber() as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_39_40_41_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 40 4 ]
+    symbol [ Time %tmp.1 40 11 15 ];
+    %tmp.1 = getm $.Toybox.Time;
+    symbol [ now %tmp.2 40 16 19 ];
+    %tmp.2 = getv function %tmp.1 :now;
+    %tmp.3 = invoke %tmp.1 %tmp.2();
+    symbol [ value %tmp.4 40 22 27 ];
+    %tmp.4 = getv function %tmp.3 :value;
+    %tmp.5 = invoke %tmp.3 %tmp.4();
+    %tmp.6 = 86400;
+    %tmp.7 = div %tmp.5 %tmp.6;
+    ret %tmp.7;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_39_40_41_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 43; @symbol_functiondef = [sqLevel,43,9,16]; @symbol_param<0> = [xp,43,17,19]; @symbol_param<0>_type<0> = [Lang,43,23,27]; @symbol_param<0>_type<1> = [Number,43,28,34]; @symbol_return<0> = [Lang,43,39,43]; @symbol_return<1> = [Number,43,44,50]; ]
+function sqLevel(xp as Lang.Number) as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_43_51_45_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 44 4 ]
+    %tmp.1 = lgetv %xp;
+    symbol [ xp %tmp.1 44 11 13 ];
+    symbol [ SQ_XP_PER_LEVEL %tmp.3 44 16 31 ];
+    %tmp.3 = getv ? :SQ_XP_PER_LEVEL;
+    %tmp.4 = div %tmp.1 %tmp.3;
+    %tmp.5 = 1;
+    %tmp.6 = add %tmp.4 %tmp.5;
+    ret %tmp.6;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_43_51_45_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 48; @symbol_functiondef = [sqStage,48,9,16]; @symbol_param<0> = [level,48,17,22]; @symbol_param<0>_type<0> = [Lang,48,26,30]; @symbol_param<0>_type<1> = [Number,48,31,37]; @symbol_return<0> = [Lang,48,42,46]; @symbol_return<1> = [Number,48,47,53]; ]
+function sqStage(level as Lang.Number) as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_48_54_56_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 49 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_48_54_56_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_48_54_56_0_stop" ]
+    %s.1 = local;
+    symbol [ s %s.1 49 8 9 ];
+    %tmp.1 = 0;
+    lputv %s.1 %tmp.1;
+    symbol [ s %s.1 49 8 9 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 50 4 ]
+    for @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_test @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_incr @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_init:
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_begin" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_end" ]
+    %i.2 = local;
+    symbol [ i %i.2 50 13 14 ];
+    %tmp.2 = 0;
+    lputv %i.2 %tmp.2;
+    symbol [ i %i.2 50 13 14 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_test:
+    %tmp.3 = lgetv %i.2;
+    symbol [ i %tmp.3 50 20 21 ];
+    symbol [ SQ_STAGE_LEVELS %tmp.5 50 24 39 ];
+    %tmp.5 = getv ? :SQ_STAGE_LEVELS;
+    symbol [ size %tmp.6 50 40 44 ];
+    %tmp.6 = getv function %tmp.5 :size;
+    %tmp.7 = invoke %tmp.5 %tmp.6();
+    %tmp.8 = lt %tmp.3 %tmp.7;
+    bf %tmp.8 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_begin:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_53_54_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 51 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_8_53_8_if_stmt:
+    %tmp.9 = lgetv %level;
+    symbol [ level %tmp.9 51 12 17 ];
+    symbol [ SQ_STAGE_LEVELS %tmp.11 51 21 36 ];
+    %tmp.11 = getv ? :SQ_STAGE_LEVELS;
+    %tmp.12 = lgetv %i.2;
+    symbol [ i %tmp.12 51 37 38 ];
+    %tmp.13 = agetv %tmp.11 %tmp.12;
+    %tmp.14 = gte %tmp.9 %tmp.13;
+    bf %tmp.14 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_8_53_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_8_53_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_41_53_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 52 12 ]
+    %tmp.15 = lgetv %i.2;
+    symbol [ i %tmp.15 52 16 17 ];
+    lputv %s.1 %tmp.15;
+    symbol [ s %s.1 52 12 13 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_41_53_8_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_8_53_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_51_8_53_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_53_54_4_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_incr:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 50 ]
+    %tmp.18 = lgetv %i.2;
+    symbol [ i %tmp.18 50 48 49 ];
+    %tmp.19 = add %tmp.18 1;
+    lputv %i.2 %tmp.19;
+    symbol [ i %i.2 50 48 49 ];
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_test;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_50_4_54_4_for_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 55 4 ]
+    %tmp.20 = lgetv %s.1;
+    symbol [ s %tmp.20 55 11 12 ];
+    ret %tmp.20;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_48_54_56_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 59; @symbol_functiondef = [sqXpToNextStage,59,9,24]; @symbol_param<0> = [xp,59,25,27]; @symbol_param<0>_type<0> = [Lang,59,31,35]; @symbol_param<0>_type<1> = [Number,59,36,42]; @symbol_return<0> = [Lang,59,47,51]; @symbol_return<1> = [Number,59,52,58]; ]
+function sqXpToNextStage(xp as Lang.Number) as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_59_59_67_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 60 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_59_59_67_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_59_59_67_0_stop" ]
+    %level.1 = local;
+    symbol [ level %level.1 60 8 13 ];
+    %tmp.1 = self;
+    symbol [ sqLevel %tmp.2 60 16 23 ];
+    %tmp.2 = getv function %tmp.1 :sqLevel;
+    %tmp.3 = lgetv %xp;
+    symbol [ xp %tmp.3 60 24 26 ];
+    %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+    lputv %level.1 %tmp.4;
+    symbol [ level %level.1 60 8 13 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 61 4 ]
+    for @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_test @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_incr @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_init:
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_begin" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_end" ]
+    %i.2 = local;
+    symbol [ i %i.2 61 13 14 ];
+    %tmp.5 = 0;
+    lputv %i.2 %tmp.5;
+    symbol [ i %i.2 61 13 14 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_test:
+    %tmp.6 = lgetv %i.2;
+    symbol [ i %tmp.6 61 20 21 ];
+    symbol [ SQ_STAGE_LEVELS %tmp.8 61 24 39 ];
+    %tmp.8 = getv ? :SQ_STAGE_LEVELS;
+    symbol [ size %tmp.9 61 40 44 ];
+    %tmp.9 = getv function %tmp.8 :size;
+    %tmp.10 = invoke %tmp.8 %tmp.9();
+    %tmp.11 = lt %tmp.6 %tmp.10;
+    bf %tmp.11 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_begin:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_53_65_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 62 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_8_64_8_if_stmt:
+    symbol [ SQ_STAGE_LEVELS %tmp.13 62 12 27 ];
+    %tmp.13 = getv ? :SQ_STAGE_LEVELS;
+    %tmp.14 = lgetv %i.2;
+    symbol [ i %tmp.14 62 28 29 ];
+    %tmp.15 = agetv %tmp.13 %tmp.14;
+    %tmp.16 = lgetv %level.1;
+    symbol [ level %tmp.16 62 33 38 ];
+    %tmp.17 = gt %tmp.15 %tmp.16;
+    bf %tmp.17 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_8_64_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_8_64_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_40_64_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 63 12 ]
+    symbol [ SQ_STAGE_LEVELS %tmp.19 63 20 35 ];
+    %tmp.19 = getv ? :SQ_STAGE_LEVELS;
+    %tmp.20 = lgetv %i.2;
+    symbol [ i %tmp.20 63 36 37 ];
+    %tmp.21 = agetv %tmp.19 %tmp.20;
+    %tmp.22 = 1;
+    %tmp.23 = sub %tmp.21 %tmp.22;
+    symbol [ SQ_XP_PER_LEVEL %tmp.25 63 46 61 ];
+    %tmp.25 = getv ? :SQ_XP_PER_LEVEL;
+    %tmp.26 = mul %tmp.23 %tmp.25;
+    %tmp.27 = lgetv %xp;
+    symbol [ xp %tmp.27 63 64 66 ];
+    %tmp.28 = sub %tmp.26 %tmp.27;
+    ret %tmp.28;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_40_64_8_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_8_64_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_62_8_64_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_53_65_4_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_incr:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 61 ]
+    %tmp.31 = lgetv %i.2;
+    symbol [ i %tmp.31 61 48 49 ];
+    %tmp.32 = add %tmp.31 1;
+    lputv %i.2 %tmp.32;
+    symbol [ i %i.2 61 48 49 ];
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_test;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_61_4_65_4_for_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 66 4 ]
+    %tmp.33 = -1;
+    ret %tmp.33;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_59_59_67_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 70; @symbol_functiondef = [sqCurrentStreak,70,9,24]; @symbol_return<0> = [Lang,70,30,34]; @symbol_return<1> = [Number,70,35,41]; ]
+function sqCurrentStreak() as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_70_42_77_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 71 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_70_42_77_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_70_42_77_0_stop" ]
+    %today.1 = local;
+    symbol [ today %today.1 71 8 13 ];
+    %tmp.1 = self;
+    symbol [ sqTodayNumber %tmp.2 71 16 29 ];
+    %tmp.2 = getv function %tmp.1 :sqTodayNumber;
+    %tmp.3 = invoke %tmp.1 %tmp.2();
+    lputv %today.1 %tmp.3;
+    symbol [ today %today.1 71 8 13 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 72 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_70_42_77_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_70_42_77_0_stop" ]
+    %lastHit.2 = local;
+    symbol [ lastHit %lastHit.2 72 8 15 ];
+    %tmp.4 = self;
+    symbol [ sqGetInt %tmp.5 72 18 26 ];
+    %tmp.5 = getv function %tmp.4 :sqGetInt;
+    %tmp.6 = "lastHitDay";
+    %tmp.7 = -1;
+    %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.6, %tmp.7);
+    lputv %lastHit.2 %tmp.8;
+    symbol [ lastHit %lastHit.2 72 8 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 73 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_4_75_4_if_stmt:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_8_73_47_begin:
+    %tmp.9 = lgetv %lastHit.2;
+    symbol [ lastHit %tmp.9 73 8 15 ];
+    %tmp.10 = lgetv %today.1;
+    symbol [ today %tmp.10 73 19 24 ];
+    %tmp.11 = eq %tmp.9 %tmp.10;
+    bt %tmp.11 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_4_75_4_if_true;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_28_73_47_false:
+    %tmp.12 = lgetv %lastHit.2;
+    symbol [ lastHit %tmp.12 73 28 35 ];
+    %tmp.13 = lgetv %today.1;
+    symbol [ today %tmp.13 73 39 44 ];
+    %tmp.14 = 1;
+    %tmp.15 = sub %tmp.13 %tmp.14;
+    %tmp.16 = eq %tmp.12 %tmp.15;
+    push %tmp.16;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_28_73_47_end:
+    %tmp.17 = phi [%tmp.11 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_8_73_47_begin] [%tmp.16 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_28_73_47_false] [%tmp.17 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_28_73_47_end];
+    bf %tmp.17 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_4_75_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_4_75_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_50_75_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 74 8 ]
+    %tmp.18 = self;
+    symbol [ sqGetInt %tmp.19 74 15 23 ];
+    %tmp.19 = getv function %tmp.18 :sqGetInt;
+    %tmp.20 = "streak";
+    %tmp.21 = 0;
+    %tmp.22 = invoke %tmp.18 %tmp.19(%tmp.20, %tmp.21);
+    ret %tmp.22;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_50_75_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_4_75_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_73_4_75_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 76 4 ]
+    %tmp.23 = 0;
+    ret %tmp.23;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_70_42_77_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 81; @symbol_functiondef = [sqCheckGoal,81,9,20]; @symbol_param<0> = [steps,81,21,26]; @symbol_param<0>_type<0> = [Lang,81,30,34]; @symbol_param<0>_type<1> = [Number,81,35,41]; @symbol_return<0> = [Lang,81,46,50]; @symbol_return<1> = [Boolean,81,51,58]; ]
+function sqCheckGoal(steps as Lang.Number) as Lang.Boolean {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 82 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_stop" ]
+    %today.1 = local;
+    symbol [ today %today.1 82 8 13 ];
+    %tmp.1 = self;
+    symbol [ sqTodayNumber %tmp.2 82 16 29 ];
+    %tmp.2 = getv function %tmp.1 :sqTodayNumber;
+    %tmp.3 = invoke %tmp.1 %tmp.2();
+    lputv %today.1 %tmp.3;
+    symbol [ today %today.1 82 8 13 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 83 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_stop" ]
+    %lastHit.2 = local;
+    symbol [ lastHit %lastHit.2 83 8 15 ];
+    %tmp.4 = self;
+    symbol [ sqGetInt %tmp.5 83 18 26 ];
+    %tmp.5 = getv function %tmp.4 :sqGetInt;
+    %tmp.6 = "lastHitDay";
+    %tmp.7 = -1;
+    %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.6, %tmp.7);
+    lputv %lastHit.2 %tmp.8;
+    symbol [ lastHit %lastHit.2 83 8 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 84 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_4_86_4_if_stmt:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_8_84_39_begin:
+    %tmp.9 = lgetv %steps;
+    symbol [ steps %tmp.9 84 8 13 ];
+    %tmp.10 = self;
+    symbol [ sqGoal %tmp.11 84 16 22 ];
+    %tmp.11 = getv function %tmp.10 :sqGoal;
+    %tmp.12 = invoke %tmp.10 %tmp.11();
+    %tmp.13 = lt %tmp.9 %tmp.12;
+    bt %tmp.13 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_4_86_4_if_true;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_28_84_39_false:
+    %tmp.14 = lgetv %lastHit.2;
+    symbol [ lastHit %tmp.14 84 28 35 ];
+    %tmp.15 = lgetv %today.1;
+    symbol [ today %tmp.15 84 39 44 ];
+    %tmp.16 = eq %tmp.14 %tmp.15;
+    push %tmp.16;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_28_84_39_end:
+    %tmp.17 = phi [%tmp.13 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_8_84_39_begin] [%tmp.16 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_28_84_39_false] [%tmp.17 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_28_84_39_end];
+    bf %tmp.17 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_4_86_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_4_86_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_46_86_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 85 8 ]
+    %tmp.18 = false;
+    ret %tmp.18;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_46_86_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_4_86_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_84_4_86_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 88 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_stop" ]
+    %streak.3 = local;
+    symbol [ streak %streak.3 88 8 14 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_begin:
+    %tmp.19 = lgetv %lastHit.2;
+    symbol [ lastHit %tmp.19 88 18 25 ];
+    %tmp.20 = lgetv %today.1;
+    symbol [ today %tmp.20 88 29 34 ];
+    %tmp.21 = 1;
+    %tmp.22 = sub %tmp.20 %tmp.21;
+    %tmp.23 = eq %tmp.19 %tmp.22;
+    bf %tmp.23 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_true:
+    %tmp.24 = self;
+    symbol [ sqGetInt %tmp.25 88 42 50 ];
+    %tmp.25 = getv function %tmp.24 :sqGetInt;
+    %tmp.26 = "streak";
+    %tmp.27 = 0;
+    %tmp.28 = invoke %tmp.24 %tmp.25(%tmp.26, %tmp.27);
+    %tmp.29 = 1;
+    %tmp.30 = add %tmp.28 %tmp.29;
+    push %tmp.30;
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_else_false:
+    %tmp.31 = 1;
+    push %tmp.31;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_end:
+    %tmp.32 = phi [%tmp.23 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_begin] [%tmp.30 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_true] [%tmp.31 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_else_false] [%tmp.32 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_88_17_88_70_end];
+    lputv %streak.3 %tmp.32;
+    symbol [ streak %streak.3 88 8 14 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 89 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_stop" ]
+    %xp.4 = local;
+    symbol [ xp %xp.4 89 8 10 ];
+    %tmp.33 = self;
+    symbol [ sqGetInt %tmp.34 89 13 21 ];
+    %tmp.34 = getv function %tmp.33 :sqGetInt;
+    %tmp.35 = "xp";
+    %tmp.36 = 0;
+    %tmp.37 = invoke %tmp.33 %tmp.34(%tmp.35, %tmp.36);
+    symbol [ SQ_XP_PER_GOAL %tmp.39 89 33 47 ];
+    %tmp.39 = getv ? :SQ_XP_PER_GOAL;
+    %tmp.40 = add %tmp.37 %tmp.39;
+    lputv %xp.4 %tmp.40;
+    symbol [ xp %xp.4 89 8 10 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 90 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_4_92_4_if_stmt:
+    %tmp.41 = lgetv %steps;
+    symbol [ steps %tmp.41 90 8 13 ];
+    symbol [ SQ_STRETCH_STEPS %tmp.43 90 17 33 ];
+    %tmp.43 = getv ? :SQ_STRETCH_STEPS;
+    %tmp.44 = gte %tmp.41 %tmp.43;
+    bf %tmp.44 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_4_92_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_4_92_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_35_92_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 91 8 ]
+    %tmp.45 = lgetv %xp.4;
+    symbol [ xp %tmp.45 91 8 10 ];
+    symbol [ SQ_XP_STRETCH_BONUS %tmp.47 91 14 33 ];
+    %tmp.47 = getv ? :SQ_XP_STRETCH_BONUS;
+    %tmp.48 = add %tmp.45 %tmp.47;
+    lputv %xp.4 %tmp.48;
+    symbol [ xp %xp.4 91 8 10 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_35_92_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_4_92_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_90_4_92_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 94 4 ]
+    symbol [ Application %tmp.49 94 4 15 ];
+    %tmp.49 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.50 94 16 23 ];
+    %tmp.50 = getv %tmp.49 :Storage;
+    symbol [ setValue %tmp.51 94 24 32 ];
+    %tmp.51 = getv function %tmp.50 :setValue;
+    %tmp.52 = "streak";
+    %tmp.53 = lgetv %streak.3;
+    symbol [ streak %tmp.53 94 43 49 ];
+    invoke %tmp.50 %tmp.51(%tmp.52, %tmp.53);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 95 4 ]
+    symbol [ Application %tmp.54 95 4 15 ];
+    %tmp.54 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.55 95 16 23 ];
+    %tmp.55 = getv %tmp.54 :Storage;
+    symbol [ setValue %tmp.56 95 24 32 ];
+    %tmp.56 = getv function %tmp.55 :setValue;
+    %tmp.57 = "xp";
+    %tmp.58 = lgetv %xp.4;
+    symbol [ xp %tmp.58 95 39 41 ];
+    invoke %tmp.55 %tmp.56(%tmp.57, %tmp.58);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 96 4 ]
+    symbol [ Application %tmp.59 96 4 15 ];
+    %tmp.59 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.60 96 16 23 ];
+    %tmp.60 = getv %tmp.59 :Storage;
+    symbol [ setValue %tmp.61 96 24 32 ];
+    %tmp.61 = getv function %tmp.60 :setValue;
+    %tmp.62 = "lastHitDay";
+    %tmp.63 = lgetv %today.1;
+    symbol [ today %tmp.63 96 47 52 ];
+    invoke %tmp.60 %tmp.61(%tmp.62, %tmp.63);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 97 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_4_99_4_if_stmt:
+    %tmp.64 = lgetv %streak.3;
+    symbol [ streak %tmp.64 97 8 14 ];
+    %tmp.65 = self;
+    symbol [ sqGetInt %tmp.66 97 17 25 ];
+    %tmp.66 = getv function %tmp.65 :sqGetInt;
+    %tmp.67 = "bestStreak";
+    %tmp.68 = 0;
+    %tmp.69 = invoke %tmp.65 %tmp.66(%tmp.67, %tmp.68);
+    %tmp.70 = gt %tmp.64 %tmp.69;
+    bf %tmp.70 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_4_99_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_4_99_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_44_99_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 98 8 ]
+    symbol [ Application %tmp.71 98 8 19 ];
+    %tmp.71 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.72 98 20 27 ];
+    %tmp.72 = getv %tmp.71 :Storage;
+    symbol [ setValue %tmp.73 98 28 36 ];
+    %tmp.73 = getv function %tmp.72 :setValue;
+    %tmp.74 = "bestStreak";
+    %tmp.75 = lgetv %streak.3;
+    symbol [ streak %tmp.75 98 51 57 ];
+    invoke %tmp.72 %tmp.73(%tmp.74, %tmp.75);
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_44_99_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_4_99_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_97_4_99_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 100 4 ]
+    %tmp.76 = true;
+    ret %tmp.76;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_81_59_101_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 104; @symbol_functiondef = [sqResetProgress,104,9,24]; ]
+function sqResetProgress() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_104_35_108_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 105 4 ]
+    symbol [ Application %tmp.1 105 4 15 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 105 16 23 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ setValue %tmp.3 105 24 32 ];
+    %tmp.3 = getv function %tmp.2 :setValue;
+    %tmp.4 = "xp";
+    %tmp.5 = 0;
+    invoke %tmp.2 %tmp.3(%tmp.4, %tmp.5);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 106 4 ]
+    symbol [ Application %tmp.6 106 4 15 ];
+    %tmp.6 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.7 106 16 23 ];
+    %tmp.7 = getv %tmp.6 :Storage;
+    symbol [ setValue %tmp.8 106 24 32 ];
+    %tmp.8 = getv function %tmp.7 :setValue;
+    %tmp.9 = "streak";
+    %tmp.10 = 0;
+    invoke %tmp.7 %tmp.8(%tmp.9, %tmp.10);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 107 4 ]
+    symbol [ Application %tmp.11 107 4 15 ];
+    %tmp.11 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.12 107 16 23 ];
+    %tmp.12 = getv %tmp.11 :Storage;
+    symbol [ setValue %tmp.13 107 24 32 ];
+    %tmp.13 = getv function %tmp.12 :setValue;
+    %tmp.14 = "lastHitDay";
+    %tmp.15 = -1;
+    invoke %tmp.12 %tmp.13(%tmp.14, %tmp.15);
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_104_35_108_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 110; @symbol_functiondef = [sqClearAll,110,9,19]; ]
+function sqClearAll() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_110_30_114_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 111 4 ]
+    symbol [ Application %tmp.1 111 4 15 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.2 111 16 23 ];
+    %tmp.2 = getv %tmp.1 :Storage;
+    symbol [ deleteValue %tmp.3 111 24 35 ];
+    %tmp.3 = getv function %tmp.2 :deleteValue;
+    %tmp.4 = "startDay";
+    invoke %tmp.2 %tmp.3(%tmp.4);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 112 4 ]
+    symbol [ Application %tmp.5 112 4 15 ];
+    %tmp.5 = getm $.Toybox.Application;
+    symbol [ Storage %tmp.6 112 16 23 ];
+    %tmp.6 = getv %tmp.5 :Storage;
+    symbol [ deleteValue %tmp.7 112 24 35 ];
+    %tmp.7 = getv function %tmp.6 :deleteValue;
+    %tmp.8 = "durationIndex";
+    invoke %tmp.6 %tmp.7(%tmp.8);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 113 4 ]
+    %tmp.9 = self;
+    symbol [ sqResetProgress %tmp.10 113 4 19 ];
+    %tmp.10 = getv function %tmp.9 :sqResetProgress;
+    invoke %tmp.9 %tmp.10();
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_110_30_114_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 116; @symbol_functiondef = [sqVibrate,116,9,18]; ]
+function sqVibrate() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_116_29_120_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 117 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_4_119_4_if_stmt:
+    symbol [ Attention %tmp.1 117 8 17 ];
+    %tmp.1 = getm $.Toybox.Attention;
+    %tmp.3 = const :vibrate;
+    symbol [ vibrate %tmp.3 117 23 30 const ];
+    %tmp.4 = canhazplz %tmp.1 %tmp.3;
+    bf %tmp.4 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_4_119_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_4_119_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_32_119_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 118 8 ]
+    symbol [ Attention %tmp.5 118 8 17 ];
+    %tmp.5 = getm $.Toybox.Attention;
+    symbol [ vibrate %tmp.6 118 18 25 ];
+    %tmp.6 = getv function %tmp.5 :vibrate;
+    %tmp.7 = newa 1;
+    symbol [ Attention %tmp.10 118 31 40 ];
+    %tmp.10 = getm $.Toybox.Attention;
+    symbol [ VibeProfile %tmp.11 118 41 52 ];
+    %tmp.11 = getv function ? %tmp.10 :VibeProfile;
+    %tmp.12 = 60;
+    %tmp.13 = 700;
+    %tmp.8 = newc %tmp.11 (%tmp.12, %tmp.13);
+    %tmp.14 = dup %tmp.7;
+    %tmp.15 = aputv %tmp.14 0 %tmp.8;
+    invoke %tmp.5 %tmp.6(%tmp.15);
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_32_119_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_4_119_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_117_4_119_4_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_116_29_120_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 124; @symbol_functiondef = [sqMessage,124,9,18]; @symbol_param<0> = [steps,124,19,24]; @symbol_param<0>_type<0> = [Lang,124,28,32]; @symbol_param<0>_type<1> = [Number,124,33,39]; @symbol_param<1> = [hitToday,124,41,49]; @symbol_param<1>_type<0> = [Lang,124,53,57]; @symbol_param<1>_type<1> = [Boolean,124,58,65]; @symbol_param<2> = [streak,124,67,73]; @symbol_param<2>_type<0> = [Lang,124,77,81]; @symbol_param<2>_type<1> = [Number,124,82,88]; @symbol_return<0> = [Lang,124,93,97]; @symbol_return<1> = [String,124,98,104]; ]
+function sqMessage(steps as Lang.Number, hitToday as Lang.Boolean, streak as Lang.Number) as Lang.String {
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 125 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_stop" ]
+    %pick.1 = local;
+    symbol [ pick %pick.1 125 8 12 ];
+    symbol [ Time %tmp.1 125 15 19 ];
+    %tmp.1 = getm $.Toybox.Time;
+    symbol [ now %tmp.2 125 20 23 ];
+    %tmp.2 = getv function %tmp.1 :now;
+    %tmp.3 = invoke %tmp.1 %tmp.2();
+    symbol [ value %tmp.4 125 26 31 ];
+    %tmp.4 = getv function %tmp.3 :value;
+    %tmp.5 = invoke %tmp.3 %tmp.4();
+    %tmp.6 = 60;
+    %tmp.7 = div %tmp.5 %tmp.6;
+    lputv %pick.1 %tmp.7;
+    symbol [ pick %pick.1 125 8 12 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 126 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_stop" ]
+    %goal.2 = local;
+    symbol [ goal %goal.2 126 8 12 ];
+    %tmp.8 = self;
+    symbol [ sqGoal %tmp.9 126 15 21 ];
+    %tmp.9 = getv function %tmp.8 :sqGoal;
+    %tmp.10 = invoke %tmp.8 %tmp.9();
+    lputv %goal.2 %tmp.10;
+    symbol [ goal %goal.2 126 8 12 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 127 4 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_stop" ]
+    %options.3 = local;
+    symbol [ options %options.3 127 8 15 ];
+    %tmp.11 = newa 1;
+    %tmp.12 = "Keep moving, you've got this";
+    %tmp.13 = dup %tmp.11;
+    %tmp.14 = aputv %tmp.13 0 %tmp.12;
+    lputv %options.3 %tmp.14;
+    symbol [ options %options.3 127 8 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 129 4 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_4_144_4_if_stmt:
+    %tmp.15 = lgetv %hitToday;
+    symbol [ hitToday %tmp.15 129 8 16 ];
+    bf %tmp.15 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_4_144_4_if_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_4_144_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_18_131_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 130 8 ]
+    %tmp.16 = newa 2;
+    %tmp.17 = "Goal hit! Your avatar got stronger";
+    %tmp.18 = dup %tmp.16;
+    %tmp.19 = aputv %tmp.18 0 %tmp.17;
+    %tmp.20 = "Another day done. Nice work!";
+    %tmp.21 = dup %tmp.19;
+    %tmp.22 = aputv %tmp.21 1 %tmp.20;
+    lputv %options.3 %tmp.22;
+    symbol [ options %options.3 130 8 15 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_18_131_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_4_144_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_4_144_4_if_false:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 131 11 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_11_144_4_if_stmt:
+    %tmp.23 = lgetv %streak;
+    symbol [ streak %tmp.23 131 15 21 ];
+    %tmp.24 = 3;
+    %tmp.25 = gte %tmp.23 %tmp.24;
+    bf %tmp.25 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_11_144_4_if_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_11_144_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_28_133_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 132 8 ]
+    %tmp.26 = newa 1;
+    %tmp.27 = "Streak ";
+    %tmp.28 = lgetv %streak;
+    symbol [ streak %tmp.28 132 31 37 ];
+    symbol [ toString %tmp.29 132 38 46 ];
+    %tmp.29 = getv function %tmp.28 :toString;
+    %tmp.30 = invoke %tmp.28 %tmp.29();
+    %tmp.31 = add %tmp.27 %tmp.30;
+    %tmp.32 = " days. Keep it alive!";
+    %tmp.33 = add %tmp.31 %tmp.32;
+    %tmp.34 = dup %tmp.26;
+    %tmp.35 = aputv %tmp.34 0 %tmp.33;
+    lputv %options.3 %tmp.35;
+    symbol [ options %options.3 132 8 15 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_28_133_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_11_144_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_11_144_4_if_false:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 133 11 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_11_144_4_if_stmt:
+    %tmp.36 = lgetv %steps;
+    symbol [ steps %tmp.36 133 15 20 ];
+    %tmp.37 = 0;
+    %tmp.38 = eq %tmp.36 %tmp.37;
+    bf %tmp.38 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_11_144_4_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_11_144_4_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_27_135_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 134 8 ]
+    %tmp.39 = newa 2;
+    %tmp.40 = "Time to move. Let's go!";
+    %tmp.41 = dup %tmp.39;
+    %tmp.42 = aputv %tmp.41 0 %tmp.40;
+    %tmp.43 = "Every step counts today";
+    %tmp.44 = dup %tmp.42;
+    %tmp.45 = aputv %tmp.44 1 %tmp.43;
+    lputv %options.3 %tmp.45;
+    symbol [ options %options.3 134 8 15 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_27_135_4_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_11_144_4_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_11_144_4_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_135_11_144_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 136 8 ]
+    [ "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_135_11_144_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_135_11_144_4_stop" ]
+    %pct.4 = local;
+    symbol [ pct %pct.4 136 12 15 ];
+    %tmp.46 = lgetv %steps;
+    symbol [ steps %tmp.46 136 18 23 ];
+    %tmp.47 = 100;
+    %tmp.48 = mul %tmp.46 %tmp.47;
+    %tmp.49 = lgetv %goal.2;
+    symbol [ goal %tmp.49 136 32 36 ];
+    %tmp.50 = div %tmp.48 %tmp.49;
+    lputv %pct.4 %tmp.50;
+    symbol [ pct %pct.4 136 12 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 137 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_8_143_8_if_stmt:
+    %tmp.51 = lgetv %pct.4;
+    symbol [ pct %tmp.51 137 12 15 ];
+    %tmp.52 = 25;
+    %tmp.53 = lt %tmp.51 %tmp.52;
+    bf %tmp.53 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_8_143_8_if_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_8_143_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_22_139_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 138 12 ]
+    %tmp.54 = newa 2;
+    %tmp.55 = "Good start, keep going";
+    %tmp.56 = dup %tmp.54;
+    %tmp.57 = aputv %tmp.56 0 %tmp.55;
+    %tmp.58 = "The hardest step is the first";
+    %tmp.59 = dup %tmp.57;
+    %tmp.60 = aputv %tmp.59 1 %tmp.58;
+    lputv %options.3 %tmp.60;
+    symbol [ options %options.3 138 12 19 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_22_139_8_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_8_143_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_8_143_8_if_false:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 139 15 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_15_143_8_if_stmt:
+    %tmp.61 = lgetv %pct.4;
+    symbol [ pct %tmp.61 139 19 22 ];
+    %tmp.62 = 60;
+    %tmp.63 = lt %tmp.61 %tmp.62;
+    bf %tmp.63 @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_15_143_8_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_15_143_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_29_141_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 140 12 ]
+    %tmp.64 = newa 2;
+    %tmp.65 = "Solid pace, keep it moving";
+    %tmp.66 = dup %tmp.64;
+    %tmp.67 = aputv %tmp.66 0 %tmp.65;
+    %tmp.68 = "Nice momentum";
+    %tmp.69 = dup %tmp.67;
+    %tmp.70 = aputv %tmp.69 1 %tmp.68;
+    lputv %options.3 %tmp.70;
+    symbol [ options %options.3 140 12 19 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_29_141_8_stop:
+    goto @_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_15_143_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_15_143_8_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_141_15_143_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 142 12 ]
+    %tmp.71 = newa 2;
+    %tmp.72 = "So close. One more lap!";
+    %tmp.73 = dup %tmp.71;
+    %tmp.74 = aputv %tmp.73 0 %tmp.72;
+    %tmp.75 = "Almost there, finish strong";
+    %tmp.76 = dup %tmp.74;
+    %tmp.77 = aputv %tmp.76 1 %tmp.75;
+    lputv %options.3 %tmp.77;
+    symbol [ options %options.3 142 12 19 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_141_15_143_8_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_139_15_143_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_137_8_143_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_135_11_144_4_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_133_11_144_4_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_131_11_144_4_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_129_4_144_4_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 146 4 ]
+    %tmp.78 = lgetv %options.3;
+    symbol [ options %tmp.78 146 11 18 ];
+    %tmp.79 = lgetv %pick.1;
+    symbol [ pick %tmp.79 146 19 23 ];
+    %tmp.80 = lgetv %options.3;
+    symbol [ options %tmp.80 146 26 33 ];
+    symbol [ size %tmp.81 146 34 38 ];
+    %tmp.81 = getv function %tmp.80 :size;
+    %tmp.82 = invoke %tmp.80 %tmp.81();
+    %tmp.83 = mod %tmp.79 %tmp.82;
+    %tmp.84 = agetv %tmp.78 %tmp.83;
+    ret %tmp.84;
+_Users_daniel_Downloads_step_quest_source_StepQuestProgress_1_mc_124_105_147_0_stop:
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc"; @line = 1; ]
+<init> {
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 11 6 ]
+    %tmp.85 = newa 5;
+    %tmp.86 = 5000;
+    %tmp.87 = dup %tmp.85;
+    %tmp.88 = aputv %tmp.87 0 %tmp.86;
+    %tmp.89 = 7500;
+    %tmp.90 = dup %tmp.88;
+    %tmp.91 = aputv %tmp.90 1 %tmp.89;
+    %tmp.92 = 10000;
+    %tmp.93 = dup %tmp.91;
+    %tmp.94 = aputv %tmp.93 2 %tmp.92;
+    %tmp.95 = 12500;
+    %tmp.96 = dup %tmp.94;
+    %tmp.97 = aputv %tmp.96 3 %tmp.95;
+    %tmp.98 = 15000;
+    %tmp.99 = dup %tmp.97;
+    %tmp.100 = aputv %tmp.99 4 %tmp.98;
+    putv self :SQ_GOAL_OPTIONS %tmp.100;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 13 6 ]
+    %tmp.101 = newa 4;
+    %tmp.102 = 1;
+    %tmp.103 = dup %tmp.101;
+    %tmp.104 = aputv %tmp.103 0 %tmp.102;
+    %tmp.105 = 2;
+    %tmp.106 = dup %tmp.104;
+    %tmp.107 = aputv %tmp.106 1 %tmp.105;
+    %tmp.108 = 4;
+    %tmp.109 = dup %tmp.107;
+    %tmp.110 = aputv %tmp.109 2 %tmp.108;
+    %tmp.111 = 7;
+    %tmp.112 = dup %tmp.110;
+    %tmp.113 = aputv %tmp.112 3 %tmp.111;
+    putv self :SQ_STAGE_LEVELS %tmp.113;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 14 6 ]
+    %tmp.114 = newa 4;
+    %tmp.115 = "Beginner";
+    %tmp.116 = dup %tmp.114;
+    %tmp.117 = aputv %tmp.116 0 %tmp.115;
+    %tmp.118 = "Rookie";
+    %tmp.119 = dup %tmp.117;
+    %tmp.120 = aputv %tmp.119 1 %tmp.118;
+    %tmp.121 = "Athlete";
+    %tmp.122 = dup %tmp.120;
+    %tmp.123 = aputv %tmp.122 2 %tmp.121;
+    %tmp.124 = "Champion";
+    %tmp.125 = dup %tmp.123;
+    %tmp.126 = aputv %tmp.125 3 %tmp.124;
+    putv self :SQ_STAGE_NAMES %tmp.126;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestProgress_1.mc" 16 6 ]
+    %tmp.127 = newa 8;
+    %tmp.128 = newa 2;
+    %tmp.129 = "Small steps add up";
+    %tmp.130 = dup %tmp.128;
+    %tmp.131 = aputv %tmp.130 0 %tmp.129;
+    %tmp.132 = "to big changes.";
+    %tmp.133 = dup %tmp.131;
+    %tmp.134 = aputv %tmp.133 1 %tmp.132;
+    %tmp.135 = dup %tmp.127;
+    %tmp.136 = aputv %tmp.135 0 %tmp.134;
+    %tmp.137 = newa 2;
+    %tmp.138 = "You don't have to be fast.";
+    %tmp.139 = dup %tmp.137;
+    %tmp.140 = aputv %tmp.139 0 %tmp.138;
+    %tmp.141 = "Just don't stop.";
+    %tmp.142 = dup %tmp.140;
+    %tmp.143 = aputv %tmp.142 1 %tmp.141;
+    %tmp.144 = dup %tmp.136;
+    %tmp.145 = aputv %tmp.144 1 %tmp.143;
+    %tmp.146 = newa 2;
+    %tmp.147 = "Future you is watching";
+    %tmp.148 = dup %tmp.146;
+    %tmp.149 = aputv %tmp.148 0 %tmp.147;
+    %tmp.150 = "what you do today.";
+    %tmp.151 = dup %tmp.149;
+    %tmp.152 = aputv %tmp.151 1 %tmp.150;
+    %tmp.153 = dup %tmp.145;
+    %tmp.154 = aputv %tmp.153 2 %tmp.152;
+    %tmp.155 = newa 2;
+    %tmp.156 = "The only bad workout";
+    %tmp.157 = dup %tmp.155;
+    %tmp.158 = aputv %tmp.157 0 %tmp.156;
+    %tmp.159 = "is the one you skipped.";
+    %tmp.160 = dup %tmp.158;
+    %tmp.161 = aputv %tmp.160 1 %tmp.159;
+    %tmp.162 = dup %tmp.154;
+    %tmp.163 = aputv %tmp.162 3 %tmp.161;
+    %tmp.164 = newa 2;
+    %tmp.165 = "Discipline keeps going";
+    %tmp.166 = dup %tmp.164;
+    %tmp.167 = aputv %tmp.166 0 %tmp.165;
+    %tmp.168 = "when motivation runs out.";
+    %tmp.169 = dup %tmp.167;
+    %tmp.170 = aputv %tmp.169 1 %tmp.168;
+    %tmp.171 = dup %tmp.163;
+    %tmp.172 = aputv %tmp.171 4 %tmp.170;
+    %tmp.173 = newa 2;
+    %tmp.174 = "Sore today,";
+    %tmp.175 = dup %tmp.173;
+    %tmp.176 = aputv %tmp.175 0 %tmp.174;
+    %tmp.177 = "stronger tomorrow.";
+    %tmp.178 = dup %tmp.176;
+    %tmp.179 = aputv %tmp.178 1 %tmp.177;
+    %tmp.180 = dup %tmp.172;
+    %tmp.181 = aputv %tmp.180 5 %tmp.179;
+    %tmp.182 = newa 2;
+    %tmp.183 = "One more lap.";
+    %tmp.184 = dup %tmp.182;
+    %tmp.185 = aputv %tmp.184 0 %tmp.183;
+    %tmp.186 = "That's the whole secret.";
+    %tmp.187 = dup %tmp.185;
+    %tmp.188 = aputv %tmp.187 1 %tmp.186;
+    %tmp.189 = dup %tmp.181;
+    %tmp.190 = aputv %tmp.189 6 %tmp.188;
+    %tmp.191 = newa 2;
+    %tmp.192 = "Consistency is quiet,";
+    %tmp.193 = dup %tmp.191;
+    %tmp.194 = aputv %tmp.193 0 %tmp.192;
+    %tmp.195 = "and it wins.";
+    %tmp.196 = dup %tmp.194;
+    %tmp.197 = aputv %tmp.196 1 %tmp.195;
+    %tmp.198 = dup %tmp.190;
+    %tmp.199 = aputv %tmp.198 7 %tmp.197;
+    putv self :SQ_QUOTES %tmp.199;
+}

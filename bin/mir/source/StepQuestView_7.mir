@@ -1,0 +1,1422 @@
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [ActivityMonitor,3,14,29]; ]
+import Toybox.ActivityMonitor;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Graphics,4,14,22]; ]
+import Toybox.Graphics;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Time,5,14,18]; ]
+import Toybox.Time;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [Timer,6,14,19]; ]
+import Toybox.Timer;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 7; @symbol_importdef<0> = [Toybox,7,7,13]; @symbol_importdef<1> = [WatchUi,7,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 9; @position = 6; @symbol_constdef = [DURATIONS,9,6,15]; ]
+const DURATIONS;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 10; @position = 6; @symbol_constdef = [DURATION_LABELS,10,6,21]; ]
+const DURATION_LABELS;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 18; @position = 6; @symbol_constdef = [REFRESH_MS,18,6,16]; ]
+const REFRESH_MS = 10000;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 20; @position = 6; @symbol_constdef = [ANIM_MS,20,6,13]; ]
+const ANIM_MS = 600;
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 22; @symbol_classdef = [StepQuestView,22,6,19]; @symbol_extends<0> = [WatchUi,22,28,35]; @symbol_extends<1> = [View,22,36,40]; ]
+class StepQuestView extends WatchUi.View {
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 22; ]
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 22; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 25; @position = 8; @symbol_vardef = [mSelected,25,8,17]; ]
+    var mSelected = 0;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 26; @position = 8; @symbol_vardef = [mActive,26,8,15]; ]
+    var mActive = false;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 27; @position = 8; @symbol_vardef = [mTimer,27,8,14]; ]
+    var mTimer = null;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 28; @position = 8; @symbol_vardef = [mSteps,28,8,14]; ]
+    var mSteps = 0;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 29; @position = 8; @symbol_vardef = [mFrame,29,8,14]; ]
+    var mFrame = 0;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 30; @position = 8; @symbol_vardef = [mTicks,30,8,14]; ]
+    var mTicks = 0;
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 32; @symbol_functiondef = [initialize,32,13,23]; ]
+    function initialize() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_32_26_35_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 33 8 ]
+        symbol [ View %tmp.2 33 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 33 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 34 8 ]
+        %tmp.4 = self;
+        symbol [ loadQuest %tmp.5 34 8 17 ];
+        %tmp.5 = getv function %tmp.4 :loadQuest;
+        invoke %tmp.4 %tmp.5();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_32_26_35_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 37; @symbol_functiondef = [loadQuest,37,13,22]; ]
+    function loadQuest() {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_37_25_40_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 38 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_37_25_40_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_37_25_40_4_stop" ]
+        %start.1 = local;
+        symbol [ start %start.1 38 12 17 ];
+        symbol [ Application %tmp.1 38 20 31 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.2 38 32 39 ];
+        %tmp.2 = getv %tmp.1 :Storage;
+        symbol [ getValue %tmp.3 38 40 48 ];
+        %tmp.3 = getv function %tmp.2 :getValue;
+        %tmp.4 = "startDay";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %start.1 %tmp.5;
+        symbol [ start %start.1 38 12 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 39 8 ]
+        %tmp.6 = lgetv %start.1;
+        symbol [ start %tmp.6 39 19 24 ];
+        %tmp.7 = null;
+        %tmp.8 = ne %tmp.6 %tmp.7;
+        symbol [ mActive ? 39 8 15 ];
+        putv self :mActive %tmp.8;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_37_25_40_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 42; @symbol_functiondef = [onShow,42,13,19]; ]
+    function onShow() {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_42_22_48_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 43 8 ]
+        %tmp.1 = self;
+        symbol [ loadQuest %tmp.2 43 8 17 ];
+        %tmp.2 = getv function %tmp.1 :loadQuest;
+        invoke %tmp.1 %tmp.2();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 44 8 ]
+        %tmp.3 = self;
+        symbol [ refreshSteps %tmp.4 44 8 20 ];
+        %tmp.4 = getv function %tmp.3 :refreshSteps;
+        invoke %tmp.3 %tmp.4();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 45 8 ]
+        symbol [ Timer %tmp.7 45 21 26 ];
+        %tmp.7 = getm $.Toybox.Timer;
+        symbol [ Timer %tmp.8 45 27 32 ];
+        %tmp.8 = getv function ? %tmp.7 :Timer;
+        %tmp.5 = newc %tmp.8 ();
+        symbol [ mTimer ? 45 8 14 ];
+        putv self :mTimer %tmp.5;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 46 8 ]
+        symbol [ mTimer %tmp.10 46 8 14 ];
+        %tmp.10 = getv ? :mTimer;
+        symbol [ start %tmp.11 46 15 20 ];
+        %tmp.11 = getv function %tmp.10 :start;
+        %tmp.12 = self;
+        symbol [ method %tmp.13 46 21 27 ];
+        %tmp.13 = getv function %tmp.12 :method;
+        %tmp.15 = const :onTick;
+        symbol [ onTick %tmp.15 46 29 35 const ];
+        %tmp.16 = invoke %tmp.12 %tmp.13(%tmp.15);
+        symbol [ ANIM_MS %tmp.18 46 38 45 ];
+        %tmp.18 = getv ? :ANIM_MS;
+        %tmp.19 = true;
+        invoke %tmp.10 %tmp.11(%tmp.16, %tmp.18, %tmp.19);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 47 8 ]
+        symbol [ WatchUi %tmp.20 47 8 15 ];
+        %tmp.20 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.21 47 16 29 ];
+        %tmp.21 = getv function %tmp.20 :requestUpdate;
+        invoke %tmp.20 %tmp.21();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_42_22_48_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 50; @symbol_functiondef = [onHide,50,13,19]; ]
+    function onHide() {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_50_22_55_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 51 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_8_54_8_if_stmt:
+        symbol [ mTimer %tmp.2 51 12 18 ];
+        %tmp.2 = getv ? :mTimer;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_8_54_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_8_54_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_28_54_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 52 12 ]
+        symbol [ mTimer %tmp.6 52 12 18 ];
+        %tmp.6 = getv ? :mTimer;
+        %tmp.7 = as %tmp.6 { (!Null) };
+        symbol [ stop %tmp.8 52 19 23 ];
+        %tmp.8 = getv function %tmp.7 :stop;
+        invoke %tmp.7 %tmp.8();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 53 12 ]
+        %tmp.9 = null;
+        symbol [ mTimer ? 53 12 18 ];
+        putv self :mTimer %tmp.9;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_28_54_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_8_54_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_51_8_54_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_50_22_55_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 59; @symbol_functiondef = [onTick,59,13,19]; ]
+    function onTick() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_59_30_67_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 60 8 ]
+        %tmp.1 = 1;
+        symbol [ mFrame %tmp.3 60 21 27 ];
+        %tmp.3 = getv ? :mFrame;
+        %tmp.4 = sub %tmp.1 %tmp.3;
+        symbol [ mFrame ? 60 8 14 ];
+        putv self :mFrame %tmp.4;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 61 8 ]
+        symbol [ mTicks %tmp.5 61 8 14 ];
+        %tmp.5 = getv self :mTicks;
+        symbol [ ANIM_MS %tmp.7 61 18 25 ];
+        %tmp.7 = getv ? :ANIM_MS;
+        %tmp.8 = add %tmp.5 %tmp.7;
+        symbol [ mTicks ? 61 8 14 ];
+        putv self :mTicks dup %tmp.8;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 62 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_8_65_8_if_stmt:
+        symbol [ mTicks %tmp.10 62 12 18 ];
+        %tmp.10 = getv ? :mTicks;
+        symbol [ REFRESH_MS %tmp.12 62 22 32 ];
+        %tmp.12 = getv ? :REFRESH_MS;
+        %tmp.13 = gte %tmp.10 %tmp.12;
+        bf %tmp.13 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_8_65_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_8_65_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_34_65_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 63 12 ]
+        %tmp.14 = 0;
+        symbol [ mTicks ? 63 12 18 ];
+        putv self :mTicks %tmp.14;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 64 12 ]
+        %tmp.15 = self;
+        symbol [ refreshSteps %tmp.16 64 12 24 ];
+        %tmp.16 = getv function %tmp.15 :refreshSteps;
+        invoke %tmp.15 %tmp.16();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_34_65_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_8_65_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_62_8_65_8_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 66 8 ]
+        symbol [ WatchUi %tmp.17 66 8 15 ];
+        %tmp.17 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.18 66 16 29 ];
+        %tmp.18 = getv function %tmp.17 :requestUpdate;
+        invoke %tmp.17 %tmp.18();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_59_30_67_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 71; @symbol_functiondef = [refreshSteps,71,13,25]; ]
+    function refreshSteps() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_71_36_78_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 72 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_71_36_78_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_71_36_78_4_stop" ]
+        %info.1 = local;
+        symbol [ info %info.1 72 12 16 ];
+        symbol [ ActivityMonitor %tmp.1 72 19 34 ];
+        %tmp.1 = getm $.Toybox.ActivityMonitor;
+        symbol [ getInfo %tmp.2 72 35 42 ];
+        %tmp.2 = getv function %tmp.1 :getInfo;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %info.1 %tmp.3;
+        symbol [ info %info.1 72 12 16 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 73 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_begin:
+        %tmp.4 = lgetv %info.1;
+        symbol [ info %tmp.4 73 18 22 ];
+        symbol [ steps %tmp.5 73 23 28 ];
+        %tmp.5 = getv %tmp.4 :steps;
+        %tmp.6 = null;
+        %tmp.7 = ne %tmp.5 %tmp.6;
+        bf %tmp.7 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_true:
+        %tmp.8 = lgetv %info.1;
+        symbol [ info %tmp.8 73 40 44 ];
+        symbol [ steps %tmp.9 73 45 50 ];
+        %tmp.9 = getv %tmp.8 :steps;
+        push %tmp.9;
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_else_false:
+        %tmp.10 = 0;
+        push %tmp.10;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_end:
+        %tmp.11 = phi [%tmp.7 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_begin] [%tmp.9 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_true] [%tmp.10 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_else_false] [%tmp.11 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_73_17_73_53_end];
+        symbol [ mSteps ? 73 8 14 ];
+        putv self :mSteps %tmp.11;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 74 8 ]
+        %tmp.12 = self;
+        symbol [ sqCreditSteps %tmp.13 74 8 21 ];
+        %tmp.13 = getv function %tmp.12 :sqCreditSteps;
+        symbol [ mSteps %tmp.15 74 22 28 ];
+        %tmp.15 = getv ? :mSteps;
+        invoke %tmp.12 %tmp.13(%tmp.15);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 75 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_8_77_8_if_stmt:
+        %tmp.16 = self;
+        symbol [ sqEvaluate %tmp.17 75 12 22 ];
+        %tmp.17 = getv function %tmp.16 :sqEvaluate;
+        %tmp.18 = invoke %tmp.16 %tmp.17();
+        bf %tmp.18 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_8_77_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_8_77_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_26_77_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 76 12 ]
+        %tmp.19 = self;
+        symbol [ sqVibrate %tmp.20 76 12 21 ];
+        %tmp.20 = getv function %tmp.19 :sqVibrate;
+        invoke %tmp.19 %tmp.20();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_26_77_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_8_77_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_75_8_77_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_71_36_78_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 80; @symbol_functiondef = [onUpdate,80,13,21]; @symbol_param<0> = [dc,80,22,24]; @symbol_param<0>_type<0> = [Graphics,80,28,36]; @symbol_param<0>_type<1> = [Dc,80,37,39]; ]
+    function onUpdate(dc as Graphics.Dc) as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_80_49_92_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 81 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 81 8 10 ];
+        symbol [ setColor %tmp.2 81 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        symbol [ Graphics %tmp.3 81 20 28 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.4 81 29 40 ];
+        %tmp.4 = getv %tmp.3 :COLOR_WHITE;
+        symbol [ Graphics %tmp.5 81 42 50 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.6 81 51 62 ];
+        %tmp.6 = getv %tmp.5 :COLOR_BLACK;
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 82 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 82 8 10 ];
+        symbol [ clear %tmp.8 82 11 16 ];
+        %tmp.8 = getv function %tmp.7 :clear;
+        invoke %tmp.7 %tmp.8();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 84 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_80_49_92_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_80_49_92_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 84 12 13 ];
+        %tmp.9 = lgetv %dc;
+        symbol [ dc %tmp.9 84 16 18 ];
+        symbol [ getWidth %tmp.10 84 19 27 ];
+        %tmp.10 = getv function %tmp.9 :getWidth;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        lputv %w.1 %tmp.11;
+        symbol [ w %w.1 84 12 13 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 85 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_80_49_92_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_80_49_92_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 85 12 13 ];
+        %tmp.12 = lgetv %dc;
+        symbol [ dc %tmp.12 85 16 18 ];
+        symbol [ getHeight %tmp.13 85 19 28 ];
+        %tmp.13 = getv function %tmp.12 :getHeight;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        lputv %h.2 %tmp.14;
+        symbol [ h %h.2 85 12 13 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 87 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_8_91_8_if_stmt:
+        symbol [ mActive %tmp.16 87 12 19 ];
+        %tmp.16 = getv ? :mActive;
+        bf %tmp.16 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_8_91_8_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_8_91_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_21_89_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 88 12 ]
+        %tmp.17 = self;
+        symbol [ drawActive %tmp.18 88 12 22 ];
+        %tmp.18 = getv function %tmp.17 :drawActive;
+        %tmp.19 = lgetv %dc;
+        symbol [ dc %tmp.19 88 23 25 ];
+        %tmp.20 = lgetv %w.1;
+        symbol [ w %tmp.20 88 27 28 ];
+        %tmp.21 = lgetv %h.2;
+        symbol [ h %tmp.21 88 30 31 ];
+        invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20, %tmp.21);
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_21_89_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_8_91_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_8_91_8_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_89_15_91_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 90 12 ]
+        %tmp.22 = self;
+        symbol [ drawSetup %tmp.23 90 12 21 ];
+        %tmp.23 = getv function %tmp.22 :drawSetup;
+        %tmp.24 = lgetv %dc;
+        symbol [ dc %tmp.24 90 22 24 ];
+        %tmp.25 = lgetv %w.1;
+        symbol [ w %tmp.25 90 26 27 ];
+        %tmp.26 = lgetv %h.2;
+        symbol [ h %tmp.26 90 29 30 ];
+        invoke %tmp.22 %tmp.23(%tmp.24, %tmp.25, %tmp.26);
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_89_15_91_8_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_87_8_91_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_80_49_92_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 95; @symbol_functiondef = [drawSetup,95,13,22]; @symbol_param<0> = [dc,95,23,25]; @symbol_param<0>_type<0> = [Graphics,95,29,37]; @symbol_param<0>_type<1> = [Dc,95,38,40]; @symbol_param<1> = [w,95,42,43]; @symbol_param<1>_type<0> = [Lang,95,47,51]; @symbol_param<1>_type<1> = [Number,95,52,58]; @symbol_param<2> = [h,95,60,61]; @symbol_param<2>_type<0> = [Lang,95,65,69]; @symbol_param<2>_type<1> = [Number,95,70,76]; ]
+    function drawSetup(dc as Graphics.Dc, w as Lang.Number, h as Lang.Number) as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 96 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_stop" ]
+        %theme.1 = local;
+        symbol [ theme %theme.1 96 12 17 ];
+        %tmp.1 = self;
+        symbol [ sqTheme %tmp.2 96 20 27 ];
+        %tmp.2 = getv function %tmp.1 :sqTheme;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %theme.1 %tmp.3;
+        symbol [ theme %theme.1 96 12 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 97 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_stop" ]
+        %title.2 = local;
+        symbol [ title %title.2 97 12 17 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_begin:
+        %tmp.4 = lgetv %theme.1;
+        symbol [ theme %tmp.4 97 21 26 ];
+        %tmp.5 = 0;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_true:
+        %tmp.7 = "New Year Quest";
+        push %tmp.7;
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_else_false:
+        %tmp.8 = "Quest";
+        push %tmp.8;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_end:
+        %tmp.9 = phi [%tmp.6 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_begin] [%tmp.7 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_true] [%tmp.8 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_else_false] [%tmp.9 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_97_20_97_54_end];
+        lputv %title.2 %tmp.9;
+        symbol [ title %title.2 97 12 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 98 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_stop" ]
+        %sub.3 = local;
+        symbol [ sub %sub.3 98 12 15 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_begin:
+        %tmp.10 = lgetv %theme.1;
+        symbol [ theme %tmp.10 98 19 24 ];
+        %tmp.11 = 0;
+        %tmp.12 = eq %tmp.10 %tmp.11;
+        bf %tmp.12 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_true:
+        %tmp.13 = self;
+        symbol [ sqDaysToNewYear %tmp.14 99 14 29 ];
+        %tmp.14 = getv function %tmp.13 :sqDaysToNewYear;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        symbol [ toNumber %tmp.16 99 32 40 ];
+        %tmp.16 = getv function %tmp.15 :toNumber;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        symbol [ toString %tmp.18 99 43 51 ];
+        %tmp.18 = getv function %tmp.17 :toString;
+        %tmp.19 = invoke %tmp.17 %tmp.18();
+        %tmp.20 = " days to Jan 1";
+        %tmp.21 = add %tmp.19 %tmp.20;
+        push %tmp.21;
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_else_false:
+        %tmp.22 = "Pick a challenge";
+        push %tmp.22;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_end:
+        %tmp.23 = phi [%tmp.12 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_begin] [%tmp.21 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_true] [%tmp.22 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_else_false] [%tmp.23 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_98_18_100_14_end];
+        lputv %sub.3 %tmp.23;
+        symbol [ sub %sub.3 98 12 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 102 8 ]
+        %tmp.24 = lgetv %dc;
+        symbol [ dc %tmp.24 102 8 10 ];
+        symbol [ setColor %tmp.25 102 11 19 ];
+        %tmp.25 = getv function %tmp.24 :setColor;
+        symbol [ Graphics %tmp.26 102 20 28 ];
+        %tmp.26 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.27 102 29 40 ];
+        %tmp.27 = getv %tmp.26 :COLOR_WHITE;
+        symbol [ Graphics %tmp.28 102 42 50 ];
+        %tmp.28 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.29 102 51 68 ];
+        %tmp.29 = getv %tmp.28 :COLOR_TRANSPARENT;
+        invoke %tmp.24 %tmp.25(%tmp.27, %tmp.29);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 103 8 ]
+        %tmp.30 = lgetv %dc;
+        symbol [ dc %tmp.30 103 8 10 ];
+        symbol [ drawText %tmp.31 103 11 19 ];
+        %tmp.31 = getv function %tmp.30 :drawText;
+        %tmp.32 = lgetv %w;
+        symbol [ w %tmp.32 103 20 21 ];
+        %tmp.33 = 2;
+        %tmp.34 = div %tmp.32 %tmp.33;
+        %tmp.35 = self;
+        symbol [ yAt %tmp.36 103 27 30 ];
+        %tmp.36 = getv function %tmp.35 :yAt;
+        %tmp.37 = lgetv %h;
+        symbol [ h %tmp.37 103 31 32 ];
+        %tmp.38 = 0.12;
+        %tmp.39 = invoke %tmp.35 %tmp.36(%tmp.37, %tmp.38);
+        symbol [ Graphics %tmp.40 103 41 49 ];
+        %tmp.40 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.41 103 50 60 ];
+        %tmp.41 = getv %tmp.40 :FONT_SMALL;
+        %tmp.42 = lgetv %title.2;
+        symbol [ title %tmp.42 103 62 67 ];
+        symbol [ Graphics %tmp.43 104 12 20 ];
+        %tmp.43 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.44 104 21 40 ];
+        %tmp.44 = getv %tmp.43 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.45 104 43 51 ];
+        %tmp.45 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.46 104 52 72 ];
+        %tmp.46 = getv %tmp.45 :TEXT_JUSTIFY_VCENTER;
+        %tmp.47 = bitor %tmp.44 %tmp.46;
+        invoke %tmp.30 %tmp.31(%tmp.34, %tmp.39, %tmp.41, %tmp.42, %tmp.47);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 105 8 ]
+        %tmp.48 = lgetv %dc;
+        symbol [ dc %tmp.48 105 8 10 ];
+        symbol [ setColor %tmp.49 105 11 19 ];
+        %tmp.49 = getv function %tmp.48 :setColor;
+        symbol [ Graphics %tmp.50 105 20 28 ];
+        %tmp.50 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.51 105 29 42 ];
+        %tmp.51 = getv %tmp.50 :COLOR_LT_GRAY;
+        symbol [ Graphics %tmp.52 105 44 52 ];
+        %tmp.52 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.53 105 53 70 ];
+        %tmp.53 = getv %tmp.52 :COLOR_TRANSPARENT;
+        invoke %tmp.48 %tmp.49(%tmp.51, %tmp.53);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 106 8 ]
+        %tmp.54 = lgetv %dc;
+        symbol [ dc %tmp.54 106 8 10 ];
+        symbol [ drawText %tmp.55 106 11 19 ];
+        %tmp.55 = getv function %tmp.54 :drawText;
+        %tmp.56 = lgetv %w;
+        symbol [ w %tmp.56 106 20 21 ];
+        %tmp.57 = 2;
+        %tmp.58 = div %tmp.56 %tmp.57;
+        %tmp.59 = self;
+        symbol [ yAt %tmp.60 106 27 30 ];
+        %tmp.60 = getv function %tmp.59 :yAt;
+        %tmp.61 = lgetv %h;
+        symbol [ h %tmp.61 106 31 32 ];
+        %tmp.62 = 0.2;
+        %tmp.63 = invoke %tmp.59 %tmp.60(%tmp.61, %tmp.62);
+        symbol [ Graphics %tmp.64 106 40 48 ];
+        %tmp.64 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.65 106 49 58 ];
+        %tmp.65 = getv %tmp.64 :FONT_TINY;
+        %tmp.66 = lgetv %sub.3;
+        symbol [ sub %tmp.66 106 60 63 ];
+        symbol [ Graphics %tmp.67 107 12 20 ];
+        %tmp.67 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.68 107 21 40 ];
+        %tmp.68 = getv %tmp.67 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.69 107 43 51 ];
+        %tmp.69 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.70 107 52 72 ];
+        %tmp.70 = getv %tmp.69 :TEXT_JUSTIFY_VCENTER;
+        %tmp.71 = bitor %tmp.68 %tmp.70;
+        invoke %tmp.54 %tmp.55(%tmp.58, %tmp.63, %tmp.65, %tmp.66, %tmp.71);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 109 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_stop" ]
+        %themeLabel.4 = local;
+        symbol [ themeLabel %themeLabel.4 109 12 22 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_begin:
+        %tmp.72 = lgetv %theme.1;
+        symbol [ theme %tmp.72 109 26 31 ];
+        %tmp.73 = 0;
+        %tmp.74 = eq %tmp.72 %tmp.73;
+        bf %tmp.74 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_true:
+        %tmp.75 = "Theme: New Year";
+        push %tmp.75;
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_else_false:
+        %tmp.76 = "Theme: Any time";
+        push %tmp.76;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_end:
+        %tmp.77 = phi [%tmp.74 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_begin] [%tmp.75 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_true] [%tmp.76 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_else_false] [%tmp.77 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_109_25_109_60_end];
+        lputv %themeLabel.4 %tmp.77;
+        symbol [ themeLabel %themeLabel.4 109 12 22 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 110 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_stop" ]
+        %themeColor.5 = local;
+        symbol [ themeColor %themeColor.5 110 12 22 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_begin:
+        symbol [ mSelected %tmp.79 110 26 35 ];
+        %tmp.79 = getv ? :mSelected;
+        %tmp.80 = 0;
+        %tmp.81 = eq %tmp.79 %tmp.80;
+        bf %tmp.81 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_true:
+        symbol [ Graphics %tmp.82 110 44 52 ];
+        %tmp.82 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.83 110 53 64 ];
+        %tmp.83 = getv %tmp.82 :COLOR_GREEN;
+        push %tmp.83;
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_else_false:
+        symbol [ Graphics %tmp.84 110 67 75 ];
+        %tmp.84 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.85 110 76 89 ];
+        %tmp.85 = getv %tmp.84 :COLOR_LT_GRAY;
+        push %tmp.85;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_end:
+        %tmp.86 = phi [%tmp.81 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_begin] [%tmp.83 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_true] [%tmp.85 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_else_false] [%tmp.86 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_110_25_110_76_end];
+        lputv %themeColor.5 %tmp.86;
+        symbol [ themeColor %themeColor.5 110 12 22 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 111 8 ]
+        %tmp.87 = lgetv %dc;
+        symbol [ dc %tmp.87 111 8 10 ];
+        symbol [ setColor %tmp.88 111 11 19 ];
+        %tmp.88 = getv function %tmp.87 :setColor;
+        %tmp.89 = lgetv %themeColor.5;
+        symbol [ themeColor %tmp.89 111 20 30 ];
+        symbol [ Graphics %tmp.90 111 32 40 ];
+        %tmp.90 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.91 111 41 58 ];
+        %tmp.91 = getv %tmp.90 :COLOR_TRANSPARENT;
+        invoke %tmp.87 %tmp.88(%tmp.89, %tmp.91);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 112 8 ]
+        %tmp.92 = lgetv %dc;
+        symbol [ dc %tmp.92 112 8 10 ];
+        symbol [ drawText %tmp.93 112 11 19 ];
+        %tmp.93 = getv function %tmp.92 :drawText;
+        %tmp.94 = lgetv %w;
+        symbol [ w %tmp.94 112 20 21 ];
+        %tmp.95 = 2;
+        %tmp.96 = div %tmp.94 %tmp.95;
+        %tmp.97 = self;
+        symbol [ yAt %tmp.98 112 27 30 ];
+        %tmp.98 = getv function %tmp.97 :yAt;
+        %tmp.99 = lgetv %h;
+        symbol [ h %tmp.99 112 31 32 ];
+        %tmp.100 = 0.3;
+        %tmp.101 = invoke %tmp.97 %tmp.98(%tmp.99, %tmp.100);
+        %tmp.102 = self;
+        symbol [ sqRowFont %tmp.103 112 40 49 ];
+        %tmp.103 = getv function %tmp.102 :sqRowFont;
+        %tmp.104 = lgetv %w;
+        symbol [ w %tmp.104 112 50 51 ];
+        %tmp.105 = invoke %tmp.102 %tmp.103(%tmp.104);
+        %tmp.106 = lgetv %themeLabel.4;
+        symbol [ themeLabel %tmp.106 112 54 64 ];
+        symbol [ Graphics %tmp.107 113 12 20 ];
+        %tmp.107 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.108 113 21 40 ];
+        %tmp.108 = getv %tmp.107 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.109 113 43 51 ];
+        %tmp.109 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.110 113 52 72 ];
+        %tmp.110 = getv %tmp.109 :TEXT_JUSTIFY_VCENTER;
+        %tmp.111 = bitor %tmp.108 %tmp.110;
+        invoke %tmp.92 %tmp.93(%tmp.96, %tmp.101, %tmp.105, %tmp.106, %tmp.111);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 115 8 ]
+        for @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_test @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_incr @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_init:
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_begin" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_end" ]
+        %i.6 = local;
+        symbol [ i %i.6 115 17 18 ];
+        %tmp.112 = 0;
+        lputv %i.6 %tmp.112;
+        symbol [ i %i.6 115 17 18 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_test:
+        %tmp.113 = lgetv %i.6;
+        symbol [ i %tmp.113 115 24 25 ];
+        symbol [ DURATION_LABELS %tmp.115 115 28 43 ];
+        %tmp.115 = getv ? :DURATION_LABELS;
+        symbol [ size %tmp.116 115 44 48 ];
+        %tmp.116 = getv function %tmp.115 :size;
+        %tmp.117 = invoke %tmp.115 %tmp.116();
+        %tmp.118 = lt %tmp.113 %tmp.117;
+        bf %tmp.118 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_begin:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_57_120_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 116 12 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_57_120_8_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_57_120_8_stop" ]
+        %color.7 = local;
+        symbol [ color %color.7 116 16 21 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_begin:
+        symbol [ mSelected %tmp.120 116 25 34 ];
+        %tmp.120 = getv ? :mSelected;
+        %tmp.121 = lgetv %i.6;
+        symbol [ i %tmp.121 116 38 39 ];
+        %tmp.122 = 1;
+        %tmp.123 = add %tmp.121 %tmp.122;
+        %tmp.124 = eq %tmp.120 %tmp.123;
+        bf %tmp.124 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_true:
+        symbol [ Graphics %tmp.125 116 47 55 ];
+        %tmp.125 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.126 116 56 67 ];
+        %tmp.126 = getv %tmp.125 :COLOR_GREEN;
+        push %tmp.126;
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_else_false:
+        symbol [ Graphics %tmp.127 116 70 78 ];
+        %tmp.127 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.128 116 79 92 ];
+        %tmp.128 = getv %tmp.127 :COLOR_LT_GRAY;
+        push %tmp.128;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_end:
+        %tmp.129 = phi [%tmp.124 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_begin] [%tmp.126 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_true] [%tmp.128 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_else_false] [%tmp.129 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_116_24_116_79_end];
+        lputv %color.7 %tmp.129;
+        symbol [ color %color.7 116 16 21 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 117 12 ]
+        %tmp.130 = lgetv %dc;
+        symbol [ dc %tmp.130 117 12 14 ];
+        symbol [ setColor %tmp.131 117 15 23 ];
+        %tmp.131 = getv function %tmp.130 :setColor;
+        %tmp.132 = lgetv %color.7;
+        symbol [ color %tmp.132 117 24 29 ];
+        symbol [ Graphics %tmp.133 117 31 39 ];
+        %tmp.133 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.134 117 40 57 ];
+        %tmp.134 = getv %tmp.133 :COLOR_TRANSPARENT;
+        invoke %tmp.130 %tmp.131(%tmp.132, %tmp.134);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 118 12 ]
+        %tmp.135 = lgetv %dc;
+        symbol [ dc %tmp.135 118 12 14 ];
+        symbol [ drawText %tmp.136 118 15 23 ];
+        %tmp.136 = getv function %tmp.135 :drawText;
+        %tmp.137 = lgetv %w;
+        symbol [ w %tmp.137 118 24 25 ];
+        %tmp.138 = 2;
+        %tmp.139 = div %tmp.137 %tmp.138;
+        %tmp.140 = self;
+        symbol [ yAt %tmp.141 118 31 34 ];
+        %tmp.141 = getv function %tmp.140 :yAt;
+        %tmp.142 = lgetv %h;
+        symbol [ h %tmp.142 118 35 36 ];
+        %tmp.143 = 0.41;
+        %tmp.144 = lgetv %i.6;
+        symbol [ i %tmp.144 118 45 46 ];
+        %tmp.145 = 0.11;
+        %tmp.146 = mul %tmp.144 %tmp.145;
+        %tmp.147 = add %tmp.143 %tmp.146;
+        %tmp.148 = invoke %tmp.140 %tmp.141(%tmp.142, %tmp.147);
+        %tmp.149 = self;
+        symbol [ sqRowFont %tmp.150 118 56 65 ];
+        %tmp.150 = getv function %tmp.149 :sqRowFont;
+        %tmp.151 = lgetv %w;
+        symbol [ w %tmp.151 118 66 67 ];
+        %tmp.152 = invoke %tmp.149 %tmp.150(%tmp.151);
+        symbol [ DURATION_LABELS %tmp.154 119 16 31 ];
+        %tmp.154 = getv ? :DURATION_LABELS;
+        %tmp.155 = lgetv %i.6;
+        symbol [ i %tmp.155 119 32 33 ];
+        %tmp.156 = agetv %tmp.154 %tmp.155;
+        symbol [ Graphics %tmp.157 119 36 44 ];
+        %tmp.157 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.158 119 45 64 ];
+        %tmp.158 = getv %tmp.157 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.159 119 67 75 ];
+        %tmp.159 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.160 119 76 96 ];
+        %tmp.160 = getv %tmp.159 :TEXT_JUSTIFY_VCENTER;
+        %tmp.161 = bitor %tmp.158 %tmp.160;
+        invoke %tmp.135 %tmp.136(%tmp.139, %tmp.148, %tmp.152, %tmp.156, %tmp.161);
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_57_120_8_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_incr:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 115 ]
+        %tmp.164 = lgetv %i.6;
+        symbol [ i %tmp.164 115 52 53 ];
+        %tmp.165 = add %tmp.164 1;
+        lputv %i.6 %tmp.165;
+        symbol [ i %i.6 115 52 53 ];
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_test;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_115_8_120_8_for_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_95_86_121_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 124; @symbol_functiondef = [drawActive,124,13,23]; @symbol_param<0> = [dc,124,24,26]; @symbol_param<0>_type<0> = [Graphics,124,30,38]; @symbol_param<0>_type<1> = [Dc,124,39,41]; @symbol_param<1> = [w,124,43,44]; @symbol_param<1>_type<0> = [Lang,124,48,52]; @symbol_param<1>_type<1> = [Number,124,53,59]; @symbol_param<2> = [h,124,61,62]; @symbol_param<2>_type<0> = [Lang,124,66,70]; @symbol_param<2>_type<1> = [Number,124,71,77]; ]
+    function drawActive(dc as Graphics.Dc, w as Lang.Number, h as Lang.Number) as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 125 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %start.1 = local;
+        symbol [ start %start.1 125 12 17 ];
+        %tmp.1 = self;
+        symbol [ sqGetInt %tmp.2 125 20 28 ];
+        %tmp.2 = getv function %tmp.1 :sqGetInt;
+        %tmp.3 = "startDay";
+        %tmp.4 = 0;
+        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4);
+        lputv %start.1 %tmp.5;
+        symbol [ start %start.1 125 12 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 126 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %dur.2 = local;
+        symbol [ dur %dur.2 126 12 15 ];
+        symbol [ DURATIONS %tmp.7 126 18 27 ];
+        %tmp.7 = getv ? :DURATIONS;
+        %tmp.8 = self;
+        symbol [ sqGetInt %tmp.9 126 28 36 ];
+        %tmp.9 = getv function %tmp.8 :sqGetInt;
+        %tmp.10 = "durationIndex";
+        %tmp.11 = 0;
+        %tmp.12 = invoke %tmp.8 %tmp.9(%tmp.10, %tmp.11);
+        %tmp.13 = agetv %tmp.7 %tmp.12;
+        lputv %dur.2 %tmp.13;
+        symbol [ dur %dur.2 126 12 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 128 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %day.3 = local;
+        symbol [ day %day.3 128 12 15 ];
+        %tmp.14 = self;
+        symbol [ sqTodayNumber %tmp.15 128 18 31 ];
+        %tmp.15 = getv function %tmp.14 :sqTodayNumber;
+        %tmp.16 = invoke %tmp.14 %tmp.15();
+        %tmp.17 = lgetv %start.1;
+        symbol [ start %tmp.17 128 36 41 ];
+        %tmp.18 = sub %tmp.16 %tmp.17;
+        %tmp.19 = 1;
+        %tmp.20 = add %tmp.18 %tmp.19;
+        lputv %day.3 %tmp.20;
+        symbol [ day %day.3 128 12 15 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 129 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_8_129_32_if_stmt:
+        %tmp.21 = lgetv %day.3;
+        symbol [ day %tmp.21 129 12 15 ];
+        %tmp.22 = 1;
+        %tmp.23 = lt %tmp.21 %tmp.22;
+        bf %tmp.23 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_8_129_32_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_8_129_32_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_21_129_32_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 129 23 ]
+        %tmp.24 = 1;
+        lputv %day.3 %tmp.24;
+        symbol [ day %day.3 129 23 26 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_21_129_32_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_8_129_32_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_129_8_129_32_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 130 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_8_130_36_if_stmt:
+        %tmp.25 = lgetv %day.3;
+        symbol [ day %tmp.25 130 12 15 ];
+        %tmp.26 = lgetv %dur.2;
+        symbol [ dur %tmp.26 130 18 21 ];
+        %tmp.27 = gt %tmp.25 %tmp.26;
+        bf %tmp.27 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_8_130_36_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_8_130_36_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_23_130_36_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 130 25 ]
+        %tmp.28 = lgetv %dur.2;
+        symbol [ dur %tmp.28 130 31 34 ];
+        lputv %day.3 %tmp.28;
+        symbol [ day %day.3 130 25 28 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_23_130_36_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_8_130_36_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_130_8_130_36_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 132 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %level.4 = local;
+        symbol [ level %level.4 132 12 17 ];
+        %tmp.29 = self;
+        symbol [ sqLevel %tmp.30 132 20 27 ];
+        %tmp.30 = getv function %tmp.29 :sqLevel;
+        %tmp.31 = self;
+        symbol [ sqGetInt %tmp.32 132 28 36 ];
+        %tmp.32 = getv function %tmp.31 :sqGetInt;
+        %tmp.33 = "xp";
+        %tmp.34 = 0;
+        %tmp.35 = invoke %tmp.31 %tmp.32(%tmp.33, %tmp.34);
+        %tmp.36 = invoke %tmp.29 %tmp.30(%tmp.35);
+        lputv %level.4 %tmp.36;
+        symbol [ level %level.4 132 12 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 133 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %stage.5 = local;
+        symbol [ stage %stage.5 133 12 17 ];
+        %tmp.37 = self;
+        symbol [ sqStage %tmp.38 133 20 27 ];
+        %tmp.38 = getv function %tmp.37 :sqStage;
+        %tmp.39 = lgetv %level.4;
+        symbol [ level %tmp.39 133 28 33 ];
+        %tmp.40 = invoke %tmp.37 %tmp.38(%tmp.39);
+        lputv %stage.5 %tmp.40;
+        symbol [ stage %stage.5 133 12 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 134 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %look.6 = local;
+        symbol [ look %look.6 134 12 16 ];
+        %tmp.41 = self;
+        symbol [ sqGetInt %tmp.42 134 19 27 ];
+        %tmp.42 = getv function %tmp.41 :sqGetInt;
+        %tmp.43 = "look";
+        %tmp.44 = 0;
+        %tmp.45 = invoke %tmp.41 %tmp.42(%tmp.43, %tmp.44);
+        lputv %look.6 %tmp.45;
+        symbol [ look %look.6 134 12 16 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 135 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %streak.7 = local;
+        symbol [ streak %streak.7 135 12 18 ];
+        %tmp.46 = self;
+        symbol [ sqCurrentStreak %tmp.47 135 21 36 ];
+        %tmp.47 = getv function %tmp.46 :sqCurrentStreak;
+        %tmp.48 = invoke %tmp.46 %tmp.47();
+        lputv %streak.7 %tmp.48;
+        symbol [ streak %streak.7 135 12 18 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 136 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %counts.8 = local;
+        symbol [ counts %counts.8 136 12 18 ];
+        %tmp.49 = self;
+        symbol [ sqCounts %tmp.50 136 21 29 ];
+        %tmp.50 = getv function %tmp.49 :sqCounts;
+        %tmp.51 = invoke %tmp.49 %tmp.50();
+        lputv %counts.8 %tmp.51;
+        symbol [ counts %counts.8 136 12 18 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 137 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %en.9 = local;
+        symbol [ en %en.9 137 12 14 ];
+        %tmp.52 = lgetv %counts.8;
+        symbol [ counts %tmp.52 137 17 23 ];
+        %tmp.53 = 0;
+        %tmp.54 = agetv %tmp.52 %tmp.53;
+        %tmp.55 = as %tmp.54 Lang.Number;
+        symbol [ Lang %tmp.55 137 30 34 ];
+        symbol [ Number %tmp.55 137 35 41 ];
+        lputv %en.9 %tmp.55;
+        symbol [ en %en.9 137 12 14 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 138 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %metCount.10 = local;
+        symbol [ metCount %metCount.10 138 12 20 ];
+        %tmp.56 = lgetv %counts.8;
+        symbol [ counts %tmp.56 138 23 29 ];
+        %tmp.57 = 1;
+        %tmp.58 = agetv %tmp.56 %tmp.57;
+        %tmp.59 = as %tmp.58 Lang.Number;
+        symbol [ Lang %tmp.59 138 36 40 ];
+        symbol [ Number %tmp.59 138 41 47 ];
+        lputv %metCount.10 %tmp.59;
+        symbol [ metCount %metCount.10 138 12 20 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 140 8 ]
+        %tmp.60 = lgetv %dc;
+        symbol [ dc %tmp.60 140 8 10 ];
+        symbol [ setColor %tmp.61 140 11 19 ];
+        %tmp.61 = getv function %tmp.60 :setColor;
+        symbol [ Graphics %tmp.62 140 20 28 ];
+        %tmp.62 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.63 140 29 40 ];
+        %tmp.63 = getv %tmp.62 :COLOR_WHITE;
+        symbol [ Graphics %tmp.64 140 42 50 ];
+        %tmp.64 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.65 140 51 68 ];
+        %tmp.65 = getv %tmp.64 :COLOR_TRANSPARENT;
+        invoke %tmp.60 %tmp.61(%tmp.63, %tmp.65);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 141 8 ]
+        %tmp.66 = lgetv %dc;
+        symbol [ dc %tmp.66 141 8 10 ];
+        symbol [ drawText %tmp.67 141 11 19 ];
+        %tmp.67 = getv function %tmp.66 :drawText;
+        %tmp.68 = lgetv %w;
+        symbol [ w %tmp.68 141 20 21 ];
+        %tmp.69 = 2;
+        %tmp.70 = div %tmp.68 %tmp.69;
+        %tmp.71 = self;
+        symbol [ yAt %tmp.72 141 27 30 ];
+        %tmp.72 = getv function %tmp.71 :yAt;
+        %tmp.73 = lgetv %h;
+        symbol [ h %tmp.73 141 31 32 ];
+        %tmp.74 = 0.14;
+        %tmp.75 = invoke %tmp.71 %tmp.72(%tmp.73, %tmp.74);
+        symbol [ Graphics %tmp.76 141 41 49 ];
+        %tmp.76 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.77 141 50 59 ];
+        %tmp.77 = getv %tmp.76 :FONT_TINY;
+        %tmp.78 = "Day ";
+        %tmp.79 = lgetv %day.3;
+        symbol [ day %tmp.79 142 21 24 ];
+        symbol [ toString %tmp.80 142 25 33 ];
+        %tmp.80 = getv function %tmp.79 :toString;
+        %tmp.81 = invoke %tmp.79 %tmp.80();
+        %tmp.82 = add %tmp.78 %tmp.81;
+        %tmp.83 = " of ";
+        %tmp.84 = add %tmp.82 %tmp.83;
+        %tmp.85 = lgetv %dur.2;
+        symbol [ dur %tmp.85 142 47 50 ];
+        symbol [ toString %tmp.86 142 51 59 ];
+        %tmp.86 = getv function %tmp.85 :toString;
+        %tmp.87 = invoke %tmp.85 %tmp.86();
+        %tmp.88 = add %tmp.84 %tmp.87;
+        %tmp.89 = "  Lv ";
+        %tmp.90 = add %tmp.88 %tmp.89;
+        %tmp.91 = lgetv %level.4;
+        symbol [ level %tmp.91 142 74 79 ];
+        symbol [ toString %tmp.92 142 80 88 ];
+        %tmp.92 = getv function %tmp.91 :toString;
+        %tmp.93 = invoke %tmp.91 %tmp.92();
+        %tmp.94 = add %tmp.90 %tmp.93;
+        symbol [ Graphics %tmp.95 143 12 20 ];
+        %tmp.95 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.96 143 21 40 ];
+        %tmp.96 = getv %tmp.95 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.97 143 43 51 ];
+        %tmp.97 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.98 143 52 72 ];
+        %tmp.98 = getv %tmp.97 :TEXT_JUSTIFY_VCENTER;
+        %tmp.99 = bitor %tmp.96 %tmp.98;
+        invoke %tmp.66 %tmp.67(%tmp.70, %tmp.75, %tmp.77, %tmp.94, %tmp.99);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 145 8 ]
+        %tmp.100 = self;
+        symbol [ sqDrawPerson %tmp.101 145 8 20 ];
+        %tmp.101 = getv function %tmp.100 :sqDrawPerson;
+        %tmp.102 = lgetv %dc;
+        symbol [ dc %tmp.102 145 21 23 ];
+        %tmp.103 = lgetv %w;
+        symbol [ w %tmp.103 145 25 26 ];
+        %tmp.104 = 2;
+        %tmp.105 = div %tmp.103 %tmp.104;
+        %tmp.106 = self;
+        symbol [ yAt %tmp.107 145 32 35 ];
+        %tmp.107 = getv function %tmp.106 :yAt;
+        %tmp.108 = lgetv %h;
+        symbol [ h %tmp.108 145 36 37 ];
+        %tmp.109 = 0.38;
+        %tmp.110 = invoke %tmp.106 %tmp.107(%tmp.108, %tmp.109);
+        %tmp.111 = self;
+        symbol [ sqScale %tmp.112 145 46 53 ];
+        %tmp.112 = getv function %tmp.111 :sqScale;
+        %tmp.113 = lgetv %h;
+        symbol [ h %tmp.113 145 54 55 ];
+        %tmp.114 = invoke %tmp.111 %tmp.112(%tmp.113);
+        %tmp.115 = lgetv %stage.5;
+        symbol [ stage %tmp.115 145 58 63 ];
+        symbol [ mFrame %tmp.117 145 65 71 ];
+        %tmp.117 = getv ? :mFrame;
+        %tmp.118 = lgetv %look.6;
+        symbol [ look %tmp.118 145 73 77 ];
+        invoke %tmp.100 %tmp.101(%tmp.102, %tmp.105, %tmp.110, %tmp.114, %tmp.115, %tmp.117, %tmp.118);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 147 8 ]
+        %tmp.119 = lgetv %dc;
+        symbol [ dc %tmp.119 147 8 10 ];
+        symbol [ setColor %tmp.120 147 11 19 ];
+        %tmp.120 = getv function %tmp.119 :setColor;
+        symbol [ Graphics %tmp.121 147 20 28 ];
+        %tmp.121 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.122 147 29 40 ];
+        %tmp.122 = getv %tmp.121 :COLOR_GREEN;
+        symbol [ Graphics %tmp.123 147 42 50 ];
+        %tmp.123 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.124 147 51 68 ];
+        %tmp.124 = getv %tmp.123 :COLOR_TRANSPARENT;
+        invoke %tmp.119 %tmp.120(%tmp.122, %tmp.124);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 148 8 ]
+        %tmp.125 = lgetv %dc;
+        symbol [ dc %tmp.125 148 8 10 ];
+        symbol [ drawText %tmp.126 148 11 19 ];
+        %tmp.126 = getv function %tmp.125 :drawText;
+        %tmp.127 = lgetv %w;
+        symbol [ w %tmp.127 148 20 21 ];
+        %tmp.128 = 2;
+        %tmp.129 = div %tmp.127 %tmp.128;
+        %tmp.130 = self;
+        symbol [ yAt %tmp.131 148 27 30 ];
+        %tmp.131 = getv function %tmp.130 :yAt;
+        %tmp.132 = lgetv %h;
+        symbol [ h %tmp.132 148 31 32 ];
+        %tmp.133 = 0.61;
+        %tmp.134 = invoke %tmp.130 %tmp.131(%tmp.132, %tmp.133);
+        symbol [ Graphics %tmp.135 148 41 49 ];
+        %tmp.135 = getm $.Toybox.Graphics;
+        symbol [ FONT_NUMBER_MEDIUM %tmp.136 148 50 68 ];
+        %tmp.136 = getv %tmp.135 :FONT_NUMBER_MEDIUM;
+        symbol [ mSteps %tmp.138 149 12 18 ];
+        %tmp.138 = getv ? :mSteps;
+        symbol [ toString %tmp.139 149 19 27 ];
+        %tmp.139 = getv function %tmp.138 :toString;
+        %tmp.140 = invoke %tmp.138 %tmp.139();
+        symbol [ Graphics %tmp.141 149 31 39 ];
+        %tmp.141 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.142 149 40 59 ];
+        %tmp.142 = getv %tmp.141 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.143 149 62 70 ];
+        %tmp.143 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.144 149 71 91 ];
+        %tmp.144 = getv %tmp.143 :TEXT_JUSTIFY_VCENTER;
+        %tmp.145 = bitor %tmp.142 %tmp.144;
+        invoke %tmp.125 %tmp.126(%tmp.129, %tmp.134, %tmp.136, %tmp.140, %tmp.145);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 151 8 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop" ]
+        %status.11 = local;
+        symbol [ status %status.11 151 12 18 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 152 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_8_158_8_if_stmt:
+        %tmp.146 = lgetv %en.9;
+        symbol [ en %tmp.146 152 12 14 ];
+        %tmp.147 = 0;
+        %tmp.148 = eq %tmp.146 %tmp.147;
+        bf %tmp.148 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_8_158_8_if_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_8_158_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_21_154_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 153 12 ]
+        %tmp.149 = "No goals on";
+        lputv %status.11 %tmp.149;
+        symbol [ status %status.11 153 12 18 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_21_154_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_8_158_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_8_158_8_if_false:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 154 15 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_15_158_8_if_stmt:
+        %tmp.150 = lgetv %metCount.10;
+        symbol [ metCount %tmp.150 154 19 27 ];
+        %tmp.151 = lgetv %en.9;
+        symbol [ en %tmp.151 154 31 33 ];
+        %tmp.152 = eq %tmp.150 %tmp.151;
+        bf %tmp.152 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_15_158_8_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_15_158_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_35_156_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 155 12 ]
+        %tmp.153 = "All goals done!";
+        lputv %status.11 %tmp.153;
+        symbol [ status %status.11 155 12 18 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_35_156_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_15_158_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_15_158_8_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_156_15_158_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 157 12 ]
+        %tmp.154 = lgetv %metCount.10;
+        symbol [ metCount %tmp.154 157 21 29 ];
+        symbol [ toString %tmp.155 157 30 38 ];
+        %tmp.155 = getv function %tmp.154 :toString;
+        %tmp.156 = invoke %tmp.154 %tmp.155();
+        %tmp.157 = "/";
+        %tmp.158 = add %tmp.156 %tmp.157;
+        %tmp.159 = lgetv %en.9;
+        symbol [ en %tmp.159 157 49 51 ];
+        symbol [ toString %tmp.160 157 52 60 ];
+        %tmp.160 = getv function %tmp.159 :toString;
+        %tmp.161 = invoke %tmp.159 %tmp.160();
+        %tmp.162 = add %tmp.158 %tmp.161;
+        %tmp.163 = " goals";
+        %tmp.164 = add %tmp.162 %tmp.163;
+        lputv %status.11 %tmp.164;
+        symbol [ status %status.11 157 12 18 ];
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_156_15_158_8_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_154_15_158_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_152_8_158_8_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 159 8 ]
+        %tmp.165 = lgetv %dc;
+        symbol [ dc %tmp.165 159 8 10 ];
+        symbol [ setColor %tmp.166 159 11 19 ];
+        %tmp.166 = getv function %tmp.165 :setColor;
+        symbol [ Graphics %tmp.167 159 20 28 ];
+        %tmp.167 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.168 159 29 40 ];
+        %tmp.168 = getv %tmp.167 :COLOR_WHITE;
+        symbol [ Graphics %tmp.169 159 42 50 ];
+        %tmp.169 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.170 159 51 68 ];
+        %tmp.170 = getv %tmp.169 :COLOR_TRANSPARENT;
+        invoke %tmp.165 %tmp.166(%tmp.168, %tmp.170);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 160 8 ]
+        %tmp.171 = lgetv %dc;
+        symbol [ dc %tmp.171 160 8 10 ];
+        symbol [ drawText %tmp.172 160 11 19 ];
+        %tmp.172 = getv function %tmp.171 :drawText;
+        %tmp.173 = lgetv %w;
+        symbol [ w %tmp.173 160 20 21 ];
+        %tmp.174 = 2;
+        %tmp.175 = div %tmp.173 %tmp.174;
+        %tmp.176 = self;
+        symbol [ yAt %tmp.177 160 27 30 ];
+        %tmp.177 = getv function %tmp.176 :yAt;
+        %tmp.178 = lgetv %h;
+        symbol [ h %tmp.178 160 31 32 ];
+        %tmp.179 = 0.74;
+        %tmp.180 = invoke %tmp.176 %tmp.177(%tmp.178, %tmp.179);
+        %tmp.181 = self;
+        symbol [ sqRowFont %tmp.182 160 41 50 ];
+        %tmp.182 = getv function %tmp.181 :sqRowFont;
+        %tmp.183 = lgetv %w;
+        symbol [ w %tmp.183 160 51 52 ];
+        %tmp.184 = invoke %tmp.181 %tmp.182(%tmp.183);
+        %tmp.185 = lgetv %status.11;
+        symbol [ status %tmp.185 160 55 61 ];
+        symbol [ Graphics %tmp.186 161 12 20 ];
+        %tmp.186 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.187 161 21 40 ];
+        %tmp.187 = getv %tmp.186 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.188 161 43 51 ];
+        %tmp.188 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.189 161 52 72 ];
+        %tmp.189 = getv %tmp.188 :TEXT_JUSTIFY_VCENTER;
+        %tmp.190 = bitor %tmp.187 %tmp.189;
+        invoke %tmp.171 %tmp.172(%tmp.175, %tmp.180, %tmp.184, %tmp.185, %tmp.190);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 163 8 ]
+        %tmp.191 = lgetv %dc;
+        symbol [ dc %tmp.191 163 8 10 ];
+        symbol [ setColor %tmp.192 163 11 19 ];
+        %tmp.192 = getv function %tmp.191 :setColor;
+        symbol [ Graphics %tmp.193 163 20 28 ];
+        %tmp.193 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.194 163 29 42 ];
+        %tmp.194 = getv %tmp.193 :COLOR_LT_GRAY;
+        symbol [ Graphics %tmp.195 163 44 52 ];
+        %tmp.195 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.196 163 53 70 ];
+        %tmp.196 = getv %tmp.195 :COLOR_TRANSPARENT;
+        invoke %tmp.191 %tmp.192(%tmp.194, %tmp.196);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 164 8 ]
+        %tmp.197 = lgetv %dc;
+        symbol [ dc %tmp.197 164 8 10 ];
+        symbol [ drawText %tmp.198 164 11 19 ];
+        %tmp.198 = getv function %tmp.197 :drawText;
+        %tmp.199 = lgetv %w;
+        symbol [ w %tmp.199 164 20 21 ];
+        %tmp.200 = 2;
+        %tmp.201 = div %tmp.199 %tmp.200;
+        %tmp.202 = self;
+        symbol [ yAt %tmp.203 164 27 30 ];
+        %tmp.203 = getv function %tmp.202 :yAt;
+        %tmp.204 = lgetv %h;
+        symbol [ h %tmp.204 164 31 32 ];
+        %tmp.205 = 0.85;
+        %tmp.206 = invoke %tmp.202 %tmp.203(%tmp.204, %tmp.205);
+        symbol [ Graphics %tmp.207 164 41 49 ];
+        %tmp.207 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.208 164 50 59 ];
+        %tmp.208 = getv %tmp.207 :FONT_TINY;
+        %tmp.209 = self;
+        symbol [ sqMessage %tmp.210 165 12 21 ];
+        %tmp.210 = getv function %tmp.209 :sqMessage;
+        %tmp.211 = lgetv %en.9;
+        symbol [ en %tmp.211 165 22 24 ];
+        %tmp.212 = lgetv %metCount.10;
+        symbol [ metCount %tmp.212 165 26 34 ];
+        %tmp.213 = lgetv %streak.7;
+        symbol [ streak %tmp.213 165 36 42 ];
+        %tmp.214 = invoke %tmp.209 %tmp.210(%tmp.211, %tmp.212, %tmp.213);
+        symbol [ Graphics %tmp.215 166 12 20 ];
+        %tmp.215 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.216 166 21 40 ];
+        %tmp.216 = getv %tmp.215 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.217 166 43 51 ];
+        %tmp.217 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.218 166 52 72 ];
+        %tmp.218 = getv %tmp.217 :TEXT_JUSTIFY_VCENTER;
+        %tmp.219 = bitor %tmp.216 %tmp.218;
+        invoke %tmp.197 %tmp.198(%tmp.201, %tmp.206, %tmp.208, %tmp.214, %tmp.219);
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_124_87_167_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 169; @symbol_functiondef = [yAt,169,13,16]; @symbol_param<0> = [h,169,17,18]; @symbol_param<0>_type<0> = [Lang,169,22,26]; @symbol_param<0>_type<1> = [Number,169,27,33]; @symbol_param<1> = [fraction,169,35,43]; @symbol_param<1>_type<0> = [Lang,169,47,51]; @symbol_param<1>_type<1> = [Float,169,52,57]; @symbol_return<0> = [Lang,169,62,66]; @symbol_return<1> = [Number,169,67,73]; ]
+    function yAt(h as Lang.Number, fraction as Lang.Float) as Lang.Number {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_169_74_171_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 170 8 ]
+        %tmp.1 = lgetv %h;
+        symbol [ h %tmp.1 170 16 17 ];
+        %tmp.2 = lgetv %fraction;
+        symbol [ fraction %tmp.2 170 20 28 ];
+        %tmp.3 = mul %tmp.1 %tmp.2;
+        symbol [ toNumber %tmp.4 170 30 38 ];
+        %tmp.4 = getv function %tmp.3 :toNumber;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        ret %tmp.5;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_169_74_171_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 174; @symbol_functiondef = [move,174,13,17]; @symbol_param<0> = [delta,174,18,23]; @symbol_param<0>_type<0> = [Lang,174,27,31]; @symbol_param<0>_type<1> = [Number,174,32,38]; ]
+    function move(delta as Lang.Number) as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_174_48_180_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 175 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_8_179_8_if_stmt:
+        symbol [ mActive %tmp.2 175 13 20 ];
+        %tmp.2 = getv ? :mActive;
+        %tmp.3 = not %tmp.2;
+        bf %tmp.3 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_8_179_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_8_179_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_22_179_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 176 12 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_22_179_8_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_22_179_8_stop" ]
+        %size.1 = local;
+        symbol [ size %size.1 176 16 20 ];
+        symbol [ DURATION_LABELS %tmp.5 176 23 38 ];
+        %tmp.5 = getv ? :DURATION_LABELS;
+        symbol [ size %tmp.6 176 39 43 ];
+        %tmp.6 = getv function %tmp.5 :size;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        %tmp.8 = 1;
+        %tmp.9 = add %tmp.7 %tmp.8;
+        lputv %size.1 %tmp.9;
+        symbol [ size %size.1 176 16 20 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 177 12 ]
+        symbol [ mSelected %tmp.11 177 25 34 ];
+        %tmp.11 = getv ? :mSelected;
+        %tmp.12 = lgetv %delta;
+        symbol [ delta %tmp.12 177 37 42 ];
+        %tmp.13 = add %tmp.11 %tmp.12;
+        %tmp.14 = lgetv %size.1;
+        symbol [ size %tmp.14 177 45 49 ];
+        %tmp.15 = add %tmp.13 %tmp.14;
+        %tmp.16 = lgetv %size.1;
+        symbol [ size %tmp.16 177 53 57 ];
+        %tmp.17 = mod %tmp.15 %tmp.16;
+        symbol [ mSelected ? 177 12 21 ];
+        putv self :mSelected %tmp.17;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 178 12 ]
+        symbol [ WatchUi %tmp.18 178 12 19 ];
+        %tmp.18 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.19 178 20 33 ];
+        %tmp.19 = getv function %tmp.18 :requestUpdate;
+        invoke %tmp.18 %tmp.19();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_22_179_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_8_179_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_175_8_179_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_174_48_180_4_stop:
+    }
+    [ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 184; @symbol_functiondef = [selectPressed,184,13,26]; ]
+    function selectPressed() as Void {
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_184_37_201_4_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 185 8 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_8_200_8_if_stmt:
+        symbol [ mActive %tmp.2 185 13 20 ];
+        %tmp.2 = getv ? :mActive;
+        %tmp.3 = not %tmp.2;
+        bf %tmp.3 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_8_200_8_if_else_false;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_8_200_8_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_22_197_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 186 12 ]
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_12_190_12_if_stmt:
+        symbol [ mSelected %tmp.5 186 16 25 ];
+        %tmp.5 = getv ? :mSelected;
+        %tmp.6 = 0;
+        %tmp.7 = eq %tmp.5 %tmp.6;
+        bf %tmp.7 @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_12_190_12_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_12_190_12_if_true:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_32_190_12_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 187 16 ]
+        symbol [ Application %tmp.8 187 16 27 ];
+        %tmp.8 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.9 187 28 35 ];
+        %tmp.9 = getv %tmp.8 :Storage;
+        symbol [ setValue %tmp.10 187 36 44 ];
+        %tmp.10 = getv function %tmp.9 :setValue;
+        %tmp.11 = "theme";
+        %tmp.12 = 1;
+        %tmp.13 = self;
+        symbol [ sqTheme %tmp.14 187 58 65 ];
+        %tmp.14 = getv function %tmp.13 :sqTheme;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        %tmp.16 = sub %tmp.12 %tmp.15;
+        invoke %tmp.9 %tmp.10(%tmp.11, %tmp.16);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 188 16 ]
+        symbol [ WatchUi %tmp.17 188 16 23 ];
+        %tmp.17 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.18 188 24 37 ];
+        %tmp.18 = getv function %tmp.17 :requestUpdate;
+        invoke %tmp.17 %tmp.18();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 189 16 ]
+        ret ?;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_32_190_12_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_12_190_12_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_186_12_190_12_if_end:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 191 12 ]
+        symbol [ Application %tmp.19 191 12 23 ];
+        %tmp.19 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.20 191 24 31 ];
+        %tmp.20 = getv %tmp.19 :Storage;
+        symbol [ setValue %tmp.21 191 32 40 ];
+        %tmp.21 = getv function %tmp.20 :setValue;
+        %tmp.22 = "startDay";
+        %tmp.23 = self;
+        symbol [ sqTodayNumber %tmp.24 191 53 66 ];
+        %tmp.24 = getv function %tmp.23 :sqTodayNumber;
+        %tmp.25 = invoke %tmp.23 %tmp.24();
+        invoke %tmp.20 %tmp.21(%tmp.22, %tmp.25);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 192 12 ]
+        symbol [ Application %tmp.26 192 12 23 ];
+        %tmp.26 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.27 192 24 31 ];
+        %tmp.27 = getv %tmp.26 :Storage;
+        symbol [ setValue %tmp.28 192 32 40 ];
+        %tmp.28 = getv function %tmp.27 :setValue;
+        %tmp.29 = "durationIndex";
+        symbol [ mSelected %tmp.31 192 58 67 ];
+        %tmp.31 = getv ? :mSelected;
+        %tmp.32 = 1;
+        %tmp.33 = sub %tmp.31 %tmp.32;
+        invoke %tmp.27 %tmp.28(%tmp.29, %tmp.33);
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 193 12 ]
+        %tmp.34 = self;
+        symbol [ sqResetProgress %tmp.35 193 12 27 ];
+        %tmp.35 = getv function %tmp.34 :sqResetProgress;
+        invoke %tmp.34 %tmp.35();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 194 12 ]
+        %tmp.36 = self;
+        symbol [ loadQuest %tmp.37 194 12 21 ];
+        %tmp.37 = getv function %tmp.36 :loadQuest;
+        invoke %tmp.36 %tmp.37();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 195 12 ]
+        %tmp.38 = self;
+        symbol [ refreshSteps %tmp.39 195 12 24 ];
+        %tmp.39 = getv function %tmp.38 :refreshSteps;
+        invoke %tmp.38 %tmp.39();
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 196 12 ]
+        symbol [ WatchUi %tmp.40 196 12 19 ];
+        %tmp.40 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.41 196 20 33 ];
+        %tmp.41 = getv function %tmp.40 :requestUpdate;
+        invoke %tmp.40 %tmp.41();
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_22_197_8_stop:
+        goto @_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_8_200_8_if_end;
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_8_200_8_if_else_false:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_197_15_200_8_start:
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 198 12 ]
+        [ "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_197_15_200_8_start" "_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_197_15_200_8_stop" ]
+        %m.1 = local;
+        symbol [ m %m.1 198 16 17 ];
+        symbol [ MainMenu %tmp.45 198 24 32 ];
+        %tmp.45 = getv ? :MainMenu;
+        %tmp.42 = newc %tmp.45 ();
+        lputv %m.1 %tmp.42;
+        symbol [ m %m.1 198 16 17 ];
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 199 12 ]
+        symbol [ WatchUi %tmp.46 199 12 19 ];
+        %tmp.46 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.47 199 20 28 ];
+        %tmp.47 = getv function %tmp.46 :pushView;
+        %tmp.48 = lgetv %m.1;
+        symbol [ m %tmp.48 199 29 30 ];
+        symbol [ MainMenuDelegate %tmp.52 199 36 52 ];
+        %tmp.52 = getv ? :MainMenuDelegate;
+        %tmp.49 = newc %tmp.52 ();
+        symbol [ WatchUi %tmp.53 199 56 63 ];
+        %tmp.53 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.54 199 64 72 ];
+        %tmp.54 = getv %tmp.53 :SLIDE_UP;
+        invoke %tmp.46 %tmp.47(%tmp.48, %tmp.49, %tmp.54);
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_197_15_200_8_stop:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_185_8_200_8_if_end:
+_Users_daniel_Downloads_step_quest_source_StepQuestView_7_mc_184_37_201_4_stop:
+    }
+}
+[ @file = "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc"; @line = 1; ]
+<init> {
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 9 6 ]
+    %tmp.55 = newa 5;
+    %tmp.56 = 10;
+    %tmp.57 = dup %tmp.55;
+    %tmp.58 = aputv %tmp.57 0 %tmp.56;
+    %tmp.59 = 30;
+    %tmp.60 = dup %tmp.58;
+    %tmp.61 = aputv %tmp.60 1 %tmp.59;
+    %tmp.62 = 90;
+    %tmp.63 = dup %tmp.61;
+    %tmp.64 = aputv %tmp.63 2 %tmp.62;
+    %tmp.65 = 180;
+    %tmp.66 = dup %tmp.64;
+    %tmp.67 = aputv %tmp.66 3 %tmp.65;
+    %tmp.68 = 365;
+    %tmp.69 = dup %tmp.67;
+    %tmp.70 = aputv %tmp.69 4 %tmp.68;
+    putv self :DURATIONS %tmp.70;
+[ "/Users/daniel/Downloads/step-quest/source/StepQuestView_7.mc" 10 6 ]
+    %tmp.71 = newa 5;
+    %tmp.72 = "10-day challenge";
+    %tmp.73 = dup %tmp.71;
+    %tmp.74 = aputv %tmp.73 0 %tmp.72;
+    %tmp.75 = "1-month challenge";
+    %tmp.76 = dup %tmp.74;
+    %tmp.77 = aputv %tmp.76 1 %tmp.75;
+    %tmp.78 = "3-month challenge";
+    %tmp.79 = dup %tmp.77;
+    %tmp.80 = aputv %tmp.79 2 %tmp.78;
+    %tmp.81 = "6-month challenge";
+    %tmp.82 = dup %tmp.80;
+    %tmp.83 = aputv %tmp.82 3 %tmp.81;
+    %tmp.84 = "1-year challenge";
+    %tmp.85 = dup %tmp.83;
+    %tmp.86 = aputv %tmp.85 4 %tmp.84;
+    putv self :DURATION_LABELS %tmp.86;
+}
